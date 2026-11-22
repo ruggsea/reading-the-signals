@@ -95,7 +95,7 @@ function countTo(el, to, fmt) {
 /* ------------------------------------------------------------ where: the same region and country choice on every chart */
 const F = D.flows, CY = D.cy, MIN_N = 500;   /* a line is drawn only if every point rests on at least MIN_N jobs (or graduates) */
 /* 'r:ALL' = no location filter: every graduate in the data (universities in the 31 European countries and the US), wherever the job is */
-const REG = {'r:ALL': {label: 'All graduates in the data', set: null}, 'r:EU31': {label: 'Europe (31 countries)', set: new Set(F.eu31)},
+const REG = {'r:ALL': {label: 'All graduates (Europe 31 + US)', set: null}, 'r:EU31': {label: 'Europe (31 countries)', set: new Set(F.eu31)},
   'r:EU27': {label: 'EU-27', set: new Set(F.eu27)}, 'r:US': {label: 'United States', set: new Set(['United States'])}};
 const whereLabel = w => w.startsWith('r:') ? REG[w].label : w.slice(2);
 const whereSet = w => w.startsWith('r:') ? REG[w].set : new Set([w.slice(2)]);
@@ -131,7 +131,7 @@ function emptyPlot(el, text) {
   Plotly.react(el, [], {paper_bgcolor: '#fff', plot_bgcolor: '#fff', xaxis: {visible: false}, yaxis: {visible: false},
     annotations: [{text, xref: 'paper', yref: 'paper', x: 0.5, y: 0.5, showarrow: false, font: {family: FONT, size: rem() * 1.1, color: P.ink60}}]}, CFG);
 }
-const placeNote = (where, what) => where === 'r:ALL' ? '' : ` ${what} located in ${whereLabel(where).replace('Europe (31 countries)', 'the 31 European countries').replace('EU-27', 'the EU-27').replace(/^United States$/, 'the United States')}.`;
+const placeNote = (where, what) => where === 'r:ALL' ? ' Graduates of universities in the 31 European countries and the US, wherever they work.' : ` ${what} located in ${whereLabel(where).replace('Europe (31 countries)', 'the 31 European countries').replace('EU-27', 'the EU-27').replace(/^United States$/, 'the United States')}.`;
 const tooFew = (names, unit) => names.length ? ` Not shown, under ${MIN_N} ${unit} in some years: ${names.length > 3 ? names.length + ' degree groups' : names.join(', ')}.` : '';
 
 /* ------------------------------------------------------------ 1: junior share, AI talent vs other graduates */
