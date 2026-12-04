@@ -31,6 +31,11 @@ const HOW = {
        pts: 'Each dot is one degree name as a graduate wrote it. Bigger dots: more graduates wrote it. Dots close together have similar wording and meaning.'},
   s5: {main: 'For each year: every job started since 2015 and held by anyone who graduated since 2005, whatever their experience; the line is the share that are junior jobs. The left panel splits that share by predicted sex, the right panel by highest degree on file, on one shared vertical scale.'}};
 const how = (slide, key, extra) => { $(slide + '-how').textContent = HOW[slide][key] + (extra || ''); };
+/* the sex selector on slides 1 and 2: 'all' keeps the every-graduate series; 'Female' and 'Male' count one predicted sex */
+const SEX = ['Female', 'Male'];
+const sexNote = sex => sex === 'all' ? '' : ` Every job here belongs to a ${sex.toLowerCase()} graduate; sex is predicted per person by Revelio, not self-declared.`;
+/* a sex-split array carries one extra column before junior_n and n, in the same place as the array it splits */
+const pickSex = (key, sex) => sex === 'all' ? CY[key] : CY[key + '_sex'].filter(r => r[r.length - 3] === SEX.indexOf(sex));
 
 
 function lay(extra) {
@@ -137,17 +142,18 @@ const tooFew = (names, unit) => names.length ? ` Not shown, under ${MIN_N} ${uni
 
 /* ------------------------------------------------------------ 1: junior share, AI talent vs other graduates */
 /* default: the report's like-for-like measure (jobs held in the first five years after graduating); 'old' = the earlier measure, kept to show why it misleads */
-const S1 = {view: 'share', where: 'r:ALL'}, PIVOT = D.meta.pivot, FULL = D.meta.last_full_year;
+const S1 = {view: 'share', sex: 'all', where: 'r:ALL'}, PIVOT = D.meta.pivot, FULL = D.meta.last_full_year;
 /* band and note over the partial last year of a calendar-year chart */
 const provBand = y => ({type: 'rect', xref: 'x', yref: 'paper', x0: y - 0.5, x1: y + 0.5, y0: 0, y1: 1, fillcolor: rgba(P.mocha, .22), line: {width: 0}, layer: 'below'});
 const provNote = y => ({x: y + 0.5, xanchor: 'right', y: 1, xref: 'x', yref: 'paper', yanchor: 'bottom', text: y + ': January to September, provisional', showarrow: false, font: {size: rem() * 0.8, color: P.brown}});
 function drawS1(morph) {
   const old = S1.view === 'old', el = $('s1-plot'), r = rem(), AI = 'AI talent', OT = 'Other graduates';
-  /* first5 rows: [country, year, degree group, AI flag, junior_n, n]; old rows: [country, year, AI flag, junior_n, n] */
-  const all = old ? series(CY.old, S1.where, 'cal_year', row => row[2] ? AI : OT) : series(CY.first5, S1.where, 'cal_year', row => row[3] ? AI : OT);
+  /* first5 rows: [country, year, degree group, AI flag, junior_n, n]; old rows: [country, year, AI flag, junior_n, n];
+     the same rows with a sex column before junior_n and n when a sex is chosen */
+  const all = old ? series(pickSex('old', S1.sex), S1.where, 'cal_year', row => row[2] ? AI : OT) : series(pickSex('first5', S1.sex), S1.where, 'cal_year', row => row[3] ? AI : OT);
   const years = [...new Set(Object.values(all).flat().map(d => d.cal_year))].sort(), y0 = years[0], y1 = years[years.length - 1];
   const {kept, dropped} = solid(all, years.length), ai = kept[AI], ot = kept[OT];
-  const note = placeNote(S1.where, 'Jobs') + tooFew(dropped, 'jobs');
+  const note = placeNote(S1.where, 'Jobs') + sexNote(S1.sex) + tooFew(dropped, 'jobs');
   const ytitle = old ? 'Share of jobs that are junior jobs, all graduates since 2005' : 'Share of jobs that are junior jobs, graduates in their first five years';
   if (!ot || (S1.view === 'gap' && !ai)) emptyPlot(el, `Too few jobs in ${whereLabel(S1.where)} to show this view`);
   else if (S1.view === 'gap') {
@@ -171,14 +177,17 @@ function drawS1(morph) {
 }
 chips('s1-chips', v => { const prev = S1.view, el = $('s1-plot'); if (v === prev) return; S1.view = v;
   if (v === 'gap' || prev === 'gap') crossfade(el, () => drawS1()); else { clearTimeout(el._cf); el.style.opacity = 1; drawS1(true); } });
+chips('s1-sex', v => { const el = $('s1-plot'); if (v === S1.sex) return; S1.sex = v;
+  if (S1.view === 'gap') crossfade(el, () => drawS1()); else { clearTimeout(el._cf); el.style.opacity = 1; drawS1(true); } });
 fillWhere('s1-where', S1, () => { const el = $('s1-plot'); if (S1.view === 'gap') crossfade(el, () => drawS1()); else { clearTimeout(el._cf); el.style.opacity = 1; drawS1(true); } });
 
 /* ------------------------------------------------------------ 2: CS vs other fields */
-const S2 = {measure: 'stock', view: 'cs', where: 'r:ALL'};
+const S2 = {measure: 'stock', view: 'cs', sex: 'all', where: 'r:ALL'};
 function drawS2(fadeOthers) {
   const stock = S2.measure === 'stock', xk = stock ? 'cal_year' : 'cohort', el = $('s2-plot'), r = rem(), unit = stock ? 'jobs' : 'graduates';
-  /* first5 rows: [country, year, degree group, AI flag, junior_n, n]; entry rows: [country, graduation year, degree group, junior_n, n]; group -1 = no usable degree name */
-  const rows = stock ? CY.first5 : CY.entry, nice = g => g === CS ? 'Computer science' : g;
+  /* first5 rows: [country, year, degree group, AI flag, junior_n, n]; entry rows: [country, graduation year, degree group, junior_n, n];
+     the same rows with a sex column before junior_n and n when a sex is chosen. group -1 = no usable degree name */
+  const rows = pickSex(stock ? 'first5' : 'entry', S2.sex), nice = g => g === CS ? 'Computer science' : g;
   const byGroup = series(rows, S2.where, xk, row => row[2] < 0 ? null : CY.groups[row[2]]);
   const byCs = series(rows, S2.where, xk, row => row[2] < 0 ? null : CY.groups[row[2]] === CS ? 'CS' : 'non-CS');
   const xs = [...new Set(Object.values(byCs).flat().map(d => d[xk]))].sort((a, b) => a - b), first = xs[0], last = xs[xs.length - 1];
@@ -191,7 +200,7 @@ function drawS2(fadeOthers) {
   const empty = () => emptyPlot(el, `Too few ${unit} in ${whereLabel(S2.where)} to show this view`);
   if (el.removeAllListeners) { el.removeAllListeners('plotly_hover'); el.removeAllListeners('plotly_unhover'); }
   el.classList.remove('fadeothers');
-  let note = placeNote(S2.where, stock ? 'Jobs' : 'Starting jobs');
+  let note = placeNote(S2.where, stock ? 'Jobs' : 'Starting jobs') + sexNote(S2.sex);
   if (S2.view === 'cs') {
     const {kept, dropped} = solid(byCs, xs.length), c = kept.CS, n = kept['non-CS'];
     note += tooFew(dropped.map(k => k === 'CS' ? 'Computer science' : 'All other degrees'), unit);
@@ -222,6 +231,7 @@ function drawS2(fadeOthers) {
   fitPlot(el);
 }
 chips('s2-measure', v => { if (v === S2.measure) return; S2.measure = v; crossfade($('s2-plot'), () => drawS2()); });
+chips('s2-sex', v => { if (v === S2.sex) return; S2.sex = v; crossfade($('s2-plot'), () => drawS2()); });
 chips('s2-view', v => { if (v === S2.view) return; S2.view = v; const el = $('s2-plot');
   if (v === 'all') { clearTimeout(el._cf); el.style.opacity = 1; drawS2(true); } else crossfade(el, () => drawS2()); });
 fillWhere('s2-where', S2, () => crossfade($('s2-plot'), () => drawS2()));

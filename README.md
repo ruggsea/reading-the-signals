@@ -11,8 +11,8 @@ network: `python3 -m http.server` in this folder.
 
 | Slide | Chart | Data |
 |---|---|---|
-| 1 | Share of early-career graduates in work who are in a junior role, AI talent vs other graduates (plus the difference, and the older all-graduates measure for comparison) | `data/junior_first5_by_field_ai.csv` (new); `junior_stock_ai_vs_not.csv` from the report for the comparison view |
-| 2 | Computer science vs all other degrees, or all 15 degree groups; all jobs in the first five years, or starting job only | `data/junior_first5_by_field_ai.csv` (new); `entry_by_fieldgroup_cohort.csv` from the report |
+| 1 | Share of early-career graduates in work who are in a junior role, AI talent vs other graduates (plus the difference, and the older all-graduates measure for comparison), for all graduates or one predicted sex | `data/junior_first5_by_field_ai.csv` (new); `junior_stock_ai_vs_not.csv` from the report for the comparison view; `data/junior_first5_by_sex.csv`, `data/junior_old_by_sex.csv` for the sex selector |
+| 2 | Computer science vs all other degrees, or all 15 degree groups; all jobs in the first five years, or starting job only; for all graduates or one predicted sex | `data/junior_first5_by_field_ai.csv` (new); `entry_by_fieldgroup_cohort.csv` from the report; `data/junior_first5_by_sex.csv`, `data/entry_by_sex.csv` for the sex selector |
 | 3 | Where a first internship leads: region or country, start period, and a later step (did they move up, or who hired them) | `data/internship_flows_country_year.csv` (new) |
 | 4 | Map of degree names (sentence embeddings projected with UMAP), as hexagons or as single names | `field_map` and the 60,000-point cloud from the report |
 
@@ -22,7 +22,7 @@ quote it, and here it appears only as a labelled comparison.
 
 ## Rebuilding
 
-Numbers come from the Oct-2026 report in `revelio_ai` (`figures/longitudinal_careers_2026`) and three aggregations
+Numbers come from the Oct-2026 report in `revelio_ai` (`figures/longitudinal_careers_2026`) and four aggregations
 computed on Snowflake with that repo's engine (`sf_engine.py`, session-temporary objects only):
 
 ```
@@ -30,8 +30,10 @@ cd ~/Projects/revelio_ai
 export REVELIO_BASIS=2026 REVELIO_SUFFIX=full2026 REVELIO_ENGINE=snowflake
 .venv/bin/python <this repo>/build/pull_snowflake.py   <this repo>/data    # internships (its second part is no longer used)
 .venv/bin/python <this repo>/build/pull_likeforlike.py <this repo>/data    # junior share, first five years, by AI talent and field
+.venv/bin/python <this repo>/build/pull_sex.py         <this repo>/data    # the same three series, by predicted sex
 .venv/bin/python <this repo>/build/build_data.py                           # data/deck_data.js
 python3 <this repo>/build/inline_logo.py                                   # index.html from build/index.src.html
+.venv/bin/python <this repo>/build/check_sex.py                            # the sex numbers, read back from deck_data.js
 ```
 
 The scripts stop if the new files do not reproduce the released ones:
@@ -63,3 +65,19 @@ Each file is written only if its totals over countries equal the file the slides
 shows the same numbers as before. The browser sums the rows for the chosen region; a line is drawn only if every point
 rests on at least 500 jobs (or graduates), and the how-to-read line names what was left out.
 `node build/qa_country.cjs <path to playwright>` renders the selector for large and small countries (`PORT=` sets the port).
+
+## Sex selector on slides 1 and 2
+
+`build/pull_sex.py` (same Snowflake engine, session-temporary objects only) splits the same three series by the sex
+Revelio predicts for each person (`INDIVIDUAL_USER.SEX_PREDICTED`), keeping the country column so the where selector
+and the sex selector work together. Each file is written only if its rows add up, sex by sex, to the country file the
+slides already use: same person-years, same junior jobs, cell by cell. People with no prediction are kept in the csv as
+`not predicted` so the sum still reconciles, and left out of the deck, which offers All, Female and Male.
+
+All is the series the slides showed before the selector existed: with All chosen the browser reads `cy.first5`,
+`cy.old` and `cy.entry` exactly as before, and only a chosen sex reads the `*_sex` arrays. The how-to-read line says,
+only when a sex is chosen, whose jobs are counted. `build/check_sex.py` reads the built `data/deck_data.js` back and
+prints the last year's All, Female and Male, and checks the all-graduates-since-2005 split against
+`data/junior_stock_by_gender.csv` (the slide-5 file: Female 60.3%, Male 50.4% in 2026).
+`node build/qa_sex.cjs <path to playwright>` renders the selector across the views, measures and countries
+(`PORT=` sets the port); the screenshots go to `qa/`.
