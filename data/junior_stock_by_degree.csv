@@ -1,0 +1,145 @@
+cal_year,grp,degree,junior_n,n
+2015,AI talent,Associate,4264,5938
+2015,AI talent,Bachelor,95659,130926
+2015,AI talent,Doctor,95981,128644
+2015,AI talent,MBA,16848,38975
+2015,AI talent,Master,227371,314136
+2015,AI talent,no higher-education degree on file,73972,125723
+2015,Other graduates,Associate,840291,997706
+2015,Other graduates,Bachelor,6678778,8411730
+2015,Other graduates,Doctor,943385,1306505
+2015,Other graduates,MBA,690806,1315058
+2015,Other graduates,Master,5089198,6943250
+2015,Other graduates,no higher-education degree on file,5683121,7705360
+2016,AI talent,Associate,7994,11354
+2016,AI talent,Bachelor,176330,248723
+2016,AI talent,Doctor,165552,230888
+2016,AI talent,MBA,28260,71930
+2016,AI talent,Master,410026,588101
+2016,AI talent,no higher-education degree on file,134338,237761
+2016,Other graduates,Associate,1552725,1863613
+2016,Other graduates,Bachelor,12034340,15477567
+2016,Other graduates,Doctor,1619408,2330003
+2016,Other graduates,MBA,1201255,2417548
+2016,Other graduates,Master,8893841,12552631
+2016,Other graduates,no higher-education degree on file,10292217,14266204
+2017,AI talent,Associate,11008,15890
+2017,AI talent,Bachelor,244772,352248
+2017,AI talent,Doctor,216149,311563
+2017,AI talent,MBA,35028,96444
+2017,AI talent,Master,561734,826259
+2017,AI talent,no higher-education degree on file,183091,331946
+2017,Other graduates,Associate,2084804,2530785
+2017,Other graduates,Bachelor,15912294,20865801
+2017,Other graduates,Doctor,2060346,3065783
+2017,Other graduates,MBA,1512816,3219229
+2017,Other graduates,Master,11519416,16739406
+2017,Other graduates,no higher-education degree on file,13786409,19456379
+2018,AI talent,Associate,13638,20013
+2018,AI talent,Bachelor,312703,456785
+2018,AI talent,Doctor,252316,376423
+2018,AI talent,MBA,38459,114498
+2018,AI talent,Master,702939,1055601
+2018,AI talent,no higher-education degree on file,228135,420188
+2018,Other graduates,Associate,2537209,3111141
+2018,Other graduates,Bachelor,19195602,25573609
+2018,Other graduates,Doctor,2377564,3655221
+2018,Other graduates,MBA,1711266,3826952
+2018,Other graduates,Master,13594578,20247431
+2018,Other graduates,no higher-education degree on file,16774761,23989918
+2019,AI talent,Associate,15878,23739
+2019,AI talent,Bachelor,374688,553795
+2019,AI talent,Doctor,275342,423986
+2019,AI talent,MBA,39699,127441
+2019,AI talent,Master,818258,1256193
+2019,AI talent,no higher-education degree on file,267468,498268
+2019,Other graduates,Associate,2894683,3582866
+2019,Other graduates,Bachelor,21737681,29399669
+2019,Other graduates,Doctor,2573129,4083566
+2019,Other graduates,MBA,1814805,4250366
+2019,Other graduates,Master,15042176,22930045
+2019,Other graduates,no higher-education degree on file,19082533,27629027
+2020,AI talent,Associate,16896,26053
+2020,AI talent,Bachelor,402576,615015
+2020,AI talent,Doctor,272375,440360
+2020,AI talent,MBA,38536,133710
+2020,AI talent,Master,861349,1374023
+2020,AI talent,no higher-education degree on file,288578,552796
+2020,Other graduates,Associate,2994878,3768153
+2020,Other graduates,Bachelor,22122985,30737104
+2020,Other graduates,Doctor,2569634,4259482
+2020,Other graduates,MBA,1764970,4396742
+2020,Other graduates,Master,15002996,23762426
+2020,Other graduates,no higher-education degree on file,19677743,29178269
+2021,AI talent,Associate,19900,31005
+2021,AI talent,Bachelor,480719,741700
+2021,AI talent,Doctor,278742,474317
+2021,AI talent,MBA,40080,148348
+2021,AI talent,Master,984705,1609028
+2021,AI talent,no higher-education degree on file,346962,662154
+2021,Other graduates,Associate,3321326,4220374
+2021,Other graduates,Bachelor,24810347,34999971
+2021,Other graduates,Doctor,2653406,4584273
+2021,Other graduates,MBA,1863099,4812564
+2021,Other graduates,Master,16436211,26588747
+2021,Other graduates,no higher-education degree on file,22240812,33147962
+2022,AI talent,Associate,22969,36061
+2022,AI talent,Bachelor,537686,844731
+2022,AI talent,Doctor,271858,493875
+2022,AI talent,MBA,38913,155513
+2022,AI talent,Master,1019298,1728437
+2022,AI talent,no higher-education degree on file,396991,759967
+2022,Other graduates,Associate,3578312,4608084
+2022,Other graduates,Bachelor,26352998,37986540
+2022,Other graduates,Doctor,2624870,4779660
+2022,Other graduates,MBA,1855777,5044156
+2022,Other graduates,Master,16915121,28277387
+2022,Other graduates,no higher-education degree on file,24425132,36716422
+2023,AI talent,Associate,24740,39759
+2023,AI talent,Bachelor,560554,911898
+2023,AI talent,Doctor,246781,491204
+2023,AI talent,MBA,34962,155311
+2023,AI talent,Master,963323,1736132
+2023,AI talent,no higher-education degree on file,423543,830681
+2023,Other graduates,Associate,3600752,4718138
+2023,Other graduates,Bachelor,25906612,38543308
+2023,Other graduates,Doctor,2461696,4787719
+2023,Other graduates,MBA,1709834,4992319
+2023,Other graduates,Master,16080702,28226713
+2023,Other graduates,no higher-education degree on file,25049614,38389192
+2024,AI talent,Associate,26998,44966
+2024,AI talent,Bachelor,576448,984916
+2024,AI talent,Doctor,224298,496641
+2024,AI talent,MBA,32618,161075
+2024,AI talent,Master,904202,1760002
+2024,AI talent,no higher-education degree on file,451379,916265
+2024,Other graduates,Associate,3572640,4756845
+2024,Other graduates,Bachelor,25174924,38797826
+2024,Other graduates,Doctor,2280800,4786056
+2024,Other graduates,MBA,1578961,4976967
+2024,Other graduates,Master,15094859,27921996
+2024,Other graduates,no higher-education degree on file,25289085,39578638
+2025,AI talent,Associate,27900,48524
+2025,AI talent,Bachelor,542124,997580
+2025,AI talent,Doctor,199360,497383
+2025,AI talent,MBA,29429,166291
+2025,AI talent,Master,822976,1759111
+2025,AI talent,no higher-education degree on file,458465,977998
+2025,Other graduates,Associate,3434456,4660015
+2025,Other graduates,Bachelor,23590927,37834957
+2025,Other graduates,Doctor,2061832,4716212
+2025,Other graduates,MBA,1434603,4906074
+2025,Other graduates,Master,13867482,27146521
+2025,Other graduates,no higher-education degree on file,24577158,39518793
+2026,AI talent,Associate,24010,43904
+2026,AI talent,Bachelor,423475,853331
+2026,AI talent,Doctor,162445,450640
+2026,AI talent,MBA,23733,151487
+2026,AI talent,Master,652041,1533180
+2026,AI talent,no higher-education degree on file,379484,865491
+2026,Other graduates,Associate,3041386,4195151
+2026,Other graduates,Bachelor,20032460,33408322
+2026,Other graduates,Doctor,1759414,4314433
+2026,Other graduates,MBA,1225768,4472920
+2026,Other graduates,Master,11782206,24197350
+2026,Other graduates,no higher-education degree on file,21186589,35159425
