@@ -101,6 +101,18 @@ partial = [int(c) for c in windows.index[(windows.complete_2y_pct < 100) & (wind
 assert partial and partial == list(range(partial[0], int(entry_field.cohort.max()) + 1)), partial
 last_window = [int(windows.loc[partial, "min_months_observed"].min()), int(windows.loc[partial, "max_months_observed"].max())]
 
+# ---- slide 5: the same junior share split by predicted sex and by highest degree on file
+# The two files come from the earlier lineage (commit 8b95005) and are a breakdown of the report's junior_ai series.
+gender = pd.read_csv(os.path.join(DATA, "junior_stock_by_gender.csv"))
+degree = pd.read_csv(os.path.join(DATA, "junior_stock_by_degree.csv"))
+ja = junior_ai.assign(junior_n=junior_ai.junior_pct * junior_ai.n / 100).set_index(["cal_year", "grp"])
+for name, df in (("gender", gender), ("degree", degree)):
+    t = df.groupby(["cal_year", "grp"])[["junior_n", "n"]].sum()
+    assert (t.n == ja.n).all(), f"{name} rows do not cover the same person-years as junior_ai"
+    assert (100 * t.junior_n / t.n - ja.junior_pct).abs().max() < 1e-9, f"{name} shares do not reconcile to junior_ai"
+by_gender = share(gender[gender.gender.ne("empty")], ["cal_year", "gender"])   # the residual unpredicted-sex rows stay out of the two sex lines
+by_degree = share(degree, ["cal_year", "degree"])
+
 # ---- slide 3: internships
 fl = pd.read_csv(os.path.join(DATA, "internship_flows_country_year.csv"))
 old = pd.read_csv(os.path.join(FIG, "internship_pathway_flows.csv"))
@@ -173,6 +185,8 @@ out = dict(
     meta=dict(rep["meta"], unclassified_pct=round(unclassified_pct, 1), internships=int(fl.n.sum()), last_cohort_months=last_window, partial_cohorts=partial,
               pivot=PIVOT, last_full_year=LAST_FULL, fixed_mix=fixed_mix),
     cy=cy,
+    stock_gender=rec(by_gender[["cal_year", "gender", "junior_pct", "n"]]),
+    stock_degree=rec(by_degree[["cal_year", "degree", "junior_pct", "n"]]),
     flows=dict(countries=names, eu31=EU31, eu27=[c for c in EU31 if c not in NON_EU27], s2=S2, co=CO, s3=S3, rows=flows),
     field_map=fm,
 )
@@ -182,3 +196,6 @@ open(tmp, "w", encoding="utf-8").write(js)
 os.replace(tmp, os.path.join(DATA, "deck_data.js"))
 print(f"deck_data.js {len(js)/1e6:.1f} MB; flows rows {len(flows)}; unclassified person-years {unclassified_pct:.1f}%")
 print(cs.pivot(index="cal_year", columns="grp", values="junior_pct").round(1).to_string())
+for label, df, key in (("sex", by_gender, "gender"), ("degree", by_degree, "degree")):
+    last = df[df.cal_year == df.cal_year.max()].sort_values("junior_pct", ascending=False)
+    print(f"{label} {int(df.cal_year.max())}: " + "; ".join(f"{r[key]} {r['junior_pct']:.1f}% (n={int(r['n']):,})" for _, r in last.iterrows()))

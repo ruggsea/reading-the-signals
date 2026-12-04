@@ -28,7 +28,8 @@ const HOW = {
        post: 'Each hexagon groups similar degree names. Colour: of 2023–24 graduates with those names who had a starting job, the share whose starting job was a junior job. Grey: under 30 graduates.',
        chg: 'Each hexagon groups similar degree names. Colour: the share with a junior starting job among 2023–24 graduates minus the share among 2015–19 graduates, in percentage points.',
        ai: 'Each hexagon groups similar degree names. Colour: the share of graduates with those names who are AI talent. Grey: under 30 graduates.',
-       pts: 'Each dot is one degree name as a graduate wrote it. Bigger dots: more graduates wrote it. Dots close together have similar wording and meaning.'}};
+       pts: 'Each dot is one degree name as a graduate wrote it. Bigger dots: more graduates wrote it. Dots close together have similar wording and meaning.'},
+  s5: {main: 'For each year: every job started since 2015 and held by anyone who graduated since 2005, whatever their experience; the line is the share that are junior jobs. The left panel splits that share by predicted sex, the right panel by highest degree on file, on one shared vertical scale.'}};
 const how = (slide, key, extra) => { $(slide + '-how').textContent = HOW[slide][key] + (extra || ''); };
 
 
@@ -410,8 +411,43 @@ function initMap() {
   mapResize = resize; new ResizeObserver(resize).observe(cv); resize(); colour();
 }
 
+/* ------------------------------------------------------------ 5: junior share by sex and by highest degree */
+const S5 = {SEX: ['Female', 'Male'], SHORT: {'no higher-education degree on file': 'no degree on file'}};
+function drawS5() {
+  const r = rem(), el = $('s5-plot'), G = D.stock_gender, DG = D.stock_degree;
+  const short = g => S5.SHORT[g] || g, tail = s => s.rows[s.rows.length - 1];
+  const pick = (rows, key, order) => order.map(g => ({g, rows: rows.filter(d => d[key] === g).sort(by('cal_year'))})).filter(s => s.rows.length);
+  const gColour = {Female: P.orange, Male: P.petrol}, dPal = [P.orange, P.steel, P.mocha, P.petrol, P.blue, P.brown];
+  const gS = pick(G, 'gender', S5.SEX);
+  /* the degree lines, ordered by their last value so the lines and their labels stack predictably */
+  const dS = pick(DG, 'degree', [...new Set(DG.map(d => d.degree))]
+    .map(g => { const s = DG.filter(d => d.degree === g); return {g, v: s[s.length - 1].junior_pct}; })
+    .sort((a, b) => b.v - a.v).map(o => o.g));
+  const dColour = {}; dS.forEach((s, i) => { dColour[s.g] = dPal[i % dPal.length]; });
+  const years = [...new Set(G.map(d => d.cal_year))].sort((a, b) => a - b), first = years[0], last = years[years.length - 1], span = [first - 0.5, last + 0.5];
+  /* one vertical scale for both panels, so a share in one can be read against a share in the other */
+  const vals = [...gS, ...dS].flatMap(s => s.rows.map(d => d.junior_pct));
+  const rng = [Math.floor(Math.min(...vals) / 5) * 5, Math.ceil(Math.max(...vals) / 5) * 5];
+  const ax2 = {showgrid: false, showline: true, linecolor: P.black, ticks: 'outside', ticklen: r * 0.3, tickcolor: P.black,
+    tickfont: {size: r * 0.9, color: P.ink60}, dtick: 2, range: span, title: {text: 'Year', font: {size: r * 0.9}}};
+  const ends = rows => rows.map(s => ({x: last, y: tail(s).junior_pct, text: '<b>' + s.name + '</b><br>' + p1(tail(s).junior_pct), color: s.color, big: 1}));
+  const gEnds = ends(gS.map(s => ({rows: s.rows, name: s.g, color: gColour[s.g]})));
+  const dEnds = ends(dS.map(s => ({rows: s.rows, name: esc(short(s.g)), color: dColour[s.g]})));
+  const titles = [{x: 0.5, y: 1, xref: 'x domain', yref: 'paper', yanchor: 'bottom', text: 'By predicted sex', showarrow: false, font: {size: r * 0.95, color: P.ink60}},
+    {x: 0.5, y: 1, xref: 'x2 domain', yref: 'paper', yanchor: 'bottom', text: 'By highest degree on file', showarrow: false, font: {size: r * 0.95, color: P.ink60}}];
+  const traces = gS.map(s => line(s.rows, 'cal_year', s.g, gColour[s.g], {mode: 'lines', line: {color: gColour[s.g], width: r * 0.26}}))
+    .concat(dS.map(s => line(s.rows, 'cal_year', short(s.g), dColour[s.g], {mode: 'lines', line: {color: dColour[s.g], width: r * 0.2}, xaxis: 'x2', yaxis: 'y2'})));
+  const anns = endLabels(gEnds, rng).concat(endLabels(dEnds, rng, 0.09).map(a => Object.assign({}, a, {xref: 'x2', yref: 'y2', ayref: 'y2'})), titles);
+  Plotly.react(el, traces, lay({xaxis: {domain: [0, 0.375], dtick: 2, range: span, title: {text: 'Year', font: {size: r * 0.9}}},
+    xaxis2: Object.assign({}, ax2, {domain: [0.50, 0.845], anchor: 'y2'}), yaxis: {range: rng},
+    yaxis2: {domain: [0, 1], anchor: 'x2', matches: 'y', showticklabels: false, showgrid: false, showline: false, ticks: ''},
+    margin: {l: r * 5, r: r * 10, t: r * 2.6, b: r * 2.4}, annotations: anns}), CFG);
+  how('s5', 'main');
+  fitPlot(el);
+}
+
 /* ------------------------------------------------------------ reveal wiring */
-const DRAW = {s1: drawS1, s2: drawS2, s3: drawS3, s4: () => { if (mapResize) mapResize(); else initMap(); }};
+const DRAW = {s1: drawS1, s2: drawS2, s3: drawS3, s5: drawS5, s4: () => { if (mapResize) mapResize(); else initMap(); }};
 function show(slide, arrive) { const k = slide && slide.dataset.chart; if (!k) return;
   requestAnimationFrame(() => { DRAW[k](); const el = $(k + '-plot'); if (arrive && el && k !== 's3') drawIn(el); }); }
 Reveal.initialize({disableLayout: true, display: 'flex', controls: false, progress: true, hash: true, slideNumber: 'c/t',
