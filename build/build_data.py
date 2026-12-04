@@ -46,6 +46,20 @@ cs = cl.assign(grp=cl.fgroup.eq(CS).map({True: "CS", False: "non-CS"})).groupby(
 cs["junior_pct"] = 100 * cs.junior_n / cs.n
 unclassified_pct = 100 * stock[stock.fgroup.isna()].n.sum() / stock.n.sum()
 
+# ---- slide 2b: the same junior share split by predicted sex and by highest degree
+gender = pd.read_csv(os.path.join(DATA, "junior_stock_by_gender.csv"))
+degree = pd.read_csv(os.path.join(DATA, "junior_stock_by_degree.csv"))
+for name, df, key in (("gender", gender, "gender"), ("degree", degree, "degree")):
+    s = df.groupby(["cal_year", "grp"])[["junior_n", "n"]].sum()
+    assert (s.n == ref.n).all(), f"{name} rows do not cover the same person-years as junior_stock_ai_vs_not.csv"
+    t = df.groupby(["cal_year"])[["junior_n", "n"]].sum()
+    assert (t.n == df.groupby("cal_year").n.sum()).all() and (t.junior_n == df.groupby("cal_year").junior_n.sum()).all()
+by_gender = gender.dropna(subset=["gender"]).groupby(["cal_year", "gender"])[["junior_n", "n"]].sum().reset_index()
+by_gender["junior_pct"] = 100 * by_gender.junior_n / by_gender.n
+by_degree = degree.dropna(subset=["degree"]).groupby(["cal_year", "degree"])[["junior_n", "n"]].sum().reset_index()
+by_degree["junior_pct"] = 100 * by_degree.junior_n / by_degree.n
+_unused = sorted(set(gender.gender.dropna())), sorted(set(degree.degree.dropna()))
+
 entry_cs = pd.read_csv(os.path.join(FIG, "entry_cs_vs_noncs_by_cohort.csv"))
 entry_field = pd.read_csv(os.path.join(FIG, "entry_by_fieldgroup_cohort.csv")).dropna(subset=["fgroup"])
 
@@ -77,6 +91,8 @@ out = dict(
     junior_mix=rep["junior_mix"],
     stock_cs=rec(cs[["cal_year", "grp", "junior_pct", "n"]]),
     stock_field=rec(by_field[["cal_year", "fgroup", "junior_pct", "n"]]),
+    stock_gender=rec(by_gender[["cal_year", "gender", "junior_pct", "n"]]),
+    stock_degree=rec(by_degree[["cal_year", "degree", "junior_pct", "n"]]),
     entry_cs=rec(entry_cs[["cohort", "grp", "junior_pct", "n"]]),
     entry_field=rec(entry_field[["cohort", "fgroup", "junior_pct", "n"]]),
     flows=dict(countries=names, eu31=EU31, eu27=[c for c in EU31 if c not in NON_EU27], s2=S2, co=CO, s3=S3, rows=flows),
@@ -88,3 +104,6 @@ open(tmp, "w", encoding="utf-8").write(js)
 os.replace(tmp, os.path.join(DATA, "deck_data.js"))
 print(f"deck_data.js {len(js)/1e6:.1f} MB; flows rows {len(flows)}; unclassified person-years {unclassified_pct:.1f}%")
 print(cs.pivot(index="cal_year", columns="grp", values="junior_pct").round(1).to_string())
+for label, df, key in (("gender", by_gender, "gender"), ("degree", by_degree, "degree")):
+    last = df[df.cal_year == df.cal_year.max()].sort_values("junior_pct", ascending=False)
+    print(f"{label} {int(df.cal_year.max())}: " + "; ".join(f"{r[key]} {r['junior_pct']:.1f}% (n={int(r['n']):,})" for _, r in last.iterrows()))
