@@ -1,0 +1,2332 @@
+cal_year,country,grp,sex,junior_n,n
+2015,Austria,AI talent,Female,609,773
+2015,Austria,AI talent,Male,1859,2561
+2015,Austria,Other graduates,Female,37823,49174
+2015,Austria,Other graduates,Male,33623,49478
+2015,Austria,Other graduates,empty,31,60
+2015,Belgium,AI talent,Female,885,1235
+2015,Belgium,AI talent,Male,2849,4300
+2015,Belgium,Other graduates,Female,105802,130691
+2015,Belgium,Other graduates,Male,86393,121045
+2015,Belgium,Other graduates,empty,137,207
+2015,Bulgaria,AI talent,Female,254,364
+2015,Bulgaria,AI talent,Male,599,898
+2015,Bulgaria,AI talent,empty,1,1
+2015,Bulgaria,Other graduates,Female,18936,25813
+2015,Bulgaria,Other graduates,Male,18563,27241
+2015,Bulgaria,Other graduates,empty,165,275
+2015,Croatia,AI talent,Female,152,196
+2015,Croatia,AI talent,Male,361,497
+2015,Croatia,AI talent,empty,1,1
+2015,Croatia,Other graduates,Female,11948,15156
+2015,Croatia,Other graduates,Male,8603,11953
+2015,Croatia,Other graduates,empty,45,73
+2015,Cyprus,AI talent,Female,84,112
+2015,Cyprus,AI talent,Male,283,413
+2015,Cyprus,Other graduates,Female,6869,8799
+2015,Cyprus,Other graduates,Male,6275,8790
+2015,Cyprus,Other graduates,empty,52,87
+2015,Czech Republic,AI talent,Female,648,895
+2015,Czech Republic,AI talent,Male,1347,1977
+2015,Czech Republic,AI talent,empty,0,2
+2015,Czech Republic,Other graduates,Female,51746,68468
+2015,Czech Republic,Other graduates,Male,34534,51226
+2015,Czech Republic,Other graduates,empty,182,256
+2015,Denmark,AI talent,Female,1165,1532
+2015,Denmark,AI talent,Male,3340,4820
+2015,Denmark,AI talent,empty,2,2
+2015,Denmark,Other graduates,Female,124911,155147
+2015,Denmark,Other graduates,Male,92231,132028
+2015,Denmark,Other graduates,empty,52,89
+2015,Estonia,AI talent,Female,137,209
+2015,Estonia,AI talent,Male,303,493
+2015,Estonia,Other graduates,Female,7041,10435
+2015,Estonia,Other graduates,Male,4853,7959
+2015,Estonia,Other graduates,empty,27,67
+2015,Finland,AI talent,Female,1595,2200
+2015,Finland,AI talent,Male,1835,2578
+2015,Finland,AI talent,empty,1,1
+2015,Finland,Other graduates,Female,91881,115346
+2015,Finland,Other graduates,Male,31195,43006
+2015,Finland,Other graduates,empty,108,186
+2015,France,AI talent,Female,6318,8559
+2015,France,AI talent,Male,18300,25907
+2015,France,AI talent,empty,6,7
+2015,France,Other graduates,Female,690682,873315
+2015,France,Other graduates,Male,558104,776205
+2015,France,Other graduates,empty,867,1220
+2015,Germany,AI talent,Female,6707,8898
+2015,Germany,AI talent,Male,22579,30506
+2015,Germany,AI talent,empty,3,7
+2015,Germany,Other graduates,Female,298424,393711
+2015,Germany,Other graduates,Male,324464,474247
+2015,Germany,Other graduates,empty,301,513
+2015,Greece,AI talent,Female,810,995
+2015,Greece,AI talent,Male,2451,3161
+2015,Greece,AI talent,empty,0,2
+2015,Greece,Other graduates,Female,38393,46612
+2015,Greece,Other graduates,Male,34827,46757
+2015,Greece,Other graduates,empty,281,386
+2015,Hungary,AI talent,Female,391,530
+2015,Hungary,AI talent,Male,1385,1952
+2015,Hungary,Other graduates,Female,29586,38866
+2015,Hungary,Other graduates,Male,29648,42196
+2015,Hungary,Other graduates,empty,349,514
+2015,Iceland,AI talent,Female,102,123
+2015,Iceland,AI talent,Male,169,204
+2015,Iceland,Other graduates,Female,3899,5424
+2015,Iceland,Other graduates,Male,2248,3379
+2015,Iceland,Other graduates,empty,18,34
+2015,Ireland,AI talent,Female,1280,1754
+2015,Ireland,AI talent,Male,3012,4531
+2015,Ireland,AI talent,empty,1,1
+2015,Ireland,Other graduates,Female,78566,100357
+2015,Ireland,Other graduates,Male,70695,99026
+2015,Ireland,Other graduates,empty,84,124
+2015,Italy,AI talent,Female,3909,5190
+2015,Italy,AI talent,Male,7352,10525
+2015,Italy,AI talent,empty,2,3
+2015,Italy,Other graduates,Female,338156,411743
+2015,Italy,Other graduates,Male,200847,278119
+2015,Italy,Other graduates,empty,280,403
+2015,Latvia,AI talent,Female,147,228
+2015,Latvia,AI talent,Male,144,235
+2015,Latvia,AI talent,empty,1,1
+2015,Latvia,Other graduates,Female,10510,15530
+2015,Latvia,Other graduates,Male,4107,6466
+2015,Latvia,Other graduates,empty,69,144
+2015,Lithuania,AI talent,Female,215,318
+2015,Lithuania,AI talent,Male,368,532
+2015,Lithuania,AI talent,empty,1,1
+2015,Lithuania,Other graduates,Female,16621,24844
+2015,Lithuania,Other graduates,Male,10776,16846
+2015,Lithuania,Other graduates,empty,149,284
+2015,Luxembourg,AI talent,Female,121,179
+2015,Luxembourg,AI talent,Male,389,622
+2015,Luxembourg,Other graduates,Female,8478,11490
+2015,Luxembourg,Other graduates,Male,9149,14320
+2015,Luxembourg,Other graduates,empty,7,15
+2015,Malta,AI talent,Female,67,83
+2015,Malta,AI talent,Male,170,259
+2015,Malta,Other graduates,Female,6389,8005
+2015,Malta,Other graduates,Male,5487,7773
+2015,Malta,Other graduates,empty,3,4
+2015,Netherlands,AI talent,Female,3463,4810
+2015,Netherlands,AI talent,Male,9009,13448
+2015,Netherlands,AI talent,empty,1,3
+2015,Netherlands,Other graduates,Female,451374,566891
+2015,Netherlands,Other graduates,Male,331400,469071
+2015,Netherlands,Other graduates,empty,322,518
+2015,Norway,AI talent,Female,650,868
+2015,Norway,AI talent,Male,1915,2711
+2015,Norway,Other graduates,Female,65535,87376
+2015,Norway,Other graduates,Male,51012,76033
+2015,Norway,Other graduates,empty,66,105
+2015,Poland,AI talent,Female,1828,2562
+2015,Poland,AI talent,Male,4299,6488
+2015,Poland,AI talent,empty,1,1
+2015,Poland,Other graduates,Female,174038,228975
+2015,Poland,Other graduates,Male,131513,192105
+2015,Poland,Other graduates,empty,361,637
+2015,Portugal,AI talent,Female,973,1299
+2015,Portugal,AI talent,Male,2264,3376
+2015,Portugal,Other graduates,Female,78736,99441
+2015,Portugal,Other graduates,Male,55609,80050
+2015,Portugal,Other graduates,empty,208,318
+2015,Rest of world,AI talent,Female,32178,45110
+2015,Rest of world,AI talent,Male,92512,137855
+2015,Rest of world,AI talent,empty,120,155
+2015,Rest of world,Other graduates,Female,1243644,1718997
+2015,Rest of world,Other graduates,Male,1348004,2135872
+2015,Rest of world,Other graduates,empty,7974,13782
+2015,Romania,AI talent,Female,766,1088
+2015,Romania,AI talent,Male,1577,2320
+2015,Romania,AI talent,empty,1,1
+2015,Romania,Other graduates,Female,57926,77299
+2015,Romania,Other graduates,Male,50048,69495
+2015,Romania,Other graduates,empty,496,750
+2015,Slovakia,AI talent,Female,182,240
+2015,Slovakia,AI talent,Male,409,583
+2015,Slovakia,Other graduates,Female,14306,19541
+2015,Slovakia,Other graduates,Male,12060,17982
+2015,Slovakia,Other graduates,empty,88,145
+2015,Slovenia,AI talent,Female,131,170
+2015,Slovenia,AI talent,Male,292,395
+2015,Slovenia,Other graduates,Female,6591,8781
+2015,Slovenia,Other graduates,Male,3945,5708
+2015,Slovenia,Other graduates,empty,33,61
+2015,Spain,AI talent,Female,3528,5080
+2015,Spain,AI talent,Male,9247,14330
+2015,Spain,AI talent,empty,20,32
+2015,Spain,Other graduates,Female,393277,503310
+2015,Spain,Other graduates,Male,286630,423389
+2015,Spain,Other graduates,empty,1385,2059
+2015,Sweden,AI talent,Female,1560,2195
+2015,Sweden,AI talent,Male,4427,6439
+2015,Sweden,AI talent,empty,1,3
+2015,Sweden,Other graduates,Female,153012,197139
+2015,Sweden,Other graduates,Male,102918,148302
+2015,Sweden,Other graduates,empty,67,107
+2015,Switzerland,AI talent,Female,1768,2505
+2015,Switzerland,AI talent,Male,5396,7975
+2015,Switzerland,AI talent,empty,1,1
+2015,Switzerland,Other graduates,Female,97239,132406
+2015,Switzerland,Other graduates,Male,91247,146204
+2015,Switzerland,Other graduates,empty,96,156
+2015,United Kingdom,AI talent,Female,10104,14432
+2015,United Kingdom,AI talent,Male,25528,38766
+2015,United Kingdom,AI talent,empty,13,19
+2015,United Kingdom,Other graduates,Female,953695,1217619
+2015,United Kingdom,Other graduates,Male,771891,1097783
+2015,United Kingdom,Other graduates,empty,1076,1714
+2015,United States,AI talent,Female,56425,79377
+2015,United States,AI talent,Male,148732,218241
+2015,United States,AI talent,empty,64,91
+2015,United States,Other graduates,Female,5258629,6542395
+2015,United States,Other graduates,Male,4179684,5660098
+2015,United States,Other graduates,empty,2954,5068
+2016,Austria,AI talent,Female,1027,1392
+2016,Austria,AI talent,Male,3198,4566
+2016,Austria,Other graduates,Female,66520,89458
+2016,Austria,Other graduates,Male,58733,90916
+2016,Austria,Other graduates,empty,69,121
+2016,Belgium,AI talent,Female,1556,2260
+2016,Belgium,AI talent,Male,5210,8260
+2016,Belgium,Other graduates,Female,184391,234526
+2016,Belgium,Other graduates,Male,152923,222985
+2016,Belgium,Other graduates,empty,260,399
+2016,Bulgaria,AI talent,Female,433,661
+2016,Bulgaria,AI talent,Male,1041,1670
+2016,Bulgaria,AI talent,empty,1,3
+2016,Bulgaria,Other graduates,Female,34550,48167
+2016,Bulgaria,Other graduates,Male,34060,51183
+2016,Bulgaria,Other graduates,empty,314,524
+2016,Croatia,AI talent,Female,294,393
+2016,Croatia,AI talent,Male,662,904
+2016,Croatia,AI talent,empty,2,2
+2016,Croatia,Other graduates,Female,21591,28000
+2016,Croatia,Other graduates,Male,15796,22481
+2016,Croatia,Other graduates,empty,71,119
+2016,Cyprus,AI talent,Female,151,219
+2016,Cyprus,AI talent,Male,554,815
+2016,Cyprus,Other graduates,Female,12416,16376
+2016,Cyprus,Other graduates,Male,11383,16628
+2016,Cyprus,Other graduates,empty,93,143
+2016,Czech Republic,AI talent,Female,1199,1729
+2016,Czech Republic,AI talent,Male,2575,3873
+2016,Czech Republic,AI talent,empty,1,3
+2016,Czech Republic,Other graduates,Female,95538,129276
+2016,Czech Republic,Other graduates,Male,64413,98216
+2016,Czech Republic,Other graduates,empty,316,490
+2016,Denmark,AI talent,Female,2078,2810
+2016,Denmark,AI talent,Male,6288,9338
+2016,Denmark,AI talent,empty,2,2
+2016,Denmark,Other graduates,Female,228771,288433
+2016,Denmark,Other graduates,Male,170857,250357
+2016,Denmark,Other graduates,empty,113,163
+2016,Estonia,AI talent,Female,242,375
+2016,Estonia,AI talent,Male,539,926
+2016,Estonia,Other graduates,Female,12999,19900
+2016,Estonia,Other graduates,Male,9431,15832
+2016,Estonia,Other graduates,empty,58,137
+2016,Finland,AI talent,Female,2795,4044
+2016,Finland,AI talent,Male,3263,4770
+2016,Finland,AI talent,empty,1,1
+2016,Finland,Other graduates,Female,160047,207300
+2016,Finland,Other graduates,Male,54241,78001
+2016,Finland,Other graduates,empty,216,345
+2016,France,AI talent,Female,10123,14613
+2016,France,AI talent,Male,30662,46193
+2016,France,AI talent,empty,9,11
+2016,France,Other graduates,Female,1146184,1507192
+2016,France,Other graduates,Male,939278,1372650
+2016,France,Other graduates,empty,1441,2150
+2016,Germany,AI talent,Female,11906,16479
+2016,Germany,AI talent,Male,41628,58440
+2016,Germany,AI talent,empty,12,19
+2016,Germany,Other graduates,Female,546085,741965
+2016,Germany,Other graduates,Male,593043,899009
+2016,Germany,Other graduates,empty,658,1098
+2016,Greece,AI talent,Female,1455,1820
+2016,Greece,AI talent,Male,4588,6050
+2016,Greece,AI talent,empty,0,5
+2016,Greece,Other graduates,Female,69210,85797
+2016,Greece,Other graduates,Male,63735,87481
+2016,Greece,Other graduates,empty,487,700
+2016,Hungary,AI talent,Female,710,975
+2016,Hungary,AI talent,Male,2568,3757
+2016,Hungary,AI talent,empty,0,1
+2016,Hungary,Other graduates,Female,55460,74396
+2016,Hungary,Other graduates,Male,55854,81660
+2016,Hungary,Other graduates,empty,663,994
+2016,Iceland,AI talent,Female,209,256
+2016,Iceland,AI talent,Male,262,345
+2016,Iceland,AI talent,empty,0,1
+2016,Iceland,Other graduates,Female,7147,10321
+2016,Iceland,Other graduates,Male,4064,6339
+2016,Iceland,Other graduates,empty,46,84
+2016,Ireland,AI talent,Female,2169,3173
+2016,Ireland,AI talent,Male,5551,8604
+2016,Ireland,AI talent,empty,3,3
+2016,Ireland,Other graduates,Female,142683,185470
+2016,Ireland,Other graduates,Male,128396,184357
+2016,Ireland,Other graduates,empty,130,193
+2016,Italy,AI talent,Female,6980,9521
+2016,Italy,AI talent,Male,13176,19451
+2016,Italy,AI talent,empty,1,2
+2016,Italy,Other graduates,Female,590002,732085
+2016,Italy,Other graduates,Male,355572,506514
+2016,Italy,Other graduates,empty,505,737
+2016,Latvia,AI talent,Female,309,489
+2016,Latvia,AI talent,Male,274,458
+2016,Latvia,AI talent,empty,2,2
+2016,Latvia,Other graduates,Female,19320,29445
+2016,Latvia,Other graduates,Male,7570,12154
+2016,Latvia,Other graduates,empty,152,303
+2016,Lithuania,AI talent,Female,362,577
+2016,Lithuania,AI talent,Male,727,1096
+2016,Lithuania,AI talent,empty,1,1
+2016,Lithuania,Other graduates,Female,31143,47844
+2016,Lithuania,Other graduates,Male,20139,32270
+2016,Lithuania,Other graduates,empty,261,515
+2016,Luxembourg,AI talent,Female,221,337
+2016,Luxembourg,AI talent,Male,635,1141
+2016,Luxembourg,Other graduates,Female,14375,20499
+2016,Luxembourg,Other graduates,Male,15672,26153
+2016,Luxembourg,Other graduates,empty,15,30
+2016,Malta,AI talent,Female,122,163
+2016,Malta,AI talent,Male,362,545
+2016,Malta,Other graduates,Female,10971,14138
+2016,Malta,Other graduates,Male,9705,14487
+2016,Malta,Other graduates,empty,9,12
+2016,Netherlands,AI talent,Female,6716,9602
+2016,Netherlands,AI talent,Male,16909,26129
+2016,Netherlands,AI talent,empty,2,5
+2016,Netherlands,Other graduates,Female,843138,1073133
+2016,Netherlands,Other graduates,Male,616301,889834
+2016,Netherlands,Other graduates,empty,584,977
+2016,Norway,AI talent,Female,1132,1594
+2016,Norway,AI talent,Male,3332,4996
+2016,Norway,AI talent,empty,1,1
+2016,Norway,Other graduates,Female,117751,161196
+2016,Norway,Other graduates,Male,91075,140848
+2016,Norway,Other graduates,empty,109,184
+2016,Poland,AI talent,Female,3296,4861
+2016,Poland,AI talent,Male,7629,12079
+2016,Poland,AI talent,empty,1,3
+2016,Poland,Other graduates,Female,314646,425410
+2016,Poland,Other graduates,Male,239086,361957
+2016,Poland,Other graduates,empty,640,1201
+2016,Portugal,AI talent,Female,1880,2549
+2016,Portugal,AI talent,Male,4238,6524
+2016,Portugal,Other graduates,Female,141625,182937
+2016,Portugal,Other graduates,Male,100699,149649
+2016,Portugal,Other graduates,empty,389,587
+2016,Rest of world,AI talent,Female,57187,83130
+2016,Rest of world,AI talent,Male,162218,252970
+2016,Rest of world,AI talent,empty,221,306
+2016,Rest of world,Other graduates,Female,2153101,3080252
+2016,Rest of world,Other graduates,Male,2352986,3892068
+2016,Rest of world,Other graduates,empty,14182,25507
+2016,Romania,AI talent,Female,1410,2036
+2016,Romania,AI talent,Male,2973,4449
+2016,Romania,AI talent,empty,3,4
+2016,Romania,Other graduates,Female,106835,145901
+2016,Romania,Other graduates,Male,93227,131992
+2016,Romania,Other graduates,empty,954,1452
+2016,Slovakia,AI talent,Female,328,464
+2016,Slovakia,AI talent,Male,829,1190
+2016,Slovakia,AI talent,empty,1,1
+2016,Slovakia,Other graduates,Female,26779,36974
+2016,Slovakia,Other graduates,Male,22491,34422
+2016,Slovakia,Other graduates,empty,162,258
+2016,Slovenia,AI talent,Female,254,337
+2016,Slovenia,AI talent,Male,528,735
+2016,Slovenia,Other graduates,Female,12097,16505
+2016,Slovenia,Other graduates,Male,7028,10616
+2016,Slovenia,Other graduates,empty,73,128
+2016,Spain,AI talent,Female,6182,9189
+2016,Spain,AI talent,Male,16701,27103
+2016,Spain,AI talent,empty,48,72
+2016,Spain,Other graduates,Female,679197,888438
+2016,Spain,Other graduates,Male,501444,764016
+2016,Spain,Other graduates,empty,2413,3666
+2016,Sweden,AI talent,Female,2891,4152
+2016,Sweden,AI talent,Male,8011,12242
+2016,Sweden,AI talent,empty,1,2
+2016,Sweden,Other graduates,Female,280793,370001
+2016,Sweden,Other graduates,Male,187628,278516
+2016,Sweden,Other graduates,empty,123,202
+2016,Switzerland,AI talent,Female,3138,4593
+2016,Switzerland,AI talent,Male,9791,15102
+2016,Switzerland,AI talent,empty,2,2
+2016,Switzerland,Other graduates,Female,177866,248907
+2016,Switzerland,Other graduates,Male,166163,276543
+2016,Switzerland,Other graduates,empty,196,308
+2016,United Kingdom,AI talent,Female,18251,26993
+2016,United Kingdom,AI talent,Male,45992,72578
+2016,United Kingdom,AI talent,empty,31,45
+2016,United Kingdom,Other graduates,Female,1701410,2220137
+2016,United Kingdom,Other graduates,Male,1371051,2009359
+2016,United Kingdom,Other graduates,empty,1871,3135
+2016,United States,AI talent,Female,104260,150824
+2016,United States,AI talent,Male,267856,408181
+2016,United States,AI talent,empty,118,170
+2016,United States,Other graduates,Female,9523765,12056272
+2016,United States,Other graduates,Male,7518520,10425413
+2016,United States,Other graduates,empty,5243,9147
+2017,Austria,AI talent,Female,1319,1891
+2017,Austria,AI talent,Male,4214,6232
+2017,Austria,Other graduates,Female,88697,122699
+2017,Austria,Other graduates,Male,79051,126943
+2017,Austria,Other graduates,empty,102,177
+2017,Belgium,AI talent,Female,2132,3159
+2017,Belgium,AI talent,Male,7149,11672
+2017,Belgium,Other graduates,Female,244615,317442
+2017,Belgium,Other graduates,Male,205632,307918
+2017,Belgium,Other graduates,empty,411,607
+2017,Bulgaria,AI talent,Female,573,901
+2017,Bulgaria,AI talent,Male,1353,2276
+2017,Bulgaria,AI talent,empty,1,3
+2017,Bulgaria,Other graduates,Female,45962,65556
+2017,Bulgaria,Other graduates,Male,45528,69976
+2017,Bulgaria,Other graduates,empty,434,733
+2017,Croatia,AI talent,Female,361,491
+2017,Croatia,AI talent,Male,898,1284
+2017,Croatia,AI talent,empty,2,2
+2017,Croatia,Other graduates,Female,28475,37587
+2017,Croatia,Other graduates,Male,21150,30997
+2017,Croatia,Other graduates,empty,96,163
+2017,Cyprus,AI talent,Female,216,306
+2017,Cyprus,AI talent,Male,838,1226
+2017,Cyprus,Other graduates,Female,16667,22523
+2017,Cyprus,Other graduates,Male,15564,23526
+2017,Cyprus,Other graduates,empty,128,206
+2017,Czech Republic,AI talent,Female,1637,2423
+2017,Czech Republic,AI talent,Male,3541,5498
+2017,Czech Republic,AI talent,empty,3,7
+2017,Czech Republic,Other graduates,Female,126232,174474
+2017,Czech Republic,Other graduates,Male,86192,134966
+2017,Czech Republic,Other graduates,empty,415,676
+2017,Denmark,AI talent,Female,2895,4015
+2017,Denmark,AI talent,Male,8610,13103
+2017,Denmark,AI talent,empty,3,3
+2017,Denmark,Other graduates,Female,300809,385131
+2017,Denmark,Other graduates,Male,226355,339901
+2017,Denmark,Other graduates,empty,154,227
+2017,Estonia,AI talent,Female,336,519
+2017,Estonia,AI talent,Male,767,1331
+2017,Estonia,Other graduates,Female,18093,28460
+2017,Estonia,Other graduates,Male,13018,22818
+2017,Estonia,Other graduates,empty,94,221
+2017,Finland,AI talent,Female,3840,5666
+2017,Finland,AI talent,Male,4556,6759
+2017,Finland,AI talent,empty,2,2
+2017,Finland,Other graduates,Female,214926,285842
+2017,Finland,Other graduates,Male,73699,108877
+2017,Finland,Other graduates,empty,293,491
+2017,France,AI talent,Female,13594,20227
+2017,France,AI talent,Male,40981,64455
+2017,France,AI talent,empty,9,12
+2017,France,Other graduates,Female,1520496,2047349
+2017,France,Other graduates,Male,1255722,1888647
+2017,France,Other graduates,empty,2059,3175
+2017,Germany,AI talent,Female,16136,22827
+2017,Germany,AI talent,Male,57033,82526
+2017,Germany,AI talent,empty,20,29
+2017,Germany,Other graduates,Female,735624,1025848
+2017,Germany,Other graduates,Male,803670,1258745
+2017,Germany,Other graduates,empty,988,1671
+2017,Greece,AI talent,Female,2034,2590
+2017,Greece,AI talent,Male,6255,8495
+2017,Greece,AI talent,empty,3,7
+2017,Greece,Other graduates,Female,92524,116494
+2017,Greece,Other graduates,Male,85247,119385
+2017,Greece,Other graduates,empty,735,1037
+2017,Hungary,AI talent,Female,991,1365
+2017,Hungary,AI talent,Male,3602,5366
+2017,Hungary,AI talent,empty,3,5
+2017,Hungary,Other graduates,Female,75042,102870
+2017,Hungary,Other graduates,Male,76121,113624
+2017,Hungary,Other graduates,empty,980,1475
+2017,Iceland,AI talent,Female,244,313
+2017,Iceland,AI talent,Male,347,456
+2017,Iceland,AI talent,empty,2,3
+2017,Iceland,Other graduates,Female,9626,14222
+2017,Iceland,Other graduates,Male,5405,8691
+2017,Iceland,Other graduates,empty,64,120
+2017,Ireland,AI talent,Female,2974,4456
+2017,Ireland,AI talent,Male,7627,12097
+2017,Ireland,AI talent,empty,2,3
+2017,Ireland,Other graduates,Female,189640,250678
+2017,Ireland,Other graduates,Male,169565,249032
+2017,Ireland,Other graduates,empty,150,235
+2017,Italy,AI talent,Female,9829,13621
+2017,Italy,AI talent,Male,18748,27822
+2017,Italy,AI talent,empty,4,5
+2017,Italy,Other graduates,Female,793192,997696
+2017,Italy,Other graduates,Male,482139,700704
+2017,Italy,Other graduates,empty,678,1018
+2017,Latvia,AI talent,Female,398,659
+2017,Latvia,AI talent,Male,351,603
+2017,Latvia,AI talent,empty,2,3
+2017,Latvia,Other graduates,Female,26147,40871
+2017,Latvia,Other graduates,Male,10173,16761
+2017,Latvia,Other graduates,empty,215,430
+2017,Lithuania,AI talent,Female,505,809
+2017,Lithuania,AI talent,Male,1000,1521
+2017,Lithuania,AI talent,empty,1,1
+2017,Lithuania,Other graduates,Female,42056,66362
+2017,Lithuania,Other graduates,Male,27686,45447
+2017,Lithuania,Other graduates,empty,338,697
+2017,Luxembourg,AI talent,Female,299,473
+2017,Luxembourg,AI talent,Male,930,1662
+2017,Luxembourg,Other graduates,Female,19133,28199
+2017,Luxembourg,Other graduates,Male,21425,37114
+2017,Luxembourg,Other graduates,empty,18,35
+2017,Malta,AI talent,Female,179,246
+2017,Malta,AI talent,Male,490,769
+2017,Malta,AI talent,empty,1,1
+2017,Malta,Other graduates,Female,15057,19870
+2017,Malta,Other graduates,Male,12988,20055
+2017,Malta,Other graduates,empty,11,14
+2017,Netherlands,AI talent,Female,9110,13345
+2017,Netherlands,AI talent,Male,22825,36113
+2017,Netherlands,AI talent,empty,3,8
+2017,Netherlands,Other graduates,Female,1117948,1444592
+2017,Netherlands,Other graduates,Male,822881,1212852
+2017,Netherlands,Other graduates,empty,882,1483
+2017,Norway,AI talent,Female,1489,2208
+2017,Norway,AI talent,Male,4695,7335
+2017,Norway,AI talent,empty,1,1
+2017,Norway,Other graduates,Female,157276,219406
+2017,Norway,Other graduates,Male,121581,193657
+2017,Norway,Other graduates,empty,156,273
+2017,Poland,AI talent,Female,4444,6718
+2017,Poland,AI talent,Male,10439,17030
+2017,Poland,AI talent,empty,4,9
+2017,Poland,Other graduates,Female,423943,584355
+2017,Poland,Other graduates,Male,325145,503152
+2017,Poland,Other graduates,empty,898,1671
+2017,Portugal,AI talent,Female,2578,3611
+2017,Portugal,AI talent,Male,5974,9309
+2017,Portugal,AI talent,empty,1,1
+2017,Portugal,Other graduates,Female,194243,255194
+2017,Portugal,Other graduates,Male,139366,211009
+2017,Portugal,Other graduates,empty,557,857
+2017,Rest of world,AI talent,Female,76135,113329
+2017,Rest of world,AI talent,Male,215841,346751
+2017,Rest of world,AI talent,empty,311,445
+2017,Rest of world,Other graduates,Female,2759466,4061442
+2017,Rest of world,Other graduates,Male,3058581,5231994
+2017,Rest of world,Other graduates,empty,19866,36353
+2017,Romania,AI talent,Female,1917,2842
+2017,Romania,AI talent,Male,4089,6240
+2017,Romania,AI talent,empty,8,9
+2017,Romania,Other graduates,Female,142729,198422
+2017,Romania,Other graduates,Male,125122,180887
+2017,Romania,Other graduates,empty,1318,2050
+2017,Slovakia,AI talent,Female,408,603
+2017,Slovakia,AI talent,Male,1119,1680
+2017,Slovakia,AI talent,empty,1,1
+2017,Slovakia,Other graduates,Female,34909,49169
+2017,Slovakia,Other graduates,Male,29958,47070
+2017,Slovakia,Other graduates,empty,202,338
+2017,Slovenia,AI talent,Female,369,509
+2017,Slovenia,AI talent,Male,802,1127
+2017,Slovenia,Other graduates,Female,17081,23580
+2017,Slovenia,Other graduates,Male,9658,14869
+2017,Slovenia,Other graduates,empty,108,182
+2017,Spain,AI talent,Female,8408,12955
+2017,Spain,AI talent,Male,22745,38001
+2017,Spain,AI talent,empty,59,96
+2017,Spain,Other graduates,Female,895948,1192125
+2017,Spain,Other graduates,Male,667198,1040551
+2017,Spain,Other graduates,empty,3246,5019
+2017,Sweden,AI talent,Female,4034,5918
+2017,Sweden,AI talent,Male,11004,17321
+2017,Sweden,AI talent,empty,1,2
+2017,Sweden,Other graduates,Female,371512,498758
+2017,Sweden,Other graduates,Male,251907,383459
+2017,Sweden,Other graduates,empty,181,292
+2017,Switzerland,AI talent,Female,4278,6422
+2017,Switzerland,AI talent,Male,13249,21342
+2017,Switzerland,AI talent,empty,5,6
+2017,Switzerland,Other graduates,Female,238591,342057
+2017,Switzerland,Other graduates,Male,223445,384467
+2017,Switzerland,Other graduates,empty,281,467
+2017,United Kingdom,AI talent,Female,25104,37592
+2017,United Kingdom,AI talent,Male,62286,100521
+2017,United Kingdom,AI talent,empty,40,69
+2017,United Kingdom,Other graduates,Female,2214203,2948692
+2017,United Kingdom,Other graduates,Male,1790523,2691088
+2017,United Kingdom,Other graduates,empty,2532,4430
+2017,United States,AI talent,Female,143414,211994
+2017,United States,AI talent,Male,364572,570417
+2017,United States,AI talent,empty,180,274
+2017,United States,Other graduates,Female,12487140,16090693
+2017,United States,Other graduates,Male,9890513,14019651
+2017,United States,Other graduates,empty,7285,13069
+2018,Austria,AI talent,Female,1664,2398
+2018,Austria,AI talent,Male,5207,7907
+2018,Austria,Other graduates,Female,107003,151800
+2018,Austria,Other graduates,Male,96588,159653
+2018,Austria,Other graduates,empty,128,233
+2018,Belgium,AI talent,Female,2691,4122
+2018,Belgium,AI talent,Male,8915,14733
+2018,Belgium,Other graduates,Female,299458,394650
+2018,Belgium,Other graduates,Male,251662,384135
+2018,Belgium,Other graduates,empty,544,821
+2018,Bulgaria,AI talent,Female,658,1037
+2018,Bulgaria,AI talent,Male,1532,2721
+2018,Bulgaria,AI talent,empty,1,3
+2018,Bulgaria,Other graduates,Female,54311,78911
+2018,Bulgaria,Other graduates,Male,54081,84805
+2018,Bulgaria,Other graduates,empty,576,941
+2018,Croatia,AI talent,Female,481,642
+2018,Croatia,AI talent,Male,1091,1605
+2018,Croatia,AI talent,empty,2,2
+2018,Croatia,Other graduates,Female,35308,47327
+2018,Croatia,Other graduates,Male,26007,38861
+2018,Croatia,Other graduates,empty,124,212
+2018,Cyprus,AI talent,Female,272,388
+2018,Cyprus,AI talent,Male,938,1466
+2018,Cyprus,Other graduates,Female,20714,28657
+2018,Cyprus,Other graduates,Male,19028,29432
+2018,Cyprus,Other graduates,empty,152,266
+2018,Czech Republic,AI talent,Female,2018,3047
+2018,Czech Republic,AI talent,Male,4276,6797
+2018,Czech Republic,AI talent,empty,3,9
+2018,Czech Republic,Other graduates,Female,147492,208181
+2018,Czech Republic,Other graduates,Male,102073,163445
+2018,Czech Republic,Other graduates,empty,541,890
+2018,Denmark,AI talent,Female,3495,4959
+2018,Denmark,AI talent,Male,10461,16219
+2018,Denmark,AI talent,empty,6,6
+2018,Denmark,Other graduates,Female,354195,460844
+2018,Denmark,Other graduates,Male,265987,407937
+2018,Denmark,Other graduates,empty,189,284
+2018,Estonia,AI talent,Female,453,700
+2018,Estonia,AI talent,Male,996,1736
+2018,Estonia,Other graduates,Female,22587,35982
+2018,Estonia,Other graduates,Male,16199,28989
+2018,Estonia,Other graduates,empty,118,270
+2018,Finland,AI talent,Female,4684,7083
+2018,Finland,AI talent,Male,5539,8490
+2018,Finland,AI talent,empty,2,5
+2018,Finland,Other graduates,Female,259458,351957
+2018,Finland,Other graduates,Male,89421,134865
+2018,Finland,Other graduates,empty,400,666
+2018,France,AI talent,Female,16999,25955
+2018,France,AI talent,Male,50913,82504
+2018,France,AI talent,empty,9,12
+2018,France,Other graduates,Female,1864792,2551106
+2018,France,Other graduates,Male,1538434,2359456
+2018,France,Other graduates,empty,2847,4405
+2018,Germany,AI talent,Female,20162,29181
+2018,Germany,AI talent,Male,71262,105704
+2018,Germany,AI talent,empty,25,32
+2018,Germany,Other graduates,Female,899782,1283141
+2018,Germany,Other graduates,Male,985490,1582856
+2018,Germany,Other graduates,empty,1345,2303
+2018,Greece,AI talent,Female,2501,3216
+2018,Greece,AI talent,Male,7687,10678
+2018,Greece,AI talent,empty,5,9
+2018,Greece,Other graduates,Female,113840,145224
+2018,Greece,Other graduates,Male,104078,148047
+2018,Greece,Other graduates,empty,942,1353
+2018,Hungary,AI talent,Female,1214,1723
+2018,Hungary,AI talent,Male,4439,6703
+2018,Hungary,AI talent,empty,4,6
+2018,Hungary,Other graduates,Female,90506,126171
+2018,Hungary,Other graduates,Male,91804,139430
+2018,Hungary,Other graduates,empty,1268,1932
+2018,Iceland,AI talent,Female,275,366
+2018,Iceland,AI talent,Male,381,540
+2018,Iceland,AI talent,empty,2,3
+2018,Iceland,Other graduates,Female,11531,17484
+2018,Iceland,Other graduates,Male,6407,10478
+2018,Iceland,Other graduates,empty,83,162
+2018,Ireland,AI talent,Female,3746,5716
+2018,Ireland,AI talent,Male,9692,15565
+2018,Ireland,AI talent,empty,4,5
+2018,Ireland,Other graduates,Female,229884,308675
+2018,Ireland,Other graduates,Male,205715,306712
+2018,Ireland,Other graduates,empty,201,317
+2018,Italy,AI talent,Female,12572,17789
+2018,Italy,AI talent,Male,24016,36239
+2018,Italy,AI talent,empty,3,5
+2018,Italy,Other graduates,Female,968435,1232887
+2018,Italy,Other graduates,Male,594551,876823
+2018,Italy,Other graduates,empty,883,1325
+2018,Latvia,AI talent,Female,473,826
+2018,Latvia,AI talent,Male,431,761
+2018,Latvia,AI talent,empty,2,4
+2018,Latvia,Other graduates,Female,31473,50255
+2018,Latvia,Other graduates,Male,12294,20767
+2018,Latvia,Other graduates,empty,286,575
+2018,Lithuania,AI talent,Female,623,1027
+2018,Lithuania,AI talent,Male,1187,1899
+2018,Lithuania,AI talent,empty,2,2
+2018,Lithuania,Other graduates,Female,51369,82170
+2018,Lithuania,Other graduates,Male,33831,56536
+2018,Lithuania,Other graduates,empty,422,885
+2018,Luxembourg,AI talent,Female,400,623
+2018,Luxembourg,AI talent,Male,1108,2131
+2018,Luxembourg,Other graduates,Female,23130,35226
+2018,Luxembourg,Other graduates,Male,26504,47188
+2018,Luxembourg,Other graduates,empty,31,58
+2018,Malta,AI talent,Female,207,287
+2018,Malta,AI talent,Male,578,954
+2018,Malta,Other graduates,Female,17768,24232
+2018,Malta,Other graduates,Male,15378,24766
+2018,Malta,Other graduates,empty,15,22
+2018,Netherlands,AI talent,Female,11172,16701
+2018,Netherlands,AI talent,Male,27948,45189
+2018,Netherlands,AI talent,empty,8,14
+2018,Netherlands,Other graduates,Female,1347865,1767094
+2018,Netherlands,Other graduates,Male,994657,1492457
+2018,Netherlands,Other graduates,empty,1197,2046
+2018,Norway,AI talent,Female,1839,2776
+2018,Norway,AI talent,Male,5826,9293
+2018,Norway,Other graduates,Female,188981,268697
+2018,Norway,Other graduates,Male,146629,239461
+2018,Norway,Other graduates,empty,223,387
+2018,Poland,AI talent,Female,5408,8402
+2018,Poland,AI talent,Male,12584,21309
+2018,Poland,AI talent,empty,5,13
+2018,Poland,Other graduates,Female,512956,720380
+2018,Poland,Other graduates,Male,392212,619082
+2018,Poland,Other graduates,empty,1169,2189
+2018,Portugal,AI talent,Female,3327,4746
+2018,Portugal,AI talent,Male,7671,12180
+2018,Portugal,AI talent,empty,1,1
+2018,Portugal,Other graduates,Female,244736,325838
+2018,Portugal,Other graduates,Male,174875,267695
+2018,Portugal,Other graduates,empty,727,1101
+2018,Rest of world,AI talent,Female,93607,141690
+2018,Rest of world,AI talent,Male,264451,433529
+2018,Rest of world,AI talent,empty,391,580
+2018,Rest of world,Other graduates,Female,3260166,4901315
+2018,Rest of world,Other graduates,Male,3635756,6372412
+2018,Rest of world,Other graduates,empty,25567,46968
+2018,Romania,AI talent,Female,2292,3410
+2018,Romania,AI talent,Male,5043,7875
+2018,Romania,AI talent,empty,8,10
+2018,Romania,Other graduates,Female,169149,238552
+2018,Romania,Other graduates,Male,148965,219245
+2018,Romania,Other graduates,empty,1689,2628
+2018,Slovakia,AI talent,Female,496,739
+2018,Slovakia,AI talent,Male,1428,2158
+2018,Slovakia,AI talent,empty,2,2
+2018,Slovakia,Other graduates,Female,40561,58160
+2018,Slovakia,Other graduates,Male,35100,56529
+2018,Slovakia,Other graduates,empty,260,423
+2018,Slovenia,AI talent,Female,452,646
+2018,Slovenia,AI talent,Male,953,1393
+2018,Slovenia,Other graduates,Female,21272,29748
+2018,Slovenia,Other graduates,Male,12093,18901
+2018,Slovenia,Other graduates,empty,143,239
+2018,Spain,AI talent,Female,10602,16731
+2018,Spain,AI talent,Male,27974,48150
+2018,Spain,AI talent,empty,80,125
+2018,Spain,Other graduates,Female,1091954,1471164
+2018,Spain,Other graduates,Male,812836,1290420
+2018,Spain,Other graduates,empty,4113,6395
+2018,Sweden,AI talent,Female,4883,7406
+2018,Sweden,AI talent,Male,13530,21771
+2018,Sweden,AI talent,empty,2,4
+2018,Sweden,Other graduates,Female,439736,600953
+2018,Sweden,Other graduates,Male,301106,466590
+2018,Sweden,Other graduates,empty,241,398
+2018,Switzerland,AI talent,Female,5259,8143
+2018,Switzerland,AI talent,Male,16780,27592
+2018,Switzerland,AI talent,empty,4,9
+2018,Switzerland,Other graduates,Female,291196,425629
+2018,Switzerland,Other graduates,Male,272677,481592
+2018,Switzerland,Other graduates,empty,337,576
+2018,United Kingdom,AI talent,Female,31485,47831
+2018,United Kingdom,AI talent,Male,77564,127167
+2018,United Kingdom,AI talent,empty,41,76
+2018,United Kingdom,Other graduates,Female,2636646,3566917
+2018,United Kingdom,Other graduates,Male,2124203,3255110
+2018,United Kingdom,Other graduates,empty,3219,5776
+2018,United States,AI talent,Female,178482,269486
+2018,United States,AI talent,Male,450041,719436
+2018,United States,AI talent,empty,244,385
+2018,United States,Other graduates,Female,14900627,19502832
+2018,United States,Other graduates,Male,11796144,17023465
+2018,United States,Other graduates,empty,9334,16927
+2019,Austria,AI talent,Female,1882,2849
+2019,Austria,AI talent,Male,5826,9222
+2019,Austria,Other graduates,Female,121898,177044
+2019,Austria,Other graduates,Male,109840,186289
+2019,Austria,Other graduates,empty,171,301
+2019,Belgium,AI talent,Female,3100,4827
+2019,Belgium,AI talent,Male,10432,17522
+2019,Belgium,AI talent,empty,1,1
+2019,Belgium,Other graduates,Female,346004,462266
+2019,Belgium,Other graduates,Male,288782,448793
+2019,Belgium,Other graduates,empty,690,1046
+2019,Bulgaria,AI talent,Female,765,1214
+2019,Bulgaria,AI talent,Male,1711,3121
+2019,Bulgaria,AI talent,empty,1,3
+2019,Bulgaria,Other graduates,Female,60347,89376
+2019,Bulgaria,Other graduates,Male,59727,95603
+2019,Bulgaria,Other graduates,empty,691,1140
+2019,Croatia,AI talent,Female,577,761
+2019,Croatia,AI talent,Male,1249,1865
+2019,Croatia,AI talent,empty,2,2
+2019,Croatia,Other graduates,Female,40052,54435
+2019,Croatia,Other graduates,Male,29085,44237
+2019,Croatia,Other graduates,empty,158,252
+2019,Cyprus,AI talent,Female,359,513
+2019,Cyprus,AI talent,Male,1087,1722
+2019,Cyprus,Other graduates,Female,23646,33315
+2019,Cyprus,Other graduates,Male,21478,34075
+2019,Cyprus,Other graduates,empty,189,328
+2019,Czech Republic,AI talent,Female,2234,3476
+2019,Czech Republic,AI talent,Male,4756,7821
+2019,Czech Republic,AI talent,empty,4,11
+2019,Czech Republic,Other graduates,Female,161191,231652
+2019,Czech Republic,Other graduates,Male,111587,182712
+2019,Czech Republic,Other graduates,empty,635,1057
+2019,Denmark,AI talent,Female,3906,5612
+2019,Denmark,AI talent,Male,11527,18373
+2019,Denmark,AI talent,empty,2,2
+2019,Denmark,Other graduates,Female,388172,513215
+2019,Denmark,Other graduates,Male,292125,456892
+2019,Denmark,Other graduates,empty,227,343
+2019,Estonia,AI talent,Female,551,885
+2019,Estonia,AI talent,Male,1211,2126
+2019,Estonia,Other graduates,Female,26231,42294
+2019,Estonia,Other graduates,Male,18794,34227
+2019,Estonia,Other graduates,empty,139,330
+2019,Finland,AI talent,Female,5274,8092
+2019,Finland,AI talent,Male,6374,9853
+2019,Finland,AI talent,empty,3,6
+2019,Finland,Other graduates,Female,288930,398518
+2019,Finland,Other graduates,Male,99430,153287
+2019,Finland,Other graduates,empty,474,823
+2019,France,AI talent,Female,19922,31108
+2019,France,AI talent,Male,58923,97818
+2019,France,AI talent,empty,12,17
+2019,France,Other graduates,Female,2175721,3008721
+2019,France,Other graduates,Male,1775185,2757475
+2019,France,Other graduates,empty,3666,5654
+2019,Germany,AI talent,Female,23711,35075
+2019,Germany,AI talent,Male,81961,124975
+2019,Germany,AI talent,empty,28,39
+2019,Germany,Other graduates,Female,1024910,1497009
+2019,Germany,Other graduates,Male,1116879,1844502
+2019,Germany,Other graduates,empty,1660,2906
+2019,Greece,AI talent,Female,2908,3795
+2019,Greece,AI talent,Male,8985,12654
+2019,Greece,AI talent,empty,6,12
+2019,Greece,Other graduates,Female,131539,169441
+2019,Greece,Other graduates,Male,118959,171956
+2019,Greece,Other graduates,empty,1187,1690
+2019,Hungary,AI talent,Female,1397,2024
+2019,Hungary,AI talent,Male,4973,7698
+2019,Hungary,AI talent,empty,6,9
+2019,Hungary,Other graduates,Female,101210,143714
+2019,Hungary,Other graduates,Male,102259,158737
+2019,Hungary,Other graduates,empty,1517,2334
+2019,Iceland,AI talent,Female,311,422
+2019,Iceland,AI talent,Male,412,587
+2019,Iceland,AI talent,empty,4,6
+2019,Iceland,Other graduates,Female,12439,19298
+2019,Iceland,Other graduates,Male,6936,11680
+2019,Iceland,Other graduates,empty,100,202
+2019,Ireland,AI talent,Female,4561,6949
+2019,Ireland,AI talent,Male,11637,18641
+2019,Ireland,AI talent,empty,2,4
+2019,Ireland,Other graduates,Female,258824,351922
+2019,Ireland,Other graduates,Male,230347,348627
+2019,Ireland,Other graduates,empty,255,408
+2019,Italy,AI talent,Female,14791,21404
+2019,Italy,AI talent,Male,28362,43644
+2019,Italy,AI talent,empty,6,10
+2019,Italy,Other graduates,Female,1112018,1433015
+2019,Italy,Other graduates,Male,683694,1023919
+2019,Italy,Other graduates,empty,1066,1593
+2019,Latvia,AI talent,Female,509,927
+2019,Latvia,AI talent,Male,488,868
+2019,Latvia,AI talent,empty,2,4
+2019,Latvia,Other graduates,Female,34965,57087
+2019,Latvia,Other graduates,Male,13839,23786
+2019,Latvia,Other graduates,empty,354,694
+2019,Lithuania,AI talent,Female,735,1236
+2019,Lithuania,AI talent,Male,1353,2271
+2019,Lithuania,AI talent,empty,2,3
+2019,Lithuania,Other graduates,Female,58686,95502
+2019,Lithuania,Other graduates,Male,38284,65398
+2019,Lithuania,Other graduates,empty,515,1075
+2019,Luxembourg,AI talent,Female,445,723
+2019,Luxembourg,AI talent,Male,1391,2650
+2019,Luxembourg,Other graduates,Female,27006,41776
+2019,Luxembourg,Other graduates,Male,30509,55611
+2019,Luxembourg,Other graduates,empty,39,71
+2019,Malta,AI talent,Female,236,336
+2019,Malta,AI talent,Male,657,1108
+2019,Malta,AI talent,empty,2,2
+2019,Malta,Other graduates,Female,19115,26747
+2019,Malta,Other graduates,Male,16507,27481
+2019,Malta,Other graduates,empty,19,28
+2019,Netherlands,AI talent,Female,12848,19609
+2019,Netherlands,AI talent,Male,31870,52702
+2019,Netherlands,AI talent,empty,12,19
+2019,Netherlands,Other graduates,Female,1519924,2017987
+2019,Netherlands,Other graduates,Male,1116763,1704854
+2019,Netherlands,Other graduates,empty,1517,2588
+2019,Norway,AI talent,Female,2160,3281
+2019,Norway,AI talent,Male,6637,10813
+2019,Norway,AI talent,empty,2,4
+2019,Norway,Other graduates,Female,212506,308117
+2019,Norway,Other graduates,Male,164880,275037
+2019,Norway,Other graduates,empty,251,449
+2019,Poland,AI talent,Female,6157,9771
+2019,Poland,AI talent,Male,14123,24641
+2019,Poland,AI talent,empty,6,13
+2019,Poland,Other graduates,Female,574375,821539
+2019,Poland,Other graduates,Male,435219,703602
+2019,Poland,Other graduates,empty,1408,2686
+2019,Portugal,AI talent,Female,4111,5936
+2019,Portugal,AI talent,Male,9020,14670
+2019,Portugal,AI talent,empty,4,4
+2019,Portugal,Other graduates,Female,290105,390945
+2019,Portugal,Other graduates,Male,202715,314896
+2019,Portugal,Other graduates,empty,884,1344
+2019,Rest of world,AI talent,Female,108057,166767
+2019,Rest of world,AI talent,Male,301680,506456
+2019,Rest of world,AI talent,empty,486,744
+2019,Rest of world,Other graduates,Female,3621877,5556155
+2019,Rest of world,Other graduates,Male,4043280,7249404
+2019,Rest of world,Other graduates,empty,30639,56795
+2019,Romania,AI talent,Female,2585,3914
+2019,Romania,AI talent,Male,5810,9247
+2019,Romania,AI talent,empty,9,11
+2019,Romania,Other graduates,Female,188759,270219
+2019,Romania,Other graduates,Male,166333,248465
+2019,Romania,Other graduates,empty,2057,3221
+2019,Slovakia,AI talent,Female,548,826
+2019,Slovakia,AI talent,Male,1631,2542
+2019,Slovakia,AI talent,empty,1,1
+2019,Slovakia,Other graduates,Female,44469,64987
+2019,Slovakia,Other graduates,Male,38417,63335
+2019,Slovakia,Other graduates,empty,311,516
+2019,Slovenia,AI talent,Female,532,756
+2019,Slovenia,AI talent,Male,1069,1613
+2019,Slovenia,Other graduates,Female,24230,34451
+2019,Slovenia,Other graduates,Male,13712,21850
+2019,Slovenia,Other graduates,empty,189,310
+2019,Spain,AI talent,Female,12284,19863
+2019,Spain,AI talent,Male,32300,57054
+2019,Spain,AI talent,empty,80,137
+2019,Spain,Other graduates,Female,1245141,1699721
+2019,Spain,Other graduates,Male,918481,1483982
+2019,Spain,Other graduates,empty,4707,7445
+2019,Sweden,AI talent,Female,5506,8570
+2019,Sweden,AI talent,Male,15530,25253
+2019,Sweden,AI talent,empty,3,6
+2019,Sweden,Other graduates,Female,483230,671185
+2019,Sweden,Other graduates,Male,331909,524152
+2019,Sweden,Other graduates,empty,278,457
+2019,Switzerland,AI talent,Female,6121,9763
+2019,Switzerland,AI talent,Male,19561,32780
+2019,Switzerland,AI talent,empty,3,8
+2019,Switzerland,Other graduates,Female,332999,496675
+2019,Switzerland,Other graduates,Male,310797,561884
+2019,Switzerland,Other graduates,empty,445,758
+2019,United Kingdom,AI talent,Female,37200,57134
+2019,United Kingdom,AI talent,Male,90131,149494
+2019,United Kingdom,AI talent,empty,76,131
+2019,United Kingdom,Other graduates,Female,2965610,4070353
+2019,United Kingdom,Other graduates,Male,2364431,3688550
+2019,United Kingdom,Other graduates,empty,4008,7305
+2019,United States,AI talent,Female,209803,322415
+2019,United States,AI talent,Male,521462,849050
+2019,United States,AI talent,empty,343,526
+2019,United States,Other graduates,Female,16717616,22203474
+2019,United States,Other graduates,Male,13168362,19331287
+2019,United States,Other graduates,empty,11271,20650
+2020,Austria,AI talent,Female,1997,3182
+2020,Austria,AI talent,Male,6061,10023
+2020,Austria,AI talent,empty,1,1
+2020,Austria,Other graduates,Female,125699,189370
+2020,Austria,Other graduates,Male,113516,201406
+2020,Austria,Other graduates,empty,193,352
+2020,Belgium,AI talent,Female,3281,5295
+2020,Belgium,AI talent,Male,11237,19377
+2020,Belgium,AI talent,empty,2,2
+2020,Belgium,Other graduates,Female,364309,497328
+2020,Belgium,Other graduates,Male,302717,483726
+2020,Belgium,Other graduates,empty,789,1227
+2020,Bulgaria,AI talent,Female,778,1270
+2020,Bulgaria,AI talent,Male,1770,3299
+2020,Bulgaria,AI talent,empty,2,4
+2020,Bulgaria,Other graduates,Female,62468,94863
+2020,Bulgaria,Other graduates,Male,61417,101014
+2020,Bulgaria,Other graduates,empty,775,1286
+2020,Croatia,AI talent,Female,602,830
+2020,Croatia,AI talent,Male,1217,1914
+2020,Croatia,AI talent,empty,2,2
+2020,Croatia,Other graduates,Female,39765,55847
+2020,Croatia,Other graduates,Male,29420,46373
+2020,Croatia,Other graduates,empty,168,282
+2020,Cyprus,AI talent,Female,416,612
+2020,Cyprus,AI talent,Male,1134,1854
+2020,Cyprus,AI talent,empty,2,2
+2020,Cyprus,Other graduates,Female,24379,35425
+2020,Cyprus,Other graduates,Male,22235,36798
+2020,Cyprus,Other graduates,empty,195,353
+2020,Czech Republic,AI talent,Female,2395,3779
+2020,Czech Republic,AI talent,Male,4959,8333
+2020,Czech Republic,AI talent,empty,8,15
+2020,Czech Republic,Other graduates,Female,165011,242594
+2020,Czech Republic,Other graduates,Male,113089,191822
+2020,Czech Republic,Other graduates,empty,759,1262
+2020,Denmark,AI talent,Female,4046,6032
+2020,Denmark,AI talent,Male,11944,19641
+2020,Denmark,AI talent,empty,2,2
+2020,Denmark,Other graduates,Female,405020,546076
+2020,Denmark,Other graduates,Male,302957,487248
+2020,Denmark,Other graduates,empty,277,411
+2020,Estonia,AI talent,Female,596,1010
+2020,Estonia,AI talent,Male,1322,2436
+2020,Estonia,AI talent,empty,0,1
+2020,Estonia,Other graduates,Female,27467,45723
+2020,Estonia,Other graduates,Male,19659,37462
+2020,Estonia,Other graduates,empty,163,385
+2020,Finland,AI talent,Female,5450,8690
+2020,Finland,AI talent,Male,6629,10680
+2020,Finland,AI talent,empty,3,8
+2020,Finland,Other graduates,Female,295812,418883
+2020,Finland,Other graduates,Male,101591,162143
+2020,Finland,Other graduates,empty,542,960
+2020,France,AI talent,Female,21006,33998
+2020,France,AI talent,Male,61508,106195
+2020,France,AI talent,empty,14,19
+2020,France,Other graduates,Female,2232119,3177145
+2020,France,Other graduates,Male,1822214,2923196
+2020,France,Other graduates,empty,4285,6659
+2020,Germany,AI talent,Female,24868,38223
+2020,Germany,AI talent,Male,86123,136333
+2020,Germany,AI talent,empty,37,53
+2020,Germany,Other graduates,Female,1075611,1624810
+2020,Germany,Other graduates,Male,1158658,1993280
+2020,Germany,Other graduates,empty,1946,3492
+2020,Greece,AI talent,Female,3100,4169
+2020,Greece,AI talent,Male,9900,14184
+2020,Greece,AI talent,empty,7,18
+2020,Greece,Other graduates,Female,133404,176307
+2020,Greece,Other graduates,Male,123011,183141
+2020,Greece,Other graduates,empty,1328,1933
+2020,Hungary,AI talent,Female,1442,2157
+2020,Hungary,AI talent,Male,5223,8262
+2020,Hungary,AI talent,empty,11,15
+2020,Hungary,Other graduates,Female,104857,152485
+2020,Hungary,Other graduates,Male,104821,167555
+2020,Hungary,Other graduates,empty,1763,2756
+2020,Iceland,AI talent,Female,336,462
+2020,Iceland,AI talent,Male,426,629
+2020,Iceland,AI talent,empty,4,7
+2020,Iceland,Other graduates,Female,12507,20303
+2020,Iceland,Other graduates,Male,6675,11896
+2020,Iceland,Other graduates,empty,117,233
+2020,Ireland,AI talent,Female,4727,7488
+2020,Ireland,AI talent,Male,11943,19828
+2020,Ireland,AI talent,empty,2,4
+2020,Ireland,Other graduates,Female,254319,356190
+2020,Ireland,Other graduates,Male,227292,355781
+2020,Ireland,Other graduates,empty,284,469
+2020,Italy,AI talent,Female,15754,23544
+2020,Italy,AI talent,Male,30209,48151
+2020,Italy,AI talent,empty,10,16
+2020,Italy,Other graduates,Female,1129460,1492669
+2020,Italy,Other graduates,Male,702344,1085315
+2020,Italy,Other graduates,empty,1158,1776
+2020,Latvia,AI talent,Female,556,1032
+2020,Latvia,AI talent,Male,512,962
+2020,Latvia,AI talent,empty,2,4
+2020,Latvia,Other graduates,Female,36475,61106
+2020,Latvia,Other graduates,Male,14504,25814
+2020,Latvia,Other graduates,empty,396,795
+2020,Lithuania,AI talent,Female,853,1389
+2020,Lithuania,AI talent,Male,1544,2625
+2020,Lithuania,AI talent,empty,2,3
+2020,Lithuania,Other graduates,Female,62798,104639
+2020,Lithuania,Other graduates,Male,40869,71563
+2020,Lithuania,Other graduates,empty,605,1243
+2020,Luxembourg,AI talent,Female,446,800
+2020,Luxembourg,AI talent,Male,1481,2960
+2020,Luxembourg,Other graduates,Female,27277,43912
+2020,Luxembourg,Other graduates,Male,30752,58884
+2020,Luxembourg,Other graduates,empty,41,82
+2020,Malta,AI talent,Female,234,346
+2020,Malta,AI talent,Male,614,1105
+2020,Malta,AI talent,empty,1,1
+2020,Malta,Other graduates,Female,17574,26171
+2020,Malta,Other graduates,Male,15563,27610
+2020,Malta,Other graduates,empty,21,34
+2020,Netherlands,AI talent,Female,13787,21656
+2020,Netherlands,AI talent,Male,33700,57464
+2020,Netherlands,AI talent,empty,11,19
+2020,Netherlands,Other graduates,Female,1605569,2166766
+2020,Netherlands,Other graduates,Male,1163909,1819754
+2020,Netherlands,Other graduates,empty,1805,3116
+2020,Norway,AI talent,Female,2206,3522
+2020,Norway,AI talent,Male,6867,11691
+2020,Norway,AI talent,empty,1,3
+2020,Norway,Other graduates,Female,220959,329049
+2020,Norway,Other graduates,Male,169633,292714
+2020,Norway,Other graduates,empty,284,523
+2020,Poland,AI talent,Female,6377,10510
+2020,Poland,AI talent,Male,14712,26787
+2020,Poland,AI talent,empty,7,14
+2020,Poland,Other graduates,Female,588330,863538
+2020,Poland,Other graduates,Male,443480,741073
+2020,Poland,Other graduates,empty,1664,3134
+2020,Portugal,AI talent,Female,4244,6460
+2020,Portugal,AI talent,Male,9569,16083
+2020,Portugal,AI talent,empty,2,2
+2020,Portugal,Other graduates,Female,296343,411220
+2020,Portugal,Other graduates,Male,205794,330423
+2020,Portugal,Other graduates,empty,984,1551
+2020,Rest of world,AI talent,Female,115622,185680
+2020,Rest of world,AI talent,Male,316196,552254
+2020,Rest of world,AI talent,empty,564,884
+2020,Rest of world,Other graduates,Female,3626812,5780076
+2020,Rest of world,Other graduates,Male,4050828,7572892
+2020,Rest of world,Other graduates,empty,34512,65034
+2020,Romania,AI talent,Female,2606,4138
+2020,Romania,AI talent,Male,6014,9921
+2020,Romania,AI talent,empty,10,12
+2020,Romania,Other graduates,Female,191282,280665
+2020,Romania,Other graduates,Male,168453,258835
+2020,Romania,Other graduates,empty,2292,3669
+2020,Slovakia,AI talent,Female,566,882
+2020,Slovakia,AI talent,Male,1661,2710
+2020,Slovakia,AI talent,empty,2,2
+2020,Slovakia,Other graduates,Female,45546,68398
+2020,Slovakia,Other graduates,Male,39259,66734
+2020,Slovakia,Other graduates,empty,349,596
+2020,Slovenia,AI talent,Female,562,826
+2020,Slovenia,AI talent,Male,1158,1774
+2020,Slovenia,Other graduates,Female,24877,36452
+2020,Slovenia,Other graduates,Male,14007,23198
+2020,Slovenia,Other graduates,empty,218,361
+2020,Spain,AI talent,Female,12706,21483
+2020,Spain,AI talent,Male,32791,61188
+2020,Spain,AI talent,empty,88,153
+2020,Spain,Other graduates,Female,1216756,1718350
+2020,Spain,Other graduates,Male,908141,1528947
+2020,Spain,Other graduates,empty,4923,8023
+2020,Sweden,AI talent,Female,5634,9157
+2020,Sweden,AI talent,Male,15992,26907
+2020,Sweden,AI talent,empty,8,9
+2020,Sweden,Other graduates,Female,494242,699619
+2020,Sweden,Other graduates,Male,338567,547977
+2020,Sweden,Other graduates,empty,321,552
+2020,Switzerland,AI talent,Female,6543,10955
+2020,Switzerland,AI talent,Male,21139,36725
+2020,Switzerland,AI talent,empty,4,10
+2020,Switzerland,Other graduates,Female,353348,542946
+2020,Switzerland,Other graduates,Male,327776,614362
+2020,Switzerland,Other graduates,empty,530,893
+2020,United Kingdom,AI talent,Female,38670,61721
+2020,United Kingdom,AI talent,Male,91388,158599
+2020,United Kingdom,AI talent,empty,84,139
+2020,United Kingdom,Other graduates,Female,2911860,4137417
+2020,United Kingdom,Other graduates,Male,2319382,3767333
+2020,United Kingdom,Other graduates,empty,4439,8330
+2020,United States,AI talent,Female,224947,357790
+2020,United States,AI talent,Male,544747,919946
+2020,United States,AI talent,empty,374,605
+2020,United States,Other graduates,Female,17045735,23165054
+2020,United States,Other graduates,Male,13372081,20179123
+2020,United States,Other graduates,empty,12476,23616
+2021,Austria,AI talent,Female,2302,3709
+2021,Austria,AI talent,Male,6777,11502
+2021,Austria,AI talent,empty,1,1
+2021,Austria,Other graduates,Female,139937,215458
+2021,Austria,Other graduates,Male,125118,227050
+2021,Austria,Other graduates,empty,224,418
+2021,Belgium,AI talent,Female,3687,6098
+2021,Belgium,AI talent,Male,12545,22043
+2021,Belgium,AI talent,empty,5,5
+2021,Belgium,Other graduates,Female,407078,562139
+2021,Belgium,Other graduates,Male,336770,543352
+2021,Belgium,Other graduates,empty,981,1502
+2021,Bulgaria,AI talent,Female,891,1508
+2021,Bulgaria,AI talent,Male,2034,3849
+2021,Bulgaria,AI talent,empty,2,4
+2021,Bulgaria,Other graduates,Female,70720,108186
+2021,Bulgaria,Other graduates,Male,68479,113965
+2021,Bulgaria,Other graduates,empty,853,1412
+2021,Croatia,AI talent,Female,701,1001
+2021,Croatia,AI talent,Male,1415,2279
+2021,Croatia,AI talent,empty,3,3
+2021,Croatia,Other graduates,Female,45396,64334
+2021,Croatia,Other graduates,Male,33260,52872
+2021,Croatia,Other graduates,empty,181,310
+2021,Cyprus,AI talent,Female,493,725
+2021,Cyprus,AI talent,Male,1310,2171
+2021,Cyprus,AI talent,empty,2,2
+2021,Cyprus,Other graduates,Female,27809,40902
+2021,Cyprus,Other graduates,Male,24938,42092
+2021,Cyprus,Other graduates,empty,229,407
+2021,Czech Republic,AI talent,Female,2541,4147
+2021,Czech Republic,AI talent,Male,5395,9295
+2021,Czech Republic,AI talent,empty,9,19
+2021,Czech Republic,Other graduates,Female,176843,263699
+2021,Czech Republic,Other graduates,Male,121033,209034
+2021,Czech Republic,Other graduates,empty,889,1468
+2021,Denmark,AI talent,Female,4617,7083
+2021,Denmark,AI talent,Male,12963,21999
+2021,Denmark,AI talent,empty,5,6
+2021,Denmark,Other graduates,Female,437058,597988
+2021,Denmark,Other graduates,Male,327301,535427
+2021,Denmark,Other graduates,empty,331,488
+2021,Estonia,AI talent,Female,680,1164
+2021,Estonia,AI talent,Male,1520,2813
+2021,Estonia,AI talent,empty,2,4
+2021,Estonia,Other graduates,Female,31337,52418
+2021,Estonia,Other graduates,Male,22370,43196
+2021,Estonia,Other graduates,empty,189,444
+2021,Finland,AI talent,Female,6034,9830
+2021,Finland,AI talent,Male,7255,11990
+2021,Finland,AI talent,empty,3,9
+2021,Finland,Other graduates,Female,323172,464044
+2021,Finland,Other graduates,Male,110772,179992
+2021,Finland,Other graduates,empty,648,1137
+2021,France,AI talent,Female,24599,40360
+2021,France,AI talent,Male,71131,124756
+2021,France,AI talent,empty,19,29
+2021,France,Other graduates,Female,2625770,3744012
+2021,France,Other graduates,Male,2103189,3386515
+2021,France,Other graduates,empty,5449,8310
+2021,Germany,AI talent,Female,27881,44325
+2021,Germany,AI talent,Male,95243,155896
+2021,Germany,AI talent,empty,41,58
+2021,Germany,Other graduates,Female,1183861,1839476
+2021,Germany,Other graduates,Male,1264005,2240674
+2021,Germany,Other graduates,empty,2351,4178
+2021,Greece,AI talent,Female,3646,4997
+2021,Greece,AI talent,Male,11321,16683
+2021,Greece,AI talent,empty,14,28
+2021,Greece,Other graduates,Female,154563,205767
+2021,Greece,Other graduates,Male,140087,210233
+2021,Greece,Other graduates,empty,1624,2347
+2021,Hungary,AI talent,Female,1632,2481
+2021,Hungary,AI talent,Male,5918,9481
+2021,Hungary,AI talent,empty,15,19
+2021,Hungary,Other graduates,Female,116635,171268
+2021,Hungary,Other graduates,Male,116106,187957
+2021,Hungary,Other graduates,empty,2088,3237
+2021,Iceland,AI talent,Female,368,514
+2021,Iceland,AI talent,Male,455,703
+2021,Iceland,AI talent,empty,3,5
+2021,Iceland,Other graduates,Female,13631,22595
+2021,Iceland,Other graduates,Male,7351,13330
+2021,Iceland,Other graduates,empty,135,266
+2021,Ireland,AI talent,Female,5676,9144
+2021,Ireland,AI talent,Male,14068,23752
+2021,Ireland,AI talent,empty,6,8
+2021,Ireland,Other graduates,Female,288918,409973
+2021,Ireland,Other graduates,Male,254412,403970
+2021,Ireland,Other graduates,empty,341,560
+2021,Italy,AI talent,Female,19054,28769
+2021,Italy,AI talent,Male,36045,58325
+2021,Italy,AI talent,empty,8,14
+2021,Italy,Other graduates,Female,1313790,1746852
+2021,Italy,Other graduates,Male,811559,1259398
+2021,Italy,Other graduates,empty,1364,2086
+2021,Latvia,AI talent,Female,638,1166
+2021,Latvia,AI talent,Male,548,1073
+2021,Latvia,AI talent,empty,2,5
+2021,Latvia,Other graduates,Female,40232,68149
+2021,Latvia,Other graduates,Male,15995,28739
+2021,Latvia,Other graduates,empty,446,883
+2021,Lithuania,AI talent,Female,1057,1715
+2021,Lithuania,AI talent,Male,1795,3160
+2021,Lithuania,AI talent,empty,5,7
+2021,Lithuania,Other graduates,Female,72278,120984
+2021,Lithuania,Other graduates,Male,46793,82470
+2021,Lithuania,Other graduates,empty,687,1413
+2021,Luxembourg,AI talent,Female,576,1012
+2021,Luxembourg,AI talent,Male,1738,3575
+2021,Luxembourg,Other graduates,Female,31368,51093
+2021,Luxembourg,Other graduates,Male,35038,67631
+2021,Luxembourg,Other graduates,empty,52,96
+2021,Malta,AI talent,Female,292,418
+2021,Malta,AI talent,Male,724,1294
+2021,Malta,AI talent,empty,2,2
+2021,Malta,Other graduates,Female,20285,30138
+2021,Malta,Other graduates,Male,17506,31274
+2021,Malta,Other graduates,empty,26,39
+2021,Netherlands,AI talent,Female,15455,24856
+2021,Netherlands,AI talent,Male,36663,64489
+2021,Netherlands,AI talent,empty,15,26
+2021,Netherlands,Other graduates,Female,1756033,2398069
+2021,Netherlands,Other graduates,Male,1263986,2005527
+2021,Netherlands,Other graduates,empty,2137,3666
+2021,Norway,AI talent,Female,2487,4021
+2021,Norway,AI talent,Male,7631,13314
+2021,Norway,AI talent,empty,1,3
+2021,Norway,Other graduates,Female,242232,365895
+2021,Norway,Other graduates,Male,184880,324269
+2021,Norway,Other graduates,empty,333,604
+2021,Poland,AI talent,Female,7557,12528
+2021,Poland,AI talent,Male,17062,31568
+2021,Poland,AI talent,empty,11,19
+2021,Poland,Other graduates,Female,669060,992078
+2021,Poland,Other graduates,Male,498621,841472
+2021,Poland,Other graduates,empty,1974,3649
+2021,Portugal,AI talent,Female,5194,7858
+2021,Portugal,AI talent,Male,11283,19015
+2021,Portugal,AI talent,empty,4,4
+2021,Portugal,Other graduates,Female,342498,479975
+2021,Portugal,Other graduates,Male,234130,378859
+2021,Portugal,Other graduates,empty,1123,1787
+2021,Rest of world,AI talent,Female,138130,224133
+2021,Rest of world,AI talent,Male,367502,650661
+2021,Rest of world,AI talent,empty,774,1196
+2021,Rest of world,Other graduates,Female,4083732,6591502
+2021,Rest of world,Other graduates,Male,4524321,8545957
+2021,Rest of world,Other graduates,empty,39922,74441
+2021,Romania,AI talent,Female,3243,5139
+2021,Romania,AI talent,Male,7305,12051
+2021,Romania,AI talent,empty,15,19
+2021,Romania,Other graduates,Female,219568,324217
+2021,Romania,Other graduates,Male,192335,297471
+2021,Romania,Other graduates,empty,2706,4327
+2021,Slovakia,AI talent,Female,665,1033
+2021,Slovakia,AI talent,Male,1872,3107
+2021,Slovakia,AI talent,empty,3,4
+2021,Slovakia,Other graduates,Female,49242,75001
+2021,Slovakia,Other graduates,Male,42327,73262
+2021,Slovakia,Other graduates,empty,391,662
+2021,Slovenia,AI talent,Female,605,884
+2021,Slovenia,AI talent,Male,1269,2003
+2021,Slovenia,Other graduates,Female,28071,41290
+2021,Slovenia,Other graduates,Male,15645,26015
+2021,Slovenia,Other graduates,empty,247,415
+2021,Spain,AI talent,Female,15076,25653
+2021,Spain,AI talent,Male,38498,72681
+2021,Spain,AI talent,empty,109,183
+2021,Spain,Other graduates,Female,1385708,1976657
+2021,Spain,Other graduates,Male,1032802,1749366
+2021,Spain,Other graduates,empty,5685,9241
+2021,Sweden,AI talent,Female,6143,10260
+2021,Sweden,AI talent,Male,17822,30503
+2021,Sweden,AI talent,empty,6,8
+2021,Sweden,Other graduates,Female,531570,762159
+2021,Sweden,Other graduates,Male,366743,601023
+2021,Sweden,Other graduates,empty,368,627
+2021,Switzerland,AI talent,Female,7287,12625
+2021,Switzerland,AI talent,Male,23262,41883
+2021,Switzerland,AI talent,empty,7,14
+2021,Switzerland,Other graduates,Female,389057,609058
+2021,Switzerland,Other graduates,Male,356261,682570
+2021,Switzerland,Other graduates,empty,578,986
+2021,United Kingdom,AI talent,Female,46120,74543
+2021,United Kingdom,AI talent,Male,107598,188570
+2021,United Kingdom,AI talent,empty,128,203
+2021,United Kingdom,Other graduates,Female,3321536,4764865
+2021,United Kingdom,Other graduates,Male,2632341,4312160
+2021,United Kingdom,Other graduates,empty,5384,9940
+2021,United States,AI talent,Female,256270,416979
+2021,United States,AI talent,Male,609902,1056790
+2021,United States,AI talent,empty,422,693
+2021,United States,Other graduates,Female,18756905,25904117
+2021,United States,Other graduates,Male,14608756,22424357
+2021,United States,Other graduates,empty,14142,26708
+2022,Austria,AI talent,Female,2530,4179
+2022,Austria,AI talent,Male,7248,12794
+2022,Austria,AI talent,empty,3,3
+2022,Austria,Other graduates,Female,151770,239241
+2022,Austria,Other graduates,Male,134702,250924
+2022,Austria,Other graduates,empty,273,495
+2022,Belgium,AI talent,Female,4041,6850
+2022,Belgium,AI talent,Male,13409,24564
+2022,Belgium,AI talent,empty,2,2
+2022,Belgium,Other graduates,Female,435687,612106
+2022,Belgium,Other graduates,Male,361819,594811
+2022,Belgium,Other graduates,empty,1138,1774
+2022,Bulgaria,AI talent,Female,945,1662
+2022,Bulgaria,AI talent,Male,2117,4209
+2022,Bulgaria,AI talent,empty,4,7
+2022,Bulgaria,Other graduates,Female,74742,117071
+2022,Bulgaria,Other graduates,Male,72339,123557
+2022,Bulgaria,Other graduates,empty,958,1584
+2022,Croatia,AI talent,Female,771,1150
+2022,Croatia,AI talent,Male,1572,2558
+2022,Croatia,AI talent,empty,2,2
+2022,Croatia,Other graduates,Female,49238,71094
+2022,Croatia,Other graduates,Male,35746,58320
+2022,Croatia,Other graduates,empty,233,377
+2022,Cyprus,AI talent,Female,527,808
+2022,Cyprus,AI talent,Male,1377,2384
+2022,Cyprus,AI talent,empty,1,1
+2022,Cyprus,Other graduates,Female,29348,44466
+2022,Cyprus,Other graduates,Male,26207,45507
+2022,Cyprus,Other graduates,empty,253,458
+2022,Czech Republic,AI talent,Female,2716,4548
+2022,Czech Republic,AI talent,Male,5797,10302
+2022,Czech Republic,AI talent,empty,8,20
+2022,Czech Republic,Other graduates,Female,188536,286229
+2022,Czech Republic,Other graduates,Male,128554,226689
+2022,Czech Republic,Other graduates,empty,1056,1725
+2022,Denmark,AI talent,Female,4950,7783
+2022,Denmark,AI talent,Male,13555,23937
+2022,Denmark,AI talent,empty,5,6
+2022,Denmark,Other graduates,Female,452312,635054
+2022,Denmark,Other graduates,Male,340686,572528
+2022,Denmark,Other graduates,empty,391,573
+2022,Estonia,AI talent,Female,715,1265
+2022,Estonia,AI talent,Male,1571,3056
+2022,Estonia,AI talent,empty,1,3
+2022,Estonia,Other graduates,Female,33815,57790
+2022,Estonia,Other graduates,Male,23813,47229
+2022,Estonia,Other graduates,empty,226,512
+2022,Finland,AI talent,Female,6439,10590
+2022,Finland,AI talent,Male,7704,13122
+2022,Finland,AI talent,empty,3,8
+2022,Finland,Other graduates,Female,337162,494503
+2022,Finland,Other graduates,Male,117519,194851
+2022,Finland,Other graduates,empty,709,1260
+2022,France,AI talent,Female,26459,45272
+2022,France,AI talent,Male,76421,140374
+2022,France,AI talent,empty,35,46
+2022,France,Other graduates,Female,2870178,4164571
+2022,France,Other graduates,Male,2281862,3749414
+2022,France,Other graduates,empty,6791,10181
+2022,Germany,AI talent,Female,29498,49033
+2022,Germany,AI talent,Male,101498,172933
+2022,Germany,AI talent,empty,50,70
+2022,Germany,Other graduates,Female,1255773,2019009
+2022,Germany,Other graduates,Male,1346635,2467312
+2022,Germany,Other graduates,empty,2857,4986
+2022,Greece,AI talent,Female,4053,5741
+2022,Greece,AI talent,Male,12220,18607
+2022,Greece,AI talent,empty,17,31
+2022,Greece,Other graduates,Female,169682,228560
+2022,Greece,Other graduates,Male,151390,230977
+2022,Greece,Other graduates,empty,1925,2719
+2022,Hungary,AI talent,Female,1784,2778
+2022,Hungary,AI talent,Male,6356,10522
+2022,Hungary,AI talent,empty,18,24
+2022,Hungary,Other graduates,Female,125953,188065
+2022,Hungary,Other graduates,Male,124410,205145
+2022,Hungary,Other graduates,empty,2561,3928
+2022,Iceland,AI talent,Female,372,540
+2022,Iceland,AI talent,Male,487,771
+2022,Iceland,AI talent,empty,4,5
+2022,Iceland,Other graduates,Female,14822,25203
+2022,Iceland,Other graduates,Male,7945,14707
+2022,Iceland,Other graduates,empty,151,300
+2022,Ireland,AI talent,Female,6269,10289
+2022,Ireland,AI talent,Male,15394,26717
+2022,Ireland,AI talent,empty,12,13
+2022,Ireland,Other graduates,Female,313442,451180
+2022,Ireland,Other graduates,Male,276025,444504
+2022,Ireland,Other graduates,empty,395,637
+2022,Italy,AI talent,Female,21389,32829
+2022,Italy,AI talent,Male,39937,66329
+2022,Italy,AI talent,empty,11,19
+2022,Italy,Other graduates,Female,1448320,1944422
+2022,Italy,Other graduates,Male,886890,1392380
+2022,Italy,Other graduates,empty,1603,2405
+2022,Latvia,AI talent,Female,694,1266
+2022,Latvia,AI talent,Male,574,1157
+2022,Latvia,AI talent,empty,2,4
+2022,Latvia,Other graduates,Female,42295,73204
+2022,Latvia,Other graduates,Male,16840,30861
+2022,Latvia,Other graduates,empty,515,998
+2022,Lithuania,AI talent,Female,1102,1849
+2022,Lithuania,AI talent,Male,1966,3511
+2022,Lithuania,AI talent,empty,5,6
+2022,Lithuania,Other graduates,Female,75584,129527
+2022,Lithuania,Other graduates,Male,49387,89333
+2022,Lithuania,Other graduates,empty,788,1572
+2022,Luxembourg,AI talent,Female,618,1160
+2022,Luxembourg,AI talent,Male,1931,4034
+2022,Luxembourg,Other graduates,Female,34879,57703
+2022,Luxembourg,Other graduates,Male,38625,75913
+2022,Luxembourg,Other graduates,empty,65,119
+2022,Malta,AI talent,Female,298,451
+2022,Malta,AI talent,Male,769,1425
+2022,Malta,AI talent,empty,2,2
+2022,Malta,Other graduates,Female,22476,33655
+2022,Malta,Other graduates,Male,18781,34053
+2022,Malta,Other graduates,empty,28,45
+2022,Netherlands,AI talent,Female,16204,27304
+2022,Netherlands,AI talent,Male,39163,71093
+2022,Netherlands,AI talent,empty,14,25
+2022,Netherlands,Other graduates,Female,1834395,2561639
+2022,Netherlands,Other graduates,Male,1326265,2158233
+2022,Netherlands,Other graduates,empty,2543,4340
+2022,Norway,AI talent,Female,2637,4428
+2022,Norway,AI talent,Male,8028,14568
+2022,Norway,AI talent,empty,8,9
+2022,Norway,Other graduates,Female,253508,392762
+2022,Norway,Other graduates,Male,194457,350231
+2022,Norway,Other graduates,empty,390,685
+2022,Poland,AI talent,Female,7869,13739
+2022,Poland,AI talent,Male,17913,34534
+2022,Poland,AI talent,empty,12,22
+2022,Poland,Other graduates,Female,708586,1076712
+2022,Poland,Other graduates,Male,522432,906056
+2022,Poland,Other graduates,empty,2193,4098
+2022,Portugal,AI talent,Female,5707,8926
+2022,Portugal,AI talent,Male,12332,21501
+2022,Portugal,AI talent,empty,6,6
+2022,Portugal,Other graduates,Female,379782,539429
+2022,Portugal,Other graduates,Male,258371,422395
+2022,Portugal,Other graduates,empty,1333,2079
+2022,Rest of world,AI talent,Female,136380,229916
+2022,Rest of world,AI talent,Male,361187,668948
+2022,Rest of world,AI talent,empty,874,1349
+2022,Rest of world,Other graduates,Female,4263320,7027959
+2022,Rest of world,Other graduates,Male,4706455,9106567
+2022,Rest of world,Other graduates,empty,43892,81969
+2022,Romania,AI talent,Female,3580,5747
+2022,Romania,AI talent,Male,8268,13836
+2022,Romania,AI talent,empty,17,21
+2022,Romania,Other graduates,Female,236108,354325
+2022,Romania,Other graduates,Male,205771,324147
+2022,Romania,Other graduates,empty,3176,5029
+2022,Slovakia,AI talent,Female,738,1195
+2022,Slovakia,AI talent,Male,2016,3411
+2022,Slovakia,AI talent,empty,5,6
+2022,Slovakia,Other graduates,Female,52490,81302
+2022,Slovakia,Other graduates,Male,45378,79435
+2022,Slovakia,Other graduates,empty,447,764
+2022,Slovenia,AI talent,Female,677,1012
+2022,Slovenia,AI talent,Male,1372,2233
+2022,Slovenia,AI talent,empty,1,1
+2022,Slovenia,Other graduates,Female,30183,45202
+2022,Slovenia,Other graduates,Male,16843,28566
+2022,Slovenia,Other graduates,empty,280,472
+2022,Spain,AI talent,Female,16518,28904
+2022,Spain,AI talent,Male,42038,82034
+2022,Spain,AI talent,empty,110,202
+2022,Spain,Other graduates,Female,1523865,2200672
+2022,Spain,Other graduates,Male,1130465,1935129
+2022,Spain,Other graduates,empty,6428,10388
+2022,Sweden,AI talent,Female,6746,11507
+2022,Sweden,AI talent,Male,18960,33367
+2022,Sweden,AI talent,empty,11,13
+2022,Sweden,Other graduates,Female,563632,824769
+2022,Sweden,Other graduates,Male,393120,656002
+2022,Sweden,Other graduates,empty,422,710
+2022,Switzerland,AI talent,Female,8034,14401
+2022,Switzerland,AI talent,Male,24986,46723
+2022,Switzerland,AI talent,empty,6,13
+2022,Switzerland,Other graduates,Female,422129,674530
+2022,Switzerland,Other graduates,Male,382367,750533
+2022,Switzerland,Other graduates,empty,660,1143
+2022,United Kingdom,AI talent,Female,52159,85629
+2022,United Kingdom,AI talent,Male,121694,216565
+2022,United Kingdom,AI talent,empty,166,269
+2022,United Kingdom,Other graduates,Female,3582156,5233635
+2022,United Kingdom,Other graduates,Male,2861057,4761707
+2022,United Kingdom,Other graduates,empty,6583,11815
+2022,United States,AI talent,Female,280467,465740
+2022,United States,AI talent,Male,662031,1174929
+2022,United States,AI talent,empty,523,837
+2022,United States,Other graduates,Female,19771785,27847182
+2022,United States,Other graduates,Male,15413650,24161229
+2022,United States,Other graduates,empty,16188,30093
+2023,Austria,AI talent,Female,2542,4460
+2023,Austria,AI talent,Male,7123,13467
+2023,Austria,AI talent,empty,3,4
+2023,Austria,Other graduates,Female,150888,248902
+2023,Austria,Other graduates,Male,133307,261941
+2023,Austria,Other graduates,empty,302,555
+2023,Belgium,AI talent,Female,3972,7167
+2023,Belgium,AI talent,Male,13215,25863
+2023,Belgium,AI talent,empty,6,6
+2023,Belgium,Other graduates,Female,435385,632148
+2023,Belgium,Other graduates,Male,362094,618137
+2023,Belgium,Other graduates,empty,1357,2095
+2023,Bulgaria,AI talent,Female,897,1720
+2023,Bulgaria,AI talent,Male,2012,4314
+2023,Bulgaria,AI talent,empty,2,5
+2023,Bulgaria,Other graduates,Female,72622,119383
+2023,Bulgaria,Other graduates,Male,69133,125143
+2023,Bulgaria,Other graduates,empty,1056,1756
+2023,Croatia,AI talent,Female,734,1170
+2023,Croatia,AI talent,Male,1495,2645
+2023,Croatia,AI talent,empty,2,2
+2023,Croatia,Other graduates,Female,48728,73462
+2023,Croatia,Other graduates,Male,34751,59694
+2023,Croatia,Other graduates,empty,259,419
+2023,Cyprus,AI talent,Female,528,861
+2023,Cyprus,AI talent,Male,1360,2511
+2023,Cyprus,AI talent,empty,1,1
+2023,Cyprus,Other graduates,Female,29605,46326
+2023,Cyprus,Other graduates,Male,26004,47022
+2023,Cyprus,Other graduates,empty,274,498
+2023,Czech Republic,AI talent,Female,2662,4723
+2023,Czech Republic,AI talent,Male,5668,10643
+2023,Czech Republic,AI talent,empty,7,21
+2023,Czech Republic,Other graduates,Female,187410,293592
+2023,Czech Republic,Other graduates,Male,127319,233196
+2023,Czech Republic,Other graduates,empty,1210,2000
+2023,Denmark,AI talent,Female,4786,8103
+2023,Denmark,AI talent,Male,12773,24639
+2023,Denmark,AI talent,empty,11,12
+2023,Denmark,Other graduates,Female,434651,634848
+2023,Denmark,Other graduates,Male,326913,577324
+2023,Denmark,Other graduates,empty,449,666
+2023,Estonia,AI talent,Female,684,1305
+2023,Estonia,AI talent,Male,1453,3136
+2023,Estonia,AI talent,empty,2,4
+2023,Estonia,Other graduates,Female,32569,58606
+2023,Estonia,Other graduates,Male,22727,47829
+2023,Estonia,Other graduates,empty,272,585
+2023,Finland,AI talent,Female,6243,10900
+2023,Finland,AI talent,Male,7344,13323
+2023,Finland,AI talent,empty,4,9
+2023,Finland,Other graduates,Female,326382,497827
+2023,Finland,Other graduates,Male,113126,197067
+2023,Finland,Other graduates,empty,777,1401
+2023,France,AI talent,Female,26591,48343
+2023,France,AI talent,Male,74688,147538
+2023,France,AI talent,empty,46,68
+2023,France,Other graduates,Female,2893877,4324167
+2023,France,Other graduates,Male,2286174,3889799
+2023,France,Other graduates,empty,8414,12506
+2023,Germany,AI talent,Female,29106,51339
+2023,Germany,AI talent,Male,99601,180741
+2023,Germany,AI talent,empty,76,104
+2023,Germany,Other graduates,Female,1231739,2084955
+2023,Germany,Other graduates,Male,1321307,2558961
+2023,Germany,Other graduates,empty,3380,5883
+2023,Greece,AI talent,Female,4060,6082
+2023,Greece,AI talent,Male,12020,19529
+2023,Greece,AI talent,empty,23,40
+2023,Greece,Other graduates,Female,169831,235886
+2023,Greece,Other graduates,Male,150933,238933
+2023,Greece,Other graduates,empty,2135,3045
+2023,Hungary,AI talent,Female,1708,2765
+2023,Hungary,AI talent,Male,6111,10765
+2023,Hungary,AI talent,empty,25,35
+2023,Hungary,Other graduates,Female,124341,191880
+2023,Hungary,Other graduates,Male,121418,208305
+2023,Hungary,Other graduates,empty,2971,4539
+2023,Iceland,AI talent,Female,394,613
+2023,Iceland,AI talent,Male,466,807
+2023,Iceland,AI talent,empty,4,6
+2023,Iceland,Other graduates,Female,14557,25976
+2023,Iceland,Other graduates,Male,7945,15344
+2023,Iceland,Other graduates,empty,164,331
+2023,Ireland,AI talent,Female,6346,10755
+2023,Ireland,AI talent,Male,15187,27542
+2023,Ireland,AI talent,empty,15,18
+2023,Ireland,Other graduates,Female,304112,451767
+2023,Ireland,Other graduates,Male,265623,444223
+2023,Ireland,Other graduates,empty,461,725
+2023,Italy,AI talent,Female,22085,35590
+2023,Italy,AI talent,Male,40907,71376
+2023,Italy,AI talent,empty,14,21
+2023,Italy,Other graduates,Female,1478957,2030617
+2023,Italy,Other graduates,Male,901035,1454779
+2023,Italy,Other graduates,empty,1816,2713
+2023,Latvia,AI talent,Female,692,1356
+2023,Latvia,AI talent,Male,588,1211
+2023,Latvia,AI talent,empty,5,8
+2023,Latvia,Other graduates,Female,41562,75033
+2023,Latvia,Other graduates,Male,16492,31527
+2023,Latvia,Other graduates,empty,575,1094
+2023,Lithuania,AI talent,Female,1088,1952
+2023,Lithuania,AI talent,Male,1898,3614
+2023,Lithuania,AI talent,empty,4,10
+2023,Lithuania,Other graduates,Female,73840,132735
+2023,Lithuania,Other graduates,Male,47736,91335
+2023,Lithuania,Other graduates,empty,898,1752
+2023,Luxembourg,AI talent,Female,624,1267
+2023,Luxembourg,AI talent,Male,1866,4230
+2023,Luxembourg,Other graduates,Female,35325,60400
+2023,Luxembourg,Other graduates,Male,38748,79258
+2023,Luxembourg,Other graduates,empty,68,134
+2023,Malta,AI talent,Female,271,463
+2023,Malta,AI talent,Male,714,1469
+2023,Malta,AI talent,empty,2,2
+2023,Malta,Other graduates,Female,21716,33988
+2023,Malta,Other graduates,Male,18322,34760
+2023,Malta,Other graduates,empty,37,59
+2023,Netherlands,AI talent,Female,16185,28731
+2023,Netherlands,AI talent,Male,38525,74888
+2023,Netherlands,AI talent,empty,18,38
+2023,Netherlands,Other graduates,Female,1783323,2588146
+2023,Netherlands,Other graduates,Male,1290252,2198414
+2023,Netherlands,Other graduates,empty,2879,4941
+2023,Norway,AI talent,Female,2596,4600
+2023,Norway,AI talent,Male,7609,14960
+2023,Norway,AI talent,empty,6,8
+2023,Norway,Other graduates,Female,245002,396453
+2023,Norway,Other graduates,Male,187403,355712
+2023,Norway,Other graduates,empty,433,758
+2023,Poland,AI talent,Female,7339,13984
+2023,Poland,AI talent,Male,16690,34988
+2023,Poland,AI talent,empty,18,30
+2023,Poland,Other graduates,Female,686920,1088812
+2023,Poland,Other graduates,Male,498036,908698
+2023,Poland,Other graduates,empty,2517,4644
+2023,Portugal,AI talent,Female,5558,9277
+2023,Portugal,AI talent,Male,12328,22651
+2023,Portugal,AI talent,empty,7,8
+2023,Portugal,Other graduates,Female,385659,562821
+2023,Portugal,Other graduates,Male,259305,437893
+2023,Portugal,Other graduates,empty,1493,2365
+2023,Rest of world,AI talent,Female,125443,221612
+2023,Rest of world,AI talent,Male,325008,643757
+2023,Rest of world,AI talent,empty,1045,1643
+2023,Rest of world,Other graduates,Female,4155184,7078433
+2023,Rest of world,Other graduates,Male,4545392,9172082
+2023,Rest of world,Other graduates,empty,48258,89701
+2023,Romania,AI talent,Female,3570,5938
+2023,Romania,AI talent,Male,8083,14137
+2023,Romania,AI talent,empty,27,31
+2023,Romania,Other graduates,Female,232833,360282
+2023,Romania,Other graduates,Male,199969,326842
+2023,Romania,Other graduates,empty,3586,5607
+2023,Slovakia,AI talent,Female,681,1199
+2023,Slovakia,AI talent,Male,2042,3639
+2023,Slovakia,AI talent,empty,7,8
+2023,Slovakia,Other graduates,Female,52348,83583
+2023,Slovakia,Other graduates,Male,44807,81213
+2023,Slovakia,Other graduates,empty,476,830
+2023,Slovenia,AI talent,Female,673,1044
+2023,Slovenia,AI talent,Male,1342,2348
+2023,Slovenia,AI talent,empty,1,2
+2023,Slovenia,Other graduates,Female,30170,46693
+2023,Slovenia,Other graduates,Male,16709,29547
+2023,Slovenia,Other graduates,empty,310,532
+2023,Spain,AI talent,Female,16650,31216
+2023,Spain,AI talent,Male,41791,87486
+2023,Spain,AI talent,empty,133,251
+2023,Spain,Other graduates,Female,1537385,2282308
+2023,Spain,Other graduates,Male,1139668,2015310
+2023,Spain,Other graduates,empty,7085,11554
+2023,Sweden,AI talent,Female,6401,11621
+2023,Sweden,AI talent,Male,18180,34098
+2023,Sweden,AI talent,empty,14,18
+2023,Sweden,Other graduates,Female,542076,822516
+2023,Sweden,Other graduates,Male,379210,659329
+2023,Sweden,Other graduates,empty,469,797
+2023,Switzerland,AI talent,Female,8172,15533
+2023,Switzerland,AI talent,Male,24678,49569
+2023,Switzerland,AI talent,empty,8,17
+2023,Switzerland,Other graduates,Female,426344,706872
+2023,Switzerland,Other graduates,Male,382364,787418
+2023,Switzerland,Other graduates,empty,770,1338
+2023,United Kingdom,AI talent,Female,54897,93347
+2023,United Kingdom,AI talent,Male,124883,233072
+2023,United Kingdom,AI talent,empty,216,355
+2023,United Kingdom,Other graduates,Female,3554979,5361848
+2023,United Kingdom,Other graduates,Male,2841167,4895379
+2023,United Kingdom,Other graduates,empty,7766,13649
+2023,United States,AI talent,Female,292835,501625
+2023,United States,AI talent,Male,666841,1235535
+2023,United States,AI talent,empty,649,1048
+2023,United States,Other graduates,Female,19602918,28257881
+2023,United States,Other graduates,Male,15169769,24473242
+2023,United States,Other graduates,empty,17897,33115
+2024,Austria,AI talent,Female,2430,4673
+2024,Austria,AI talent,Male,6894,14112
+2024,Austria,AI talent,empty,6,7
+2024,Austria,Other graduates,Female,147094,253393
+2024,Austria,Other graduates,Male,128466,266765
+2024,Austria,Other graduates,empty,343,618
+2024,Belgium,AI talent,Female,4009,7693
+2024,Belgium,AI talent,Male,12927,27225
+2024,Belgium,AI talent,empty,8,10
+2024,Belgium,Other graduates,Female,432755,647067
+2024,Belgium,Other graduates,Male,359572,636799
+2024,Belgium,Other graduates,empty,1588,2438
+2024,Bulgaria,AI talent,Female,858,1797
+2024,Bulgaria,AI talent,Male,1903,4489
+2024,Bulgaria,AI talent,empty,3,5
+2024,Bulgaria,Other graduates,Female,69685,119859
+2024,Bulgaria,Other graduates,Male,65678,125433
+2024,Bulgaria,Other graduates,empty,1146,1891
+2024,Croatia,AI talent,Female,703,1206
+2024,Croatia,AI talent,Male,1385,2693
+2024,Croatia,AI talent,empty,2,3
+2024,Croatia,Other graduates,Female,46622,73792
+2024,Croatia,Other graduates,Male,33488,60462
+2024,Croatia,Other graduates,empty,281,457
+2024,Cyprus,AI talent,Female,515,921
+2024,Cyprus,AI talent,Male,1317,2669
+2024,Cyprus,AI talent,empty,3,4
+2024,Cyprus,Other graduates,Female,28871,47131
+2024,Cyprus,Other graduates,Male,25079,47999
+2024,Cyprus,Other graduates,empty,303,543
+2024,Czech Republic,AI talent,Female,2552,4956
+2024,Czech Republic,AI talent,Male,5541,11208
+2024,Czech Republic,AI talent,empty,12,25
+2024,Czech Republic,Other graduates,Female,184418,298574
+2024,Czech Republic,Other graduates,Male,124260,237193
+2024,Czech Republic,Other graduates,empty,1340,2222
+2024,Denmark,AI talent,Female,4658,8651
+2024,Denmark,AI talent,Male,12240,25876
+2024,Denmark,AI talent,empty,11,12
+2024,Denmark,Other graduates,Female,420298,637542
+2024,Denmark,Other graduates,Male,312304,583093
+2024,Denmark,Other graduates,empty,521,764
+2024,Estonia,AI talent,Female,667,1379
+2024,Estonia,AI talent,Male,1403,3237
+2024,Estonia,AI talent,empty,3,6
+2024,Estonia,Other graduates,Female,31198,58481
+2024,Estonia,Other graduates,Male,21574,47783
+2024,Estonia,Other graduates,empty,278,627
+2024,Finland,AI talent,Female,6051,11173
+2024,Finland,AI talent,Male,7306,14062
+2024,Finland,AI talent,empty,8,16
+2024,Finland,Other graduates,Female,311491,491565
+2024,Finland,Other graduates,Male,108036,197011
+2024,Finland,Other graduates,empty,838,1561
+2024,France,AI talent,Female,25850,50423
+2024,France,AI talent,Male,72200,152886
+2024,France,AI talent,empty,59,84
+2024,France,Other graduates,Female,2842819,4381311
+2024,France,Other graduates,Male,2226239,3935867
+2024,France,Other graduates,empty,10296,15034
+2024,Germany,AI talent,Female,28132,53105
+2024,Germany,AI talent,Male,95277,185593
+2024,Germany,AI talent,empty,79,122
+2024,Germany,Other graduates,Female,1180480,2104059
+2024,Germany,Other graduates,Male,1257982,2586568
+2024,Germany,Other graduates,empty,3782,6634
+2024,Greece,AI talent,Female,3865,6240
+2024,Greece,AI talent,Male,11464,20116
+2024,Greece,AI talent,empty,36,56
+2024,Greece,Other graduates,Female,166251,238238
+2024,Greece,Other graduates,Male,146677,241961
+2024,Greece,Other graduates,empty,2344,3342
+2024,Hungary,AI talent,Female,1632,2845
+2024,Hungary,AI talent,Male,5732,10850
+2024,Hungary,AI talent,empty,37,53
+2024,Hungary,Other graduates,Female,119864,191966
+2024,Hungary,Other graduates,Male,115351,207702
+2024,Hungary,Other graduates,empty,3379,5118
+2024,Iceland,AI talent,Female,337,571
+2024,Iceland,AI talent,Male,451,845
+2024,Iceland,AI talent,empty,4,6
+2024,Iceland,Other graduates,Female,13779,25853
+2024,Iceland,Other graduates,Male,7618,15446
+2024,Iceland,Other graduates,empty,187,383
+2024,Ireland,AI talent,Female,6540,11614
+2024,Ireland,AI talent,Male,15400,29447
+2024,Ireland,AI talent,empty,25,29
+2024,Ireland,Other graduates,Female,291405,449708
+2024,Ireland,Other graduates,Male,253858,444643
+2024,Ireland,Other graduates,empty,491,770
+2024,Italy,AI talent,Female,23046,38996
+2024,Italy,AI talent,Male,41748,76797
+2024,Italy,AI talent,empty,22,34
+2024,Italy,Other graduates,Female,1486197,2086212
+2024,Italy,Other graduates,Male,898351,1496713
+2024,Italy,Other graduates,empty,2073,3045
+2024,Latvia,AI talent,Female,662,1394
+2024,Latvia,AI talent,Male,571,1277
+2024,Latvia,AI talent,empty,6,12
+2024,Latvia,Other graduates,Female,39869,75478
+2024,Latvia,Other graduates,Male,15968,31857
+2024,Latvia,Other graduates,empty,620,1167
+2024,Lithuania,AI talent,Female,1091,2038
+2024,Lithuania,AI talent,Male,1825,3773
+2024,Lithuania,AI talent,empty,6,13
+2024,Lithuania,Other graduates,Female,70478,133455
+2024,Lithuania,Other graduates,Male,45428,92188
+2024,Lithuania,Other graduates,empty,984,1889
+2024,Luxembourg,AI talent,Female,651,1407
+2024,Luxembourg,AI talent,Male,1884,4530
+2024,Luxembourg,AI talent,empty,0,1
+2024,Luxembourg,Other graduates,Female,34793,62108
+2024,Luxembourg,Other graduates,Male,37762,81764
+2024,Luxembourg,Other graduates,empty,79,161
+2024,Malta,AI talent,Female,254,470
+2024,Malta,AI talent,Male,683,1558
+2024,Malta,AI talent,empty,2,2
+2024,Malta,Other graduates,Female,20688,34004
+2024,Malta,Other graduates,Male,17452,35116
+2024,Malta,Other graduates,empty,46,71
+2024,Netherlands,AI talent,Female,15817,29816
+2024,Netherlands,AI talent,Male,36967,77644
+2024,Netherlands,AI talent,empty,21,44
+2024,Netherlands,Other graduates,Female,1726253,2580554
+2024,Netherlands,Other graduates,Male,1242018,2207650
+2024,Netherlands,Other graduates,empty,3259,5570
+2024,Norway,AI talent,Female,2426,4666
+2024,Norway,AI talent,Male,6926,15004
+2024,Norway,AI talent,empty,7,11
+2024,Norway,Other graduates,Female,232451,393173
+2024,Norway,Other graduates,Male,176396,354694
+2024,Norway,Other graduates,empty,462,834
+2024,Poland,AI talent,Female,7132,14639
+2024,Poland,AI talent,Male,15989,36359
+2024,Poland,AI talent,empty,24,47
+2024,Poland,Other graduates,Female,659067,1091388
+2024,Poland,Other graduates,Male,473324,909066
+2024,Poland,Other graduates,empty,2716,5071
+2024,Portugal,AI talent,Female,5515,9814
+2024,Portugal,AI talent,Male,11896,23568
+2024,Portugal,AI talent,empty,10,14
+2024,Portugal,Other graduates,Female,384480,576426
+2024,Portugal,Other graduates,Male,255792,447689
+2024,Portugal,Other graduates,empty,1724,2695
+2024,Rest of world,AI talent,Female,112603,213984
+2024,Rest of world,AI talent,Male,285104,621838
+2024,Rest of world,AI talent,empty,1209,1890
+2024,Rest of world,Other graduates,Female,3982355,7050435
+2024,Rest of world,Other graduates,Male,4325123,9181383
+2024,Rest of world,Other graduates,empty,51389,95829
+2024,Romania,AI talent,Female,3565,6213
+2024,Romania,AI talent,Male,8030,14836
+2024,Romania,AI talent,empty,36,44
+2024,Romania,Other graduates,Female,227194,362450
+2024,Romania,Other graduates,Male,193419,327708
+2024,Romania,Other graduates,empty,3950,6143
+2024,Slovakia,AI talent,Female,671,1232
+2024,Slovakia,AI talent,Male,1948,3704
+2024,Slovakia,AI talent,empty,10,12
+2024,Slovakia,Other graduates,Female,51008,84147
+2024,Slovakia,Other graduates,Male,43101,81573
+2024,Slovakia,Other graduates,empty,505,894
+2024,Slovenia,AI talent,Female,672,1108
+2024,Slovenia,AI talent,Male,1305,2422
+2024,Slovenia,AI talent,empty,1,2
+2024,Slovenia,Other graduates,Female,29329,47080
+2024,Slovenia,Other graduates,Male,16179,29812
+2024,Slovenia,Other graduates,empty,332,583
+2024,Spain,AI talent,Female,16859,33996
+2024,Spain,AI talent,Male,41303,93899
+2024,Spain,AI talent,empty,131,276
+2024,Spain,Other graduates,Female,1541098,2336857
+2024,Spain,Other graduates,Male,1134433,2070985
+2024,Spain,Other graduates,empty,7729,12637
+2024,Sweden,AI talent,Female,6322,12132
+2024,Sweden,AI talent,Male,17548,35140
+2024,Sweden,AI talent,empty,15,19
+2024,Sweden,Other graduates,Female,516886,811045
+2024,Sweden,Other graduates,Male,360508,654421
+2024,Sweden,Other graduates,empty,515,878
+2024,Switzerland,AI talent,Female,8158,16601
+2024,Switzerland,AI talent,Male,24069,52409
+2024,Switzerland,AI talent,empty,10,20
+2024,Switzerland,Other graduates,Female,420029,723988
+2024,Switzerland,Other graduates,Male,372456,808181
+2024,Switzerland,Other graduates,empty,884,1545
+2024,United Kingdom,AI talent,Female,56485,100782
+2024,United Kingdom,AI talent,Male,125992,249111
+2024,United Kingdom,AI talent,empty,248,407
+2024,United Kingdom,Other graduates,Female,3485386,5432580
+2024,United Kingdom,Other graduates,Male,2771014,4971475
+2024,United Kingdom,Other graduates,empty,8564,15070
+2024,United States,AI talent,Female,305040,547356
+2024,United States,AI talent,Male,682207,1336363
+2024,United States,AI talent,empty,686,1148
+2024,United States,Other graduates,Female,19271257,28499537
+2024,United States,Other graduates,Male,14828394,24769835
+2024,United States,Other graduates,empty,19173,35553
+2025,Austria,AI talent,Female,2295,4755
+2025,Austria,AI talent,Male,6445,14471
+2025,Austria,AI talent,empty,8,9
+2025,Austria,Other graduates,Female,138826,250652
+2025,Austria,Other graduates,Male,119955,265472
+2025,Austria,Other graduates,empty,373,665
+2025,Belgium,AI talent,Female,3897,7942
+2025,Belgium,AI talent,Male,12132,27585
+2025,Belgium,AI talent,empty,8,13
+2025,Belgium,Other graduates,Female,415010,640029
+2025,Belgium,Other graduates,Male,344858,635043
+2025,Belgium,Other graduates,empty,1766,2706
+2025,Bulgaria,AI talent,Female,780,1780
+2025,Bulgaria,AI talent,Male,1761,4639
+2025,Bulgaria,AI talent,empty,6,8
+2025,Bulgaria,Other graduates,Female,65549,117737
+2025,Bulgaria,Other graduates,Male,60968,123362
+2025,Bulgaria,Other graduates,empty,1166,1946
+2025,Croatia,AI talent,Female,663,1225
+2025,Croatia,AI talent,Male,1284,2739
+2025,Croatia,AI talent,empty,2,4
+2025,Croatia,Other graduates,Female,43382,71801
+2025,Croatia,Other graduates,Male,31255,59500
+2025,Croatia,Other graduates,empty,301,493
+2025,Cyprus,AI talent,Female,510,959
+2025,Cyprus,AI talent,Male,1258,2757
+2025,Cyprus,AI talent,empty,5,7
+2025,Cyprus,Other graduates,Female,27256,46783
+2025,Cyprus,Other graduates,Male,23435,47770
+2025,Cyprus,Other graduates,empty,317,556
+2025,Czech Republic,AI talent,Female,2460,5165
+2025,Czech Republic,AI talent,Male,5250,11567
+2025,Czech Republic,AI talent,empty,17,34
+2025,Czech Republic,Other graduates,Female,176518,294764
+2025,Czech Republic,Other graduates,Male,118543,236037
+2025,Czech Republic,Other graduates,empty,1414,2359
+2025,Denmark,AI talent,Female,4467,8990
+2025,Denmark,AI talent,Male,11294,26352
+2025,Denmark,AI talent,empty,14,16
+2025,Denmark,Other graduates,Female,397007,626205
+2025,Denmark,Other graduates,Male,291767,576961
+2025,Denmark,Other graduates,empty,553,830
+2025,Estonia,AI talent,Female,618,1390
+2025,Estonia,AI talent,Male,1302,3269
+2025,Estonia,AI talent,empty,2,5
+2025,Estonia,Other graduates,Female,29314,57375
+2025,Estonia,Other graduates,Male,20046,47050
+2025,Estonia,Other graduates,empty,291,656
+2025,Finland,AI talent,Female,5790,11525
+2025,Finland,AI talent,Male,6959,14539
+2025,Finland,AI talent,empty,11,19
+2025,Finland,Other graduates,Female,296923,485168
+2025,Finland,Other graduates,Male,101932,195899
+2025,Finland,Other graduates,empty,908,1676
+2025,France,AI talent,Female,23952,50649
+2025,France,AI talent,Male,66408,153130
+2025,France,AI talent,empty,73,112
+2025,France,Other graduates,Female,2638936,4234132
+2025,France,Other graduates,Male,2060200,3818559
+2025,France,Other graduates,empty,11060,16389
+2025,Germany,AI talent,Female,26042,53783
+2025,Germany,AI talent,Male,86810,185908
+2025,Germany,AI talent,empty,92,149
+2025,Germany,Other graduates,Female,1101614,2070495
+2025,Germany,Other graduates,Male,1164948,2558404
+2025,Germany,Other graduates,empty,3928,7028
+2025,Greece,AI talent,Female,3643,6334
+2025,Greece,AI talent,Male,10641,20480
+2025,Greece,AI talent,empty,35,58
+2025,Greece,Other graduates,Female,157107,232357
+2025,Greece,Other graduates,Male,138609,238869
+2025,Greece,Other graduates,empty,2384,3430
+2025,Hungary,AI talent,Female,1535,2903
+2025,Hungary,AI talent,Male,5192,10828
+2025,Hungary,AI talent,empty,47,65
+2025,Hungary,Other graduates,Female,112548,186935
+2025,Hungary,Other graduates,Male,107343,202901
+2025,Hungary,Other graduates,empty,3477,5347
+2025,Iceland,AI talent,Female,316,557
+2025,Iceland,AI talent,Male,398,824
+2025,Iceland,AI talent,empty,4,6
+2025,Iceland,Other graduates,Female,12715,25202
+2025,Iceland,Other graduates,Male,7025,15163
+2025,Iceland,Other graduates,empty,168,377
+2025,Ireland,AI talent,Female,6371,12045
+2025,Ireland,AI talent,Male,14939,30705
+2025,Ireland,AI talent,empty,34,43
+2025,Ireland,Other graduates,Female,274616,440340
+2025,Ireland,Other graduates,Male,238663,439141
+2025,Ireland,Other graduates,empty,523,825
+2025,Italy,AI talent,Female,22807,40938
+2025,Italy,AI talent,Male,40543,79967
+2025,Italy,AI talent,empty,32,47
+2025,Italy,Other graduates,Female,1436098,2071012
+2025,Italy,Other graduates,Male,866681,1496488
+2025,Italy,Other graduates,empty,2161,3227
+2025,Latvia,AI talent,Female,656,1434
+2025,Latvia,AI talent,Male,538,1297
+2025,Latvia,AI talent,empty,6,12
+2025,Latvia,Other graduates,Female,37329,74184
+2025,Latvia,Other graduates,Male,14999,31396
+2025,Latvia,Other graduates,empty,629,1200
+2025,Lithuania,AI talent,Female,1005,2041
+2025,Lithuania,AI talent,Male,1705,3870
+2025,Lithuania,AI talent,empty,9,19
+2025,Lithuania,Other graduates,Female,65087,130121
+2025,Lithuania,Other graduates,Male,42064,90635
+2025,Lithuania,Other graduates,empty,1016,1969
+2025,Luxembourg,AI talent,Female,672,1504
+2025,Luxembourg,AI talent,Male,1903,4851
+2025,Luxembourg,AI talent,empty,0,2
+2025,Luxembourg,Other graduates,Female,33608,62588
+2025,Luxembourg,Other graduates,Male,36037,82331
+2025,Luxembourg,Other graduates,empty,89,169
+2025,Malta,AI talent,Female,217,470
+2025,Malta,AI talent,Male,623,1604
+2025,Malta,AI talent,empty,3,3
+2025,Malta,Other graduates,Female,19065,33165
+2025,Malta,Other graduates,Male,16101,34576
+2025,Malta,Other graduates,empty,50,75
+2025,Netherlands,AI talent,Female,15141,30806
+2025,Netherlands,AI talent,Male,34462,79469
+2025,Netherlands,AI talent,empty,31,62
+2025,Netherlands,Other graduates,Female,1637771,2525333
+2025,Netherlands,Other graduates,Male,1168105,2174516
+2025,Netherlands,Other graduates,empty,3509,5992
+2025,Norway,AI talent,Female,2211,4719
+2025,Norway,AI talent,Male,6234,14969
+2025,Norway,AI talent,empty,6,13
+2025,Norway,Other graduates,Female,216051,384780
+2025,Norway,Other graduates,Male,163346,349548
+2025,Norway,Other graduates,empty,463,864
+2025,Poland,AI talent,Female,6737,15047
+2025,Poland,AI talent,Male,14976,37123
+2025,Poland,AI talent,empty,33,58
+2025,Poland,Other graduates,Female,618903,1066741
+2025,Poland,Other graduates,Male,441592,891498
+2025,Poland,Other graduates,empty,2862,5339
+2025,Portugal,AI talent,Female,5252,10019
+2025,Portugal,AI talent,Male,11211,24375
+2025,Portugal,AI talent,empty,11,19
+2025,Portugal,Other graduates,Female,370155,570788
+2025,Portugal,Other graduates,Male,246559,447210
+2025,Portugal,Other graduates,empty,1874,2942
+2025,Rest of world,AI talent,Female,100081,207808
+2025,Rest of world,AI talent,Male,250313,609677
+2025,Rest of world,AI talent,empty,1356,2207
+2025,Rest of world,Other graduates,Female,3715905,6878708
+2025,Rest of world,Other graduates,Male,4018387,9033524
+2025,Rest of world,Other graduates,empty,51528,97728
+2025,Romania,AI talent,Female,3552,6545
+2025,Romania,AI talent,Male,7904,15413
+2025,Romania,AI talent,empty,47,61
+2025,Romania,Other graduates,Female,214054,353579
+2025,Romania,Other graduates,Male,182901,322221
+2025,Romania,Other graduates,empty,4067,6369
+2025,Slovakia,AI talent,Female,628,1247
+2025,Slovakia,AI talent,Male,1845,3784
+2025,Slovakia,AI talent,empty,9,15
+2025,Slovakia,Other graduates,Female,47831,81701
+2025,Slovakia,Other graduates,Male,39967,79133
+2025,Slovakia,Other graduates,empty,564,969
+2025,Slovenia,AI talent,Female,640,1112
+2025,Slovenia,AI talent,Male,1242,2416
+2025,Slovenia,AI talent,empty,4,7
+2025,Slovenia,Other graduates,Female,27303,45544
+2025,Slovenia,Other graduates,Male,15120,29166
+2025,Slovenia,Other graduates,empty,344,607
+2025,Spain,AI talent,Female,16448,36092
+2025,Spain,AI talent,Male,39733,99612
+2025,Spain,AI talent,empty,142,308
+2025,Spain,Other graduates,Female,1481356,2309049
+2025,Spain,Other graduates,Male,1096519,2076164
+2025,Spain,Other graduates,empty,8099,13442
+2025,Sweden,AI talent,Female,6161,12489
+2025,Sweden,AI talent,Male,16591,35958
+2025,Sweden,AI talent,empty,14,21
+2025,Sweden,Other graduates,Female,494140,800354
+2025,Sweden,Other graduates,Male,342450,648299
+2025,Sweden,Other graduates,empty,536,932
+2025,Switzerland,AI talent,Female,7661,16969
+2025,Switzerland,AI talent,Male,22746,53895
+2025,Switzerland,AI talent,empty,18,28
+2025,Switzerland,Other graduates,Female,400945,720575
+2025,Switzerland,Other graduates,Male,352661,810395
+2025,Switzerland,Other graduates,empty,934,1660
+2025,United Kingdom,AI talent,Female,53756,103513
+2025,United Kingdom,AI talent,Male,119455,256681
+2025,United Kingdom,AI talent,empty,256,462
+2025,United Kingdom,Other graduates,Female,3292463,5336814
+2025,United Kingdom,Other graduates,Male,2604064,4911612
+2025,United Kingdom,Other graduates,empty,8594,15534
+2025,United States,AI talent,Female,292549,561441
+2025,United States,AI talent,Male,653607,1382790
+2025,United States,AI talent,empty,702,1255
+2025,United States,Other graduates,Female,18301197,27877434
+2025,United States,Other graduates,Male,14057522,24470537
+2025,United States,Other graduates,empty,19306,36446
+2026,Austria,AI talent,Female,1965,4284
+2026,Austria,AI talent,Male,5383,13165
+2026,Austria,AI talent,empty,8,9
+2026,Austria,Other graduates,Female,117424,222472
+2026,Austria,Other graduates,Male,102840,240846
+2026,Austria,Other graduates,empty,341,622
+2026,Belgium,AI talent,Female,3235,7016
+2026,Belgium,AI talent,Male,10130,24890
+2026,Belgium,AI talent,empty,11,18
+2026,Belgium,Other graduates,Female,356796,568029
+2026,Belgium,Other graduates,Male,297237,571364
+2026,Belgium,Other graduates,empty,1640,2577
+2026,Bulgaria,AI talent,Female,671,1651
+2026,Bulgaria,AI talent,Male,1438,4098
+2026,Bulgaria,AI talent,empty,4,7
+2026,Bulgaria,Other graduates,Female,56401,105048
+2026,Bulgaria,Other graduates,Male,52118,110342
+2026,Bulgaria,Other graduates,empty,1072,1836
+2026,Croatia,AI talent,Female,500,1041
+2026,Croatia,AI talent,Male,1040,2466
+2026,Croatia,AI talent,empty,2,5
+2026,Croatia,Other graduates,Female,36699,63178
+2026,Croatia,Other graduates,Male,26794,53465
+2026,Croatia,Other graduates,empty,279,470
+2026,Cyprus,AI talent,Female,418,832
+2026,Cyprus,AI talent,Male,1001,2410
+2026,Cyprus,AI talent,empty,5,8
+2026,Cyprus,Other graduates,Female,22759,40723
+2026,Cyprus,Other graduates,Male,19704,42289
+2026,Cyprus,Other graduates,empty,288,529
+2026,Czech Republic,AI talent,Female,2038,4571
+2026,Czech Republic,AI talent,Male,4328,10368
+2026,Czech Republic,AI talent,empty,17,32
+2026,Czech Republic,Other graduates,Female,155943,267216
+2026,Czech Republic,Other graduates,Male,104215,214957
+2026,Czech Republic,Other graduates,empty,1339,2278
+2026,Denmark,AI talent,Female,3501,7834
+2026,Denmark,AI talent,Male,9187,23657
+2026,Denmark,AI talent,empty,10,13
+2026,Denmark,Other graduates,Female,338085,552827
+2026,Denmark,Other graduates,Male,246415,514273
+2026,Denmark,Other graduates,empty,508,792
+2026,Estonia,AI talent,Female,496,1205
+2026,Estonia,AI talent,Male,1056,2914
+2026,Estonia,AI talent,empty,2,5
+2026,Estonia,Other graduates,Female,24637,50397
+2026,Estonia,Other graduates,Male,16732,41665
+2026,Estonia,Other graduates,empty,280,641
+2026,Finland,AI talent,Female,4803,10520
+2026,Finland,AI talent,Male,5673,13077
+2026,Finland,AI talent,empty,9,16
+2026,Finland,Other graduates,Female,257707,436219
+2026,Finland,Other graduates,Male,87680,177772
+2026,Finland,Other graduates,empty,822,1595
+2026,France,AI talent,Female,18834,42969
+2026,France,AI talent,Male,53102,131311
+2026,France,AI talent,empty,59,96
+2026,France,Other graduates,Female,2119912,3571147
+2026,France,Other graduates,Male,1693027,3301345
+2026,France,Other graduates,empty,9457,14660
+2026,Germany,AI talent,Female,20774,47040
+2026,Germany,AI talent,Male,69182,163617
+2026,Germany,AI talent,empty,80,135
+2026,Germany,Other graduates,Female,929509,1840959
+2026,Germany,Other graduates,Male,979736,2293344
+2026,Germany,Other graduates,empty,3540,6611
+2026,Greece,AI talent,Female,2950,5412
+2026,Greece,AI talent,Male,8492,17734
+2026,Greece,AI talent,empty,29,53
+2026,Greece,Other graduates,Female,131513,201488
+2026,Greece,Other graduates,Male,116308,209859
+2026,Greece,Other graduates,empty,2062,3041
+2026,Hungary,AI talent,Female,1202,2428
+2026,Hungary,AI talent,Male,4126,9309
+2026,Hungary,AI talent,empty,43,67
+2026,Hungary,Other graduates,Female,95445,163488
+2026,Hungary,Other graduates,Male,91169,178851
+2026,Hungary,Other graduates,empty,3073,4876
+2026,Iceland,AI talent,Female,254,488
+2026,Iceland,AI talent,Male,294,710
+2026,Iceland,AI talent,empty,4,6
+2026,Iceland,Other graduates,Female,10888,22439
+2026,Iceland,Other graduates,Male,5889,13407
+2026,Iceland,Other graduates,empty,163,368
+2026,Ireland,AI talent,Female,5251,10522
+2026,Ireland,AI talent,Male,12214,27288
+2026,Ireland,AI talent,empty,21,27
+2026,Ireland,Other graduates,Female,229776,385695
+2026,Ireland,Other graduates,Male,201521,391358
+2026,Ireland,Other graduates,empty,466,761
+2026,Italy,AI talent,Female,18869,36270
+2026,Italy,AI talent,Male,33647,71562
+2026,Italy,AI talent,empty,28,42
+2026,Italy,Other graduates,Female,1252421,1855127
+2026,Italy,Other graduates,Male,758954,1356943
+2026,Italy,Other graduates,empty,1960,3029
+2026,Latvia,AI talent,Female,517,1238
+2026,Latvia,AI talent,Male,437,1145
+2026,Latvia,AI talent,empty,6,14
+2026,Latvia,Other graduates,Female,31774,65560
+2026,Latvia,Other graduates,Male,12792,27900
+2026,Latvia,Other graduates,empty,563,1122
+2026,Lithuania,AI talent,Female,795,1771
+2026,Lithuania,AI talent,Male,1369,3383
+2026,Lithuania,AI talent,empty,6,16
+2026,Lithuania,Other graduates,Female,54111,113437
+2026,Lithuania,Other graduates,Male,35114,79938
+2026,Lithuania,Other graduates,empty,918,1842
+2026,Luxembourg,AI talent,Female,576,1365
+2026,Luxembourg,AI talent,Male,1595,4333
+2026,Luxembourg,AI talent,empty,0,2
+2026,Luxembourg,Other graduates,Female,28920,56239
+2026,Luxembourg,Other graduates,Male,31280,74602
+2026,Luxembourg,Other graduates,empty,82,162
+2026,Malta,AI talent,Female,175,411
+2026,Malta,AI talent,Male,480,1433
+2026,Malta,AI talent,empty,2,3
+2026,Malta,Other graduates,Female,15465,28520
+2026,Malta,Other graduates,Male,13181,30377
+2026,Malta,Other graduates,empty,46,71
+2026,Netherlands,AI talent,Female,12221,26953
+2026,Netherlands,AI talent,Male,28254,70952
+2026,Netherlands,AI talent,empty,25,55
+2026,Netherlands,Other graduates,Female,1415534,2243462
+2026,Netherlands,Other graduates,Male,1003430,1949947
+2026,Netherlands,Other graduates,empty,3349,5850
+2026,Norway,AI talent,Female,1805,4162
+2026,Norway,AI talent,Male,5078,13401
+2026,Norway,AI talent,empty,4,13
+2026,Norway,Other graduates,Female,184113,341830
+2026,Norway,Other graduates,Male,139160,313554
+2026,Norway,Other graduates,empty,451,853
+2026,Poland,AI talent,Female,5458,13241
+2026,Poland,AI talent,Male,12134,32883
+2026,Poland,AI talent,empty,22,44
+2026,Poland,Other graduates,Female,532553,947493
+2026,Poland,Other graduates,Male,380212,800253
+2026,Poland,Other graduates,empty,2607,5042
+2026,Portugal,AI talent,Female,4069,8495
+2026,Portugal,AI talent,Male,8979,21368
+2026,Portugal,AI talent,empty,9,19
+2026,Portugal,Other graduates,Female,311577,494835
+2026,Portugal,Other graduates,Male,210061,395812
+2026,Portugal,Other graduates,empty,1681,2722
+2026,Rest of world,AI talent,Female,78781,178313
+2026,Rest of world,AI talent,Male,198358,530891
+2026,Rest of world,AI talent,empty,1142,1926
+2026,Rest of world,Other graduates,Female,3143738,6075388
+2026,Rest of world,Other graduates,Male,3412139,8075315
+2026,Rest of world,Other graduates,empty,45998,90954
+2026,Romania,AI talent,Female,2831,5595
+2026,Romania,AI talent,Male,6336,13362
+2026,Romania,AI talent,empty,37,56
+2026,Romania,Other graduates,Female,185695,315173
+2026,Romania,Other graduates,Male,158102,287287
+2026,Romania,Other graduates,empty,3680,5915
+2026,Slovakia,AI talent,Female,503,1080
+2026,Slovakia,AI talent,Male,1496,3286
+2026,Slovakia,AI talent,empty,11,16
+2026,Slovakia,Other graduates,Female,41723,73188
+2026,Slovakia,Other graduates,Male,35020,71551
+2026,Slovakia,Other graduates,empty,512,918
+2026,Slovenia,AI talent,Female,527,969
+2026,Slovenia,AI talent,Male,1017,2143
+2026,Slovenia,AI talent,empty,3,7
+2026,Slovenia,Other graduates,Female,23450,40623
+2026,Slovenia,Other graduates,Male,13246,26596
+2026,Slovenia,Other graduates,empty,329,585
+2026,Spain,AI talent,Female,13030,31650
+2026,Spain,AI talent,Male,32102,89273
+2026,Spain,AI talent,empty,109,269
+2026,Spain,Other graduates,Female,1226943,1990530
+2026,Spain,Other graduates,Male,925780,1841428
+2026,Spain,Other graduates,empty,7009,12156
+2026,Sweden,AI talent,Female,5047,11036
+2026,Sweden,AI talent,Male,13697,32102
+2026,Sweden,AI talent,empty,10,17
+2026,Sweden,Other graduates,Female,431275,717728
+2026,Sweden,Other graduates,Male,295609,582305
+2026,Sweden,Other graduates,empty,501,884
+2026,Switzerland,AI talent,Female,6240,15207
+2026,Switzerland,AI talent,Male,18675,48739
+2026,Switzerland,AI talent,empty,14,25
+2026,Switzerland,Other graduates,Female,342506,643601
+2026,Switzerland,Other graduates,Male,302367,736957
+2026,Switzerland,Other graduates,empty,856,1562
+2026,United Kingdom,AI talent,Female,41761,88497
+2026,United Kingdom,AI talent,Male,94315,223532
+2026,United Kingdom,AI talent,empty,208,422
+2026,United Kingdom,Other graduates,Female,2759580,4666033
+2026,United Kingdom,Other graduates,Male,2189472,4353660
+2026,United Kingdom,Other graduates,empty,7610,14377
+2026,United States,AI talent,Female,231804,485599
+2026,United States,AI talent,Male,526160,1223032
+2026,United States,AI talent,empty,572,1091
+2026,United States,Other graduates,Female,15845995,24854140
+2026,United States,Other graduates,Male,12238356,22149350
+2026,United States,Other graduates,empty,17814,34756

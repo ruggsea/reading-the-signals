@@ -89,11 +89,37 @@ cy_groups = sorted(by_field.fgroup.unique())
 ci_, gi_ = {c: i for i, c in enumerate(cy_countries)}, {g: i for i, g in enumerate(cy_groups)}
 assert set(c5.country) <= set(cy_countries) and set(cent.country) <= set(cy_countries)
 gidx = lambda s: s.map(gi_).fillna(-1).astype(int)          # -1: no usable degree name
+
+# ---- slides 1 and 2 by predicted sex (pull_sex.py): the same rows as the three files above, split by sex.
+# Each split must add up, sex by sex, to the country file the slides already use: same person-years, same junior jobs.
+sex5 = pd.read_csv(os.path.join(DATA, "junior_first5_by_sex.csv"))
+sexold = pd.read_csv(os.path.join(DATA, "junior_old_by_sex.csv"))
+sexent = pd.read_csv(os.path.join(DATA, "entry_by_sex.csv"))
+for d in (sex5, sexold, sexent):
+    d["sex"] = d.sex.replace({"not predicted": "empty"})   # the same name slide 5's file uses for people with no prediction
+SEXI = {"Female": 0, "Male": 1}                  # the two predicted sexes; the residual group stays in the csv, out of the deck
+SEX = ["Female", "Male"]                         # the same order in the deck: cy.sex[0] is Female
+for name, df, cfile, keys in (("first five years", sex5, c5, ["cal_year", "country", "fgroup", "grp"]),
+                              ("all graduates since 2005", sexold, cold, ["cal_year", "country", "grp"]),
+                              ("starting job", sexent, cent, ["cohort", "country", "fgroup"])):
+    a = df.groupby(keys, dropna=False)[["junior_n", "n"]].sum()
+    b = cfile.groupby(keys, dropna=False)[["junior_n", "n"]].sum()
+    j = a.join(b, rsuffix="_ref", how="outer")
+    assert len(j) == len(b) and (j.n == j.n_ref).all() and (j.junior_n == j.junior_n_ref).all(), \
+        f"the sex split of the {name} series does not carry the same rows as the country file"
+    d = (100 * j.junior_n / j.n - 100 * j.junior_n_ref / j.n_ref).abs().max()
+    assert d < 1e-9, f"the sex split of the {name} series shifts the junior share by {d:g} points"
+    assert set(df.sex) <= {"Female", "Male", "empty"}, f"unexpected sex values in the {name} split: {sorted(set(df.sex))}"
+s5, so, se = (d[d.sex.isin(SEXI)] for d in (sex5, sexold, sexent))
 cy = dict(
     countries=cy_countries, groups=cy_groups,
     first5=[[ci_[r.country], int(r.cal_year), int(r.g), int(r.grp == "AI talent"), int(r.junior_n), int(r.n)] for r in c5.assign(g=gidx(c5.fgroup)).itertuples()],
     old=[[ci_[r.country], int(r.cal_year), int(r.grp == "AI talent"), int(r.junior_n), int(r.n)] for r in cold.itertuples()],
     entry=[[ci_[r.country], int(r.cohort), int(r.g), int(r.junior_n), int(r.n)] for r in cent.assign(g=gidx(cent.fgroup)).itertuples()],
+    sex=SEX,   # index of the two predicted sexes, as written into the three arrays below
+    first5_sex=[[ci_[r.country], int(r.cal_year), int(r.g), int(r.grp == "AI talent"), SEXI[r.sex], int(r.junior_n), int(r.n)] for r in s5.assign(g=gidx(s5.fgroup)).itertuples()],
+    old_sex=[[ci_[r.country], int(r.cal_year), int(r.grp == "AI talent"), SEXI[r.sex], int(r.junior_n), int(r.n)] for r in so.itertuples()],
+    entry_sex=[[ci_[r.country], int(r.cohort), int(r.g), SEXI[r.sex], int(r.junior_n), int(r.n)] for r in se.assign(g=gidx(se.fgroup)).itertuples()],
 )
 windows = pd.read_csv(os.path.join(FIG, "cohort_observation_windows_2026.csv")).set_index("cohort")
 # graduation years whose two-year first-job window is not complete at the data end (shaded on the chart)
@@ -112,6 +138,11 @@ for name, df in (("gender", gender), ("degree", degree)):
     assert (100 * t.junior_n / t.n - ja.junior_pct).abs().max() < 1e-9, f"{name} shares do not reconcile to junior_ai"
 by_gender = share(gender[gender.gender.ne("empty")], ["cal_year", "gender"])   # the residual unpredicted-sex rows stay out of the two sex lines
 by_degree = share(degree, ["cal_year", "degree"])
+# the all-graduates-since-2005 sex split of slides 1 and 2 is the same series as slide 5's: check the two pulls agree
+g = sexold.groupby(["cal_year", "grp", "sex"])[["junior_n", "n"]].sum()
+h = gender.set_index(["cal_year", "grp", "gender"])[["junior_n", "n"]].reindex(g.index)
+assert (g.n == h.n).all() and (100 * g.junior_n / g.n - 100 * h.junior_n / h.n).abs().max() < 1e-9, \
+    "the country-level sex split does not reproduce junior_stock_by_gender.csv"
 
 # ---- slide 3: internships
 fl = pd.read_csv(os.path.join(DATA, "internship_flows_country_year.csv"))
