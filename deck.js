@@ -14,6 +14,11 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const rgba = (h, a) => 'rgba(' + [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)).join(',') + ',' + a + ')';
 const by = k => (a, b) => a[k] - b[k];
 const CFG = {displayModeBar: false, responsive: true};
+/* field names short enough to stand beside fifteen lines on a phone */
+const SHORTF = {'Agriculture & Environment': 'Agriculture', 'Architecture & Built Environment': 'Architecture', 'Arts, Media & Design': 'Arts & media', 'Business & Economics': 'Business',
+  'CS / IT': 'Computer sci.', 'Computer science': 'Computer sci.', 'Education & Teaching': 'Education', 'Engineering & Technology': 'Engineering', 'Health & Medicine': 'Health',
+  'Humanities & Languages': 'Humanities', 'Natural Sciences & Math': 'Nat. sciences', 'Other / Non-degree': 'Other', 'Psychology & Social Work': 'Psychology',
+  'Skills & Short Courses': 'Short courses', 'Social Sciences': 'Social sci.'};
 /* one line under each chart saying what is counted, for whom and over what window; it follows the selected view */
 const HOW = {
   s1: {share: 'For each year: every job held by graduates from that year or the five before. The line is the share that are junior jobs (the lowest two of seven levels).',
@@ -89,7 +94,8 @@ function drawDiff(el, items, xk, opt) {
   const labels = hot => endLabels(items.map((s, i) => ({x, y: s.rows[s.rows.length - 1].junior_pct, text: s.name + ' <b>' + pts1(s.rows[s.rows.length - 1].junior_pct) + '</b>',
     color: i === hot ? P.blue : s.labelColor || s.color, big: s.big || i === hot})), rng, opt.gapFrac).concat(opt.notes);
   Plotly.react(el, items.map(s => line(s.rows, xk, s.name, s.color, Object.assign({hovertemplate: '<b>' + s.name + '</b><br>%{x}: %{y:.1f} points<extra></extra>'}, s.width ? {mode: 'lines', line: {color: s.color, width: s.width}} : {}))),
-    lay({span: opt.span, ytitle: opt.ytitle, xaxis: opt.xaxis, yaxis: {range: rng, ticksuffix: '', zeroline: true, zerolinecolor: P.black, zerolinewidth: 1}, shapes: opt.shapes, hovermode: 'closest', annotations: labels()}), CFG);
+    lay(Object.assign({span: opt.span, ytitle: opt.ytitle, xaxis: opt.xaxis, yaxis: {range: rng, ticksuffix: '', zeroline: true, zerolinecolor: P.black, zerolinewidth: 1}, shapes: opt.shapes, hovermode: 'closest', annotations: labels()},
+      phone() && items.length > 8 ? {margin: {l: r * 5, r: r * 9.5, t: r * 1.2, b: r * 2.4}} : {})), CFG);
   return labels;
 }
 
@@ -105,7 +111,9 @@ function lay(extra) {
   if (extra.ytitle) { out.yaxis.title = {text: extra.ytitle, font: {size: r * 0.9, color: P.black}, standoff: r * 0.8}; delete out.ytitle; }
   if (extra.span) { out.xaxis.range = [extra.span[0] - 0.5, extra.span[1] + 0.5]; delete out.span;
     /* on a phone the years would stand on end, and the note above the plot takes two or three lines */
-    if (phone()) { out.xaxis.dtick = extra.span[1] - extra.span[0] > 15 ? 10 : 5; out.xaxis.tickangle = 0; out.margin = Object.assign({}, out.margin, {t: Math.max(out.margin.t, r * 3.6)}); } }
+    if (phone()) { out.xaxis.dtick = extra.span[1] - extra.span[0] > 15 ? 10 : 5; out.xaxis.tickangle = 0; out.margin = Object.assign({}, out.margin, {t: Math.max(out.margin.t, r * 4.4)}); } }
+  const below = (out.annotations || []).filter(a => a.name === 'below').length;
+  if (below) out.margin = Object.assign({}, out.margin, {r: r * 1.2, b: r * 4.2 + below * r * 1.35});
   return out;
 }
 function line(rows, xk, name, color, opt, unit) {
@@ -115,13 +123,16 @@ function line(rows, xk, name, color, opt, unit) {
     hovertemplate: '<b>' + name + '</b><br>%{x}: %{y:.1f}%' + (rows[0].n == null ? '' : '<br>%{customdata:,.0f} ' + (unit || 'people')) + '<extra></extra>'}, opt || {});
 }
 /* one-line labels at the right end of each line, pushed apart so they never overlap, joined to their line by a hairline */
-function endLabels(items, rng, gapFrac) {
+function endLabels(items, rng, gapFrac, beside) {
   const r = rem(), gap = (rng[1] - rng[0]) * (gapFrac || 0.06), s = items.slice().sort((a, b) => b.y - a.y);
+  /* a phone has no room beside the lines: up to eight names are listed under the chart, from the highest line down */
+  if (phone() && !beside && s.length <= 8) return s.map((d, i) => ({name: 'below', xref: 'paper', yref: 'paper', x: 0, y: 0, xanchor: 'left', yanchor: 'top', yshift: -(r * 4 + i * r * 1.35),
+    text: d.text, showarrow: false, font: {size: r * 0.9, color: d.color}}));
   s.forEach((d, i) => { d.ly = i && s[i - 1].ly - d.y < gap ? s[i - 1].ly - gap : d.y; });
   const low = rng[0] + gap * 0.4;
   for (let i = s.length - 1; i >= 0; i--) { const floor = i === s.length - 1 ? low : s[i + 1].ly + gap; if (s[i].ly < floor) s[i].ly = floor; }
   return s.map(d => ({x: d.x, y: d.y, xref: 'x', yref: 'y', ax: r * 1.6, axref: 'pixel', ay: d.ly, ayref: 'y', showarrow: true, arrowhead: 0, arrowwidth: 1, arrowcolor: P.ink30,
-    text: d.text, xanchor: 'left', font: {size: r * (d.big ? 1 : 0.85), color: d.color}, align: 'left'}));
+    text: d.text, xanchor: 'left', font: {size: r * (phone() && !beside ? (d.big ? 0.82 : 0.76) : d.big ? 1 : 0.85), color: d.color}, align: 'left'}));
 }
 const startLabel = (d, xk, color, other) => ({x: d[xk], y: d.junior_pct, xref: 'x', yref: 'y', text: p1(d.junior_pct), xanchor: phone() ? 'left' : 'auto', showarrow: false, yshift: rem() * (other && other.junior_pct > d.junior_pct ? -1.1 : 1.1), font: {size: rem() * 0.95, color}});
 function chips(id, fn) {
@@ -142,8 +153,8 @@ const MORPH = {duration: 600, easing: 'cubic-in-out'};
 function drawIn(el) { el.classList.remove('drawin'); void el.offsetWidth; el.classList.add('drawin'); }
 function countTo(el, to, fmt) {
   const from = el._v == null ? to : el._v, t0 = performance.now(); el._v = to; cancelAnimationFrame(el._raf);
-  if (from === to) { el.textContent = fmt(to); return; }
-  (function step(now) { const t = Math.min(1, (now - t0) / 450), e = 1 - Math.pow(1 - t, 3); el.textContent = fmt(from + (to - from) * e); if (t < 1) el._raf = requestAnimationFrame(step); })(t0);
+  if (from === to) { el.innerHTML = fmt(to); return; }
+  (function step(now) { const t = Math.min(1, (now - t0) / 450), e = 1 - Math.pow(1 - t, 3); el.innerHTML = fmt(from + (to - from) * e); if (t < 1) el._raf = requestAnimationFrame(step); })(t0);
 }
 
 /* ------------------------------------------------------------ title */
@@ -193,19 +204,21 @@ function solid(ser, nx) {
   Object.keys(ser).forEach(k => { if (ser[k].length === nx && ser[k].every(d => d.n >= MIN_N)) kept[k] = ser[k]; else dropped.push(k); });
   return {kept, dropped};
 }
+const noDegreeView = unit => `Not shown: in some years there are too few ${unit}${phone() ? '<br>' : ' '}with this degree to draw the line`;
 function emptyPlot(el, text) {
+  if (phone() && !text.includes('<br>')) text = text.replace(/(.{20,34}) /g, '$1<br>');
   Plotly.react(el, [], {paper_bgcolor: '#fff', plot_bgcolor: '#fff', xaxis: {visible: false}, yaxis: {visible: false},
     annotations: [{text, xref: 'paper', yref: 'paper', x: 0.5, y: 0.5, showarrow: false, font: {family: FONT, size: rem() * 1.1, color: P.ink60}}]}, CFG);
 }
 const placeNote = (where, what) => where === 'r:ALL' ? '' : ` ${what} located in ${whereLabel(where).replace('Europe (31 countries)', 'the 31 European countries').replace('EU-27', 'the EU-27').replace(/^United States$/, 'the United States')}.`;
-const tooFew = (names, unit, degree) => names.length ? ` Not shown, under ${MIN_N} ${unit} in some years${degree && degree !== 'all' ? ' or small cells removed' : ''}: ${names.length > 3 ? names.length + ' degree groups' : names.join(', ')}.` : '';
+const tooFew = (names, unit, degree) => names.length ? ` Not shown, under ${MIN_N} ${unit} in some years${degree && degree !== 'all' ? ', or too many very small groups left out of the data' : ''}: ${names.length > 3 ? names.length + ' degree groups' : names.join(', ')}.` : '';
 
 /* ------------------------------------------------------------ 1: junior share, AI talent vs other graduates */
 /* default: the report's like-for-like measure (jobs held in the first five years after graduating); 'old' = the earlier measure, kept to show why it misleads */
 const S1 = {view: 'share', sex: 'all', degree: 'all', where: 'r:ALL'}, PIVOT = D.meta.pivot, FULL = D.meta.last_full_year;
 /* band and note over the partial last year of a calendar-year chart */
 const provBand = y => ({type: 'rect', xref: 'x', yref: 'paper', x0: y - 0.5, x1: y + 0.5, y0: 0, y1: 1, fillcolor: rgba(P.mocha, .22), line: {width: 0}, layer: 'below'});
-const provNote = y => ({x: y + 0.5, xanchor: 'right', y: 1, xref: 'x', yref: 'paper', yanchor: 'bottom', text: y + (phone() ? ': January to<br>September, provisional' : ': January to September, provisional'), align: 'right', showarrow: false, font: {size: rem() * 0.8, color: P.brown}});
+const provNote = y => ({x: y + 0.5, xanchor: 'right', y: 1, xref: 'x', yref: 'paper', yanchor: 'bottom', text: y + (phone() ? ': January to<br>September, provisional' : ': January to September, provisional'), align: 'right', yshift: phone() ? rem() * 0.9 : 0, showarrow: false, font: {size: rem() * 0.8, color: P.brown}});
 function drawS1(morph) {
   const old = S1.view === 'old', el = $('s1-plot'), r = rem(), AI = 'AI talent', OT = 'Other graduates';
   /* one morph at a time: a draw that arrives while one is running waits for it, then draws the latest selection.
@@ -228,13 +241,13 @@ function drawS1(morph) {
   const tail1 = tooFew(dropped, 'jobs', S1.degree);
   if (diff) {
     const items = [[ot, OT, P.steel], [ai, AI, P.orange]].filter(s => s[0]).map(([rows, name, color]) => ({rows, name, color, big: 1}));
-    if (!items.length) emptyPlot(el, S1.degree === 'all' ? `Too few jobs in ${whereLabel(S1.where)} to show this view` : 'Not shown for this selection');
+    if (!items.length) emptyPlot(el, S1.degree === 'all' ? `Too few jobs in ${whereLabel(S1.where)} to show this view` : noDegreeView('jobs'));
     else drawDiff(el, items, 'cal_year', {span: [y0 || D.meta.last_full_year - 10, y1 || D.meta.last_full_year + 1], ytitle: (old ? 'Junior share, all graduates since 2005' : 'Junior share, first five years') + ': female minus male, percentage points',
       shapes: (old ? [] : [{type: 'line', xref: 'x', yref: 'paper', x0: PIVOT, x1: PIVOT, y0: 0, y1: 1, line: {color: P.ink30, width: 1, dash: 'dot'}}]).concat([provBand(y1)]), notes: [provNote(y1)]});
     $('s1-how').textContent = DIFF.jobs + note + tail1;
     fitPlot(el); return;
   }
-  if (!ot || (S1.view === 'gap' && !ai)) emptyPlot(el, S1.degree === 'all' ? `Too few jobs in ${whereLabel(S1.where)} to show this view` : 'Not shown for this selection');
+  if (!ot || (S1.view === 'gap' && !ai)) emptyPlot(el, S1.degree === 'all' ? `Too few jobs in ${whereLabel(S1.where)} to show this view` : noDegreeView('jobs'));
   else if (S1.view === 'gap') {
     const gap = gapOf(ai, ot), vs = scale.flatMap(k => k[AI] && k[OT] ? gapOf(k[AI], k[OT]).map(d => d.v) : []);
     Plotly.react(el, [{type: 'bar', x: gap.map(d => d.cal_year), y: vs, marker: {color: P.orange},
@@ -254,14 +267,16 @@ function drawS1(morph) {
   if (morph === true) { el._busy = performance.now() + MORPH.duration + 150; el.classList.remove('drawin', 'morph'); void el.offsetWidth; el.classList.add('morph'); }
   fitPlot(el);
 }
-chips('s1-chips', v => { const prev = S1.view, el = $('s1-plot'); if (v === prev) return; S1.view = v;
+chips('s1-chips', v => { const prev = S1.view, el = $('s1-plot'); if (v === prev) return; S1.view = v; S1.before = null;
   if (v === 'gap' || prev === 'gap' || S1.sex === 'diff') crossfade(el, () => drawS1()); else { clearTimeout(el._cf); el.style.opacity = 1; drawS1(true); } });
 chips('s1-sex', v => { const el = $('s1-plot'), prev = S1.sex; if (v === prev) return; S1.sex = v;
   /* female minus male is itself a difference, so the AI talent minus others view is not offered inside it */
   const gapChip = $('s1-chips').querySelector('[data-v=gap]'); gapChip.disabled = v === 'diff';
   const wasGap = S1.view === 'gap';
-  if (v === 'diff' && wasGap) { S1.view = 'share'; $('s1-chips').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x.dataset.v === 'share')); }
-  if (wasGap || v === 'diff' || prev === 'diff') crossfade(el, () => drawS1()); else { clearTimeout(el._cf); el.style.opacity = 1; drawS1(true); } });
+  const mark = view => { S1.view = view; $('s1-chips').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x.dataset.v === view)); };
+  if (v === 'diff' && wasGap) { mark('share'); S1.before = 'gap'; }
+  else if (prev === 'diff' && S1.before) { mark(S1.before); S1.before = null; }
+  if (wasGap || S1.view === 'gap' || v === 'diff' || prev === 'diff') crossfade(el, () => drawS1()); else { clearTimeout(el._cf); el.style.opacity = 1; drawS1(true); } });
 fillDegree('s1', S1, () => { const el = $('s1-plot'); crossfade(el, () => drawS1()); });
 fillWhere('s1-where', S1, () => { const el = $('s1-plot'); if (S1.view === 'gap' || S1.sex === 'diff') crossfade(el, () => drawS1()); else { clearTimeout(el._cf); el.style.opacity = 1; drawS1(true); } });
 
@@ -285,7 +300,7 @@ function drawS2(fadeOthers) {
     : [{type: 'rect', xref: 'x', yref: 'paper', x0: Math.min(...D.meta.partial_cohorts) - 0.5, x1: last + 0.5, y0: 0, y1: 1, fillcolor: rgba(P.mocha, .22), line: {width: 0}, layer: 'below'}];
   const partial = stock ? [provNote(last)] : [{x: last + 0.5, xanchor: 'right', y: 1, xref: 'x', yref: 'paper', yanchor: 'bottom', text: D.meta.partial_cohorts.join(' and ') + (phone() ? ' graduates:<br>under 2 years of<br>history so far' : ' graduates: under 2 years of history so far'), align: 'right', showarrow: false, font: {size: r * 0.8, color: P.brown}}];
   const range = sers => { const v = sers.flat().map(d => d.junior_pct); return [Math.floor(Math.min(...v) / 5) * 5, Math.ceil(Math.max(...v) / 5) * 5]; };
-  const empty = () => emptyPlot(el, S2.degree === 'all' ? `Too few ${unit} in ${whereLabel(S2.where)} to show this view` : 'Not shown for this selection');
+  const empty = () => emptyPlot(el, S2.degree === 'all' ? `Too few ${unit} in ${whereLabel(S2.where)} to show this view` : noDegreeView(unit));
   if (el.removeAllListeners) { el.removeAllListeners('plotly_hover'); el.removeAllListeners('plotly_unhover'); }
   el.classList.remove('fadeothers');
   let note = placeNote(S2.where, stock ? 'Jobs' : 'Starting jobs') + degreeNote(S2.degree) + sexNote(S2.sex);
@@ -293,7 +308,7 @@ function drawS2(fadeOthers) {
     const all = S2.view === 'all', src = all ? byGroup : byCs, keys = Object.keys(src).sort((a, b) => (a === CS || a === 'CS') - (b === CS || b === 'CS') || b.localeCompare(a));
     note += tooFew(Object.keys(all ? groupsOf('all') : csOf('all')).filter(k => !src[k]).map(k => all ? nice(k) : k === 'CS' ? 'Computer science' : 'All other degrees'), unit, S2.degree);
     const isCs = k => k === CS || k === 'CS';
-    const items = keys.map(k => all ? {rows: src[k], name: esc(nice(k)), color: isCs(k) ? P.orange : k === 'Law' ? P.petrol : P.ink30, labelColor: isCs(k) ? P.orange : k === 'Law' ? P.petrol : P.ink60,
+    const items = keys.map(k => all ? {rows: src[k], name: esc(phone() ? SHORTF[k] || k : nice(k)), color: isCs(k) ? P.orange : k === 'Law' ? P.petrol : P.ink30, labelColor: isCs(k) ? P.orange : k === 'Law' ? P.petrol : P.ink60,
       width: isCs(k) ? r * 0.3 : k === 'Law' ? r * 0.22 : r * 0.12, big: isCs(k) || k === 'Law'} : {rows: src[k], name: isCs(k) ? 'Computer science' : 'All other degrees', color: isCs(k) ? P.orange : P.steel, big: 1});
     if (!items.length) empty();
     else { const labels = drawDiff(el, items, xk, {span: [first, last], ytitle: (stock ? 'Junior share, first five years' : 'Junior starting job') + ': female minus male, percentage points', xaxis: xt, shapes, notes: partial, gapFrac: all ? 0.058 : 0});
@@ -321,10 +336,10 @@ function drawS2(fadeOthers) {
     else { const rng = range(axisOf()), val = g => kept[g][kept[g].length - 1].junior_pct;
       const col = g => g === CS ? P.orange : g === 'Law' ? P.petrol : P.ink30, wid = g => g === CS ? r * 0.3 : g === 'Law' ? r * 0.22 : r * 0.12;
       const traces = groups.map(g => line(kept[g], xk, nice(g), col(g), {mode: 'lines', line: {color: col(g), width: wid(g)}}, unit));
-      const labels = hot => endLabels(groups.map(g => ({x: last, y: val(g), text: g === CS ? '<b>Computer science ' + p1(val(g)) + '</b>' : esc(g) + ' ' + p1(val(g)),
+      const labels = hot => endLabels(groups.map(g => ({x: last, y: val(g), text: g === CS ? '<b>' + (phone() ? SHORTF[g] : 'Computer science') + ' ' + p1(val(g)) + '</b>' : esc(phone() ? SHORTF[g] || g : g) + ' ' + p1(val(g)),
         color: g === CS ? P.orange : g === hot ? P.blue : g === 'Law' ? P.petrol : P.ink60, big: g === CS || g === hot || g === 'Law'})), rng, 0.058).concat(partial);
       Plotly.react(el, traces, lay({span: [first, last], ytitle, xaxis: xt, yaxis: {range: rng}, shapes, hovermode: 'closest', annotations: labels(),
-        margin: {l: r * 5, r: r * (phone() ? 17 : 15), t: r * 1.2, b: r * 2.4}}), CFG);
+        margin: {l: r * 5, r: r * (phone() ? 9.5 : 15), t: r * 1.2, b: r * 2.4}}), CFG);
       el.on('plotly_hover', ev => { const i = ev.points[0].curveNumber, g = groups[i]; if (g === CS || g === 'Law') return;
         Plotly.restyle(el, {'line.color': groups.map((x, j) => j === i ? P.blue : col(x)), 'line.width': groups.map((x, j) => j === i ? r * 0.26 : wid(x))});
         Plotly.relayout(el, {annotations: labels(g)}); });
@@ -373,6 +388,12 @@ const N2 = [{label: 'Junior job', color: P.petrol}, {label: 'Straight to a job a
 const N3 = {later: [{label: 'Moved above junior level', color: rgba(P.blue, .55)}, {label: 'No job above junior level', color: rgba(P.petrol, .5)}],
   employer: [{label: 'Hired by the internship employer', color: P.brown}, {label: 'Hired by another employer', color: rgba(P.brown, .4)}]};
 const HEAD3 = {later: 'Two years after the junior job starts', employer: 'Who hired them (junior jobs and above)'};
+/* the words beside the figures: as written in the page, or as a difference */
+const KPI_IDS = ['k-job', 'k-same', 'k-up'], ALL_KPI = KPI_IDS.map(id => $(id).nextElementSibling.textContent);
+const DIFF_KPI = ['female minus male: interns with a job within 12 months of the internship ending',
+  'female minus male: of those jobs, the share with the employer where they interned',
+  'female minus male: people in a junior job who reach a job above junior level within two years'];
+const kpiText = words => KPI_IDS.forEach((id, i) => { $(id).nextElementSibling.textContent = words[i]; });
 function drawS3() {
   if (S3.sex === 'diff') { drawS3diff(); return; }
   const el = $('s3-plot');
@@ -389,17 +410,18 @@ function drawS3() {
   /* fixed columns: outcomes that end the story stop in the middle; the later step sits further right because it happens later */
   const H = Math.max(200, el.clientHeight - r * 1.6), padPx = r * 1.3, pad = padPx / H, live2 = v2.filter(v => v > 0).length;
   const s = (1 - live2 * pad) / t.n, y = [0.5], x = [0.001];   /* one spare gap: the later column has one more gap than its parent */
+  const tight = el.clientWidth < 500, mid = tight ? 0.3 : 0.5;
   const goesOn = i => i === 0 || (!later && i === 1), order = [0, 1, 2, 3, 4].filter(i => !goesOn(i)).concat([0, 1, 2, 3, 4].filter(goesOn));
   let cur = 0; const y2 = [], top2 = [];
   order.forEach(i => { top2[i] = cur; y2[i] = cur + v2[i] * s / 2; if (v2[i] > 0) cur += v2[i] * s + pad; });
-  y2.forEach(v => { y.push(v); x.push(0.5); });
+  y2.forEach(v => { y.push(v); x.push(mid); });
   cur = top2[order.find(goesOn)];
   v3.forEach(v => { y.push(cur + v * s / 2); x.push(0.999); cur += v * s + pad; });
   const clampY = v => Math.min(0.999, Math.max(0.001, v));
   const names = ['Internship', ...N2.map(n => n.label), ...N3[S3.third].map(n => n.label)], vals = [t.n, ...v2, ...v3];
   const colors = [P.black, ...N2.map(n => n.color), ...N3[S3.third].map(n => n.color)];
   /* in a narrow chart the outcome names wrap instead of running off the edge */
-  const tight = el.clientWidth < 500, fold = (n, i) => tight ? n.replace(i > 5 ? /(.{8,14}) /g : /(.{10,18}) /g, '$1<br>') : n;
+  const fold = (n, i) => tight ? n.replace(i > 5 ? /(.{7,13}) /g : /(.{9,17}) /g, '$1<br>') : n;
   const lab = names.map((n, i) => i === 0 ? 'Internship' : `${fold(n, i)} <b>${(100 * vals[i] / t.n).toFixed(1)}%</b>`);
   const keep = links.filter(l => l[2] > 0), hl = {bgcolor: P.black, bordercolor: P.black, font: {family: FONT, size: r * 0.9, color: '#fff'}};
   const tint = c => c.startsWith('#') ? rgba(c, .4) : c.replace(/[\d.]+\)$/, m => (parseFloat(m) * .6).toFixed(2) + ')');
@@ -410,11 +432,12 @@ function drawS3() {
     link: {source: keep.map(l => l[0]), target: keep.map(l => l[1]), value: keep.map(l => l[2]), hoverlabel: hl, color: keep.map(l => tint(colors[l[1]])),
       customdata: keep.map(l => `<b>${names[l[0]]} → ${names[l[1]]}</b><br>${nf(l[2])} people<br>${(100 * l[2] / t.n).toFixed(1)} of every 100 internships` + (l[3] ? `<br>${(100 * l[2] / l[3][0]).toFixed(1)} of every 100 ${l[3][1]}` : '')),
       hovertemplate: '%{customdata}<extra></extra>'},
-    textfont: {family: FONT, size: r * 0.95, color: P.black}}],
+    textfont: {family: FONT, size: r * (tight ? 0.84 : 0.95), color: P.black}}],
     {font: {family: FONT, size: r * 0.95, color: P.black}, paper_bgcolor: '#fff', margin: {l: r * 0.3, r: r * 0.3, t: r * 0.8, b: r * 0.8}, hoverlabel: hl}, CFG);
   $('s3-h3').textContent = HEAD3[S3.third];
   const per = S3.period[0] + '–' + String(S3.period[1]).slice(2), cmp = v => base ? `Europe overall: ${v}` : '', small = t.n < 5000 ? ' · small group, read with care' : '';
   countTo($('k-n'), t.n, v => v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : nf(v)); $('k-n-c').textContent = `${whereLabel(S3.where)}, started ${per}${small}`;
+  kpiText(ALL_KPI);
   countTo($('k-job'), t.job, p1); $('k-job-c').textContent = cmp(base && p1(base.job));
   countTo($('k-same'), t.same, p1); $('k-same-c').textContent = cmp(base && p1(base.same));
   countTo($('k-up'), t.up, p1); $('k-up-c').textContent = cmp(base && p1(base.up));
@@ -434,17 +457,25 @@ function drawS3diff() {
   const third = t => later ? t.s3 : [t.co[0][0] + t.co[1][0], t.co[0][1] + t.co[1][1] + t.co[0][2] + t.co[1][2]];
   const nodes = N2.concat(N3[S3.third]), of = t => t.s2.concat(third(t)).map(v => 100 * v / t.n);
   const a = of(f), b = of(m), v = a.map((x, i) => x - b[i]), top = Math.max(1, ...v.map(Math.abs)) * 1.35;
-  const narrow = el.clientWidth < 500, wrap = t => narrow ? t.replace(/(.{12,22}) /g, '$1<br>') : t;
+  const narrow = el.clientWidth < 500;
+  /* the later step sits under the outcomes it follows, indented below its heading, as in the diagram */
+  const parents = later ? [0] : [0, 1], rest = [0, 1, 2, 3, 4].filter(i => !parents.includes(i));
+  const list = parents.map(i => ({i})).concat([{head: HEAD3[S3.third]}], [5, 6].map(i => ({i, child: true})), rest.map(i => ({i})));
+  const step = narrow ? '\u2003' : '\u2192 ', label = d => d.head ? step + '<i>' + d.head + '</i>' : (d.child ? step : '') + nodes[d.i].label;
+  const cats = list.map((d, j) => String(j)), vals = list.map(d => d.head ? null : v[d.i]);
   Plotly.purge(el); el._diff = true; document.querySelector('.cols').style.visibility = 'hidden';
-  Plotly.react(el, [{type: 'bar', orientation: 'h', x: v, y: nodes.map(n => wrap(n.label) + ' '), marker: {color: nodes.map(n => n.color)},
-    text: v.map(pts1), textposition: 'outside', cliponaxis: false, textfont: {size: r * 0.95, color: P.black},
-    customdata: a.map((x, i) => 'female ' + p1(x) + ' · male ' + p1(b[i])), hovertemplate: '<b>%{y}</b><br>%{customdata}<extra></extra>'}],
-    lay({margin: {l: r * 5, r: r * 3, t: r * 0.8, b: r * (narrow ? 4.4 : 3.2)}, bargap: .35,
+  /* on a phone each name stands above its bar, so the bars keep the full width */
+  const names = narrow ? list.map((d, j) => ({xref: 'paper', x: 0, y: j, yref: 'y', xanchor: 'left', yanchor: 'middle', yshift: d.head ? 0 : r * 1.05, text: label(d), showarrow: false, font: {size: r * (d.head ? 0.8 : 0.86), color: P.ink60}, bgcolor: 'rgba(255,255,255,.85)'})) : [];
+  Plotly.react(el, [{type: 'bar', orientation: 'h', x: vals, y: cats, marker: {color: list.map(d => d.head ? '#fff' : nodes[d.i].color)},
+    text: vals.map(x => x == null ? '' : pts1(x)), textposition: 'outside', cliponaxis: false, textfont: {size: r * 0.95, color: P.black},
+    customdata: list.map(d => d.head ? d.head : nodes[d.i].label + '<br>female ' + p1(a[d.i]) + ' · male ' + p1(b[d.i])), hovertemplate: '<b>%{customdata}</b><extra></extra>'}],
+    lay({margin: {l: r * (narrow ? 0.8 : 5), r: r * (narrow ? 0.8 : 3), t: r * (narrow ? 1.8 : 0.8), b: r * (narrow ? 4.4 : 3.2)}, bargap: narrow ? .62 : .35, annotations: names,
       xaxis: {range: [-top, top], ticksuffix: '', dtick: undefined, zeroline: true, zerolinecolor: P.black, zerolinewidth: 1, title: {text: narrow ? 'Female minus male,<br>percentage points of all internships' : 'Female minus male, percentage points of all internships', font: {size: r * 0.9}}},
-      yaxis: {autorange: 'reversed', ticksuffix: '', automargin: true, gridcolor: 'rgba(0,0,0,0)'}}), CFG);
+      yaxis: {type: 'category', autorange: 'reversed', ticksuffix: '', automargin: !narrow, showticklabels: !narrow, tickmode: 'array', tickvals: cats, ticktext: list.map(d => label(d) + ' '), gridcolor: 'rgba(0,0,0,0)'}}), CFG);
   const pair = (a, b, fmt) => `female ${fmt(a)} · male ${fmt(b)}`, per = S3.period[0] + '–' + String(S3.period[1]).slice(2);
   countTo($('k-n'), f.n + m.n, x => x >= 1e6 ? (x / 1e6).toFixed(2) + 'M' : nf(x)); $('k-n-c').textContent = `${pair(f.n, m.n, nf)}, ${whereLabel(S3.where)}, started ${per}`;
-  [['k-job', 'job'], ['k-same', 'same'], ['k-up', 'up']].forEach(([id, key]) => { countTo($(id), f[key] - m[key], x => pts1(x) + ' points'); $(id + '-c').textContent = pair(f[key], m[key], p1); });
+  [['k-job', 'job'], ['k-same', 'same'], ['k-up', 'up']].forEach(([id, key]) => { countTo($(id), f[key] - m[key], x => pts1(x) + '<em>points</em>'); $(id + '-c').textContent = pair(f[key], m[key], p1); });
+  kpiText(DIFF_KPI);
   $('s3-how').textContent = 'Share of female interns with each outcome minus the share of male interns, in percentage points. Above zero means the outcome is more common for female interns. Sex is predicted by Revelio, not self-declared.';
   fitPlot(el);
 }
@@ -470,7 +501,7 @@ function initMap() {
   const both = H.flatMap(h => [h.j_pre, h.j_post]), jd = [quant(both, .02), quant(both, .98)];
   const chg = h => h.j_pre == null || h.j_post == null ? null : h.j_post - h.j_pre, cm = quant(H.map(chg).map(v => v == null ? null : Math.abs(v)), .98);
   const aid = [0, quant(H.map(h => h.ai), .98)];
-  const SEQ = ramp([P.ecru, P.orange, P.brown]), DIV = ramp([P.petrol, '#f4f4f4', P.orange]), AI = ramp([P.lav, P.blue, P.petrol]);
+  const SEQ = ramp([P.ecru, P.orange, P.brown]), DIV = ramp([P.petrol, '#f4f4f4', P.orange]), DIVS = ramp([P.petrol, '#c9c4bc', P.orange]), AI = ramp([P.lav, P.blue, P.petrol]);
   const num = (v, d) => v.toFixed(d), NA = 'rgba(32,32,32,.12)';
   const MODES = {field: {pill: 'Degree group'},
     pre: {pill: 'Junior starting job, 2015–19 graduates', get: h => h.j_pre, col: v => SEQ((v - jd[0]) / (jd[1] - jd[0])), dom: jd, ramp: SEQ, fmt: v => num(v, 0) + '%'},
@@ -483,7 +514,7 @@ function initMap() {
   const CELL = S * 2, pgrid = new Map();
   PT.forEach((p, i) => { const key = Math.floor(p[0] / CELL) + ',' + Math.floor(p[1] / CELL); if (!pgrid.has(key)) pgrid.set(key, []); pgrid.get(key).push(i); });
   const maxN = Math.max(...PT.map(p => p[3]));
-  let sex = 'all', mode = 'field', shape = 'hex', cols = [], focus = null, marker = null, touched = false, mix = 0;   /* mix: 0 = hexagons, 1 = points */
+  let fromField = false, sex = 'all', mode = 'field', shape = 'hex', cols = [], focus = null, marker = null, touched = false, mix = 0;   /* mix: 0 = hexagons, 1 = points */
   const cv = $('map'), ctx = cv.getContext('2d'), tip = $('tip');
   let W = 0, HT = 0, dpr = 1, k = 1, tx = 0, ty = 0, fitK = 1;
   const minX = Math.min(...H.map(h => h.x)) - S, maxX = Math.max(...H.map(h => h.x)) + S, minY = Math.min(...H.map(h => h.y)) - S, maxY = Math.max(...H.map(h => h.y)) + S;
@@ -493,7 +524,9 @@ function initMap() {
   function paintHex(alpha) { const R = S * k * 1.03;
     for (let i = 0; i < H.length; i++) { const h = H[i], sx = h.x * k + tx, sy = h.y * k + ty; if (sx < -R || sy < -R || sx > W + R || sy > HT + R) continue;
       ctx.globalAlpha = alpha * (focus && h.group !== focus ? .1 : 1);
-      ctx.fillStyle = cols[i]; ctx.beginPath(); ctx.moveTo(sx + VX[0] * R, sy + VY[0] * R); for (let j = 1; j < 6; j++) ctx.lineTo(sx + VX[j] * R, sy + VY[j] * R); ctx.closePath(); ctx.fill(); } }
+      const hole = cols[i] === null, Q = hole ? R * .78 : R;
+      ctx.fillStyle = cols[i]; ctx.beginPath(); ctx.moveTo(sx + VX[0] * Q, sy + VY[0] * Q); for (let j = 1; j < 6; j++) ctx.lineTo(sx + VX[j] * Q, sy + VY[j] * Q); ctx.closePath();
+      if (hole) { ctx.strokeStyle = 'rgba(32,32,32,.2)'; ctx.lineWidth = .6; ctx.stroke(); } else ctx.fill(); } }
   const prad = n => Math.max(.7, Math.min(10, (0.6 + 13 * Math.sqrt(n / maxN)) * Math.sqrt(k / fitK)));
   function paintPts(alpha) {
     for (let i = 0; i < PT.length; i++) { const p = PT[i], sx = p[0] * k + tx, sy = p[1] * k + ty; if (sx < -10 || sy < -10 || sx > W + 10 || sy > HT + 10) continue;
@@ -519,16 +552,17 @@ function initMap() {
     const a = m.get(sexed(h, 0)), b = m.get(sexed(h, 1)); return a == null || b == null ? null : a - b; }
   function scaleOf(key) { const m = MODES[key]; if (sex !== 'diff') return m;
     const top = quant(H.map(h => { const v = valueOf(h, key); return v == null ? null : Math.abs(v); }), .98) || 1;
-    return {col: v => DIV((v + top) / (2 * top)), dom: [-top, top], ramp: DIV, fmt: v => (v > 0 ? '+' : '') + num(v, 0) + ' percentage points'}; }
-  const mapHow = () => { const key = shape === 'pts' ? 'pts' : mode; how('s4', key, sex === 'diff' ? ' Shown here: female minus male, in percentage points. Sex is predicted by Revelio, not self-declared.' : sexNote(sex)); };
-  function colour() { cols = H.map(h => { if (mode === 'field') return GC[h.group]; const m = scaleOf(mode), v = valueOf(h, mode); return v == null ? NA : m.col(v); }); paint(); legend(); mapHow(); }
+    return {col: v => DIVS((v + top) / (2 * top)), dom: [-top, top], ramp: DIVS, fmt: v => (v > 0 ? '+' : '') + num(v, 0) + ' percentage points'}; }
+  const mapHow = () => { const key = shape === 'pts' ? 'pts' : mode; how('s4', key, sex === 'diff' ? ' Shown here: female minus male, in percentage points. Sex is predicted by Revelio, not self-declared.' : sexNote(sex));
+    if (sex === 'diff') $('s4-how').textContent = $('s4-how').textContent.replace(' Grey: under 30 graduates.', ''); };
+  function colour() { cols = H.map(h => { if (mode === 'field') return GC[h.group]; const m = scaleOf(mode), v = valueOf(h, mode); return v == null ? (sex === 'diff' ? null : NA) : m.col(v); }); paint(); legend(); mapHow(); }
   function legend() { const el = $('maplegend'); el.innerHTML = '';
     if (mode === 'field') { el.className = 'legend'; groups.forEach(g => { const c = document.createElement('button'); c.type = 'button'; c.className = 'lchip' + (focus && focus !== g ? ' dim' : '');
       c.innerHTML = `<i style="background:${GC[g]}"></i>${esc(nice(g))}`; c.onclick = () => { focus = focus === g ? null : g; legend(); paint(); }; el.appendChild(c); }); return; }
     el.className = 'scale'; const m = scaleOf(mode); let sw = '';
     for (let i = 0; i < 24; i++) sw += `<i style="background:${m.ramp(i / 23)}"></i>`;
     el.innerHTML = `<div class="sw">${sw}</div><div class="ends"><span>${m.fmt(m.dom[0])}</span><span>${m.fmt(m.dom[1])}</span></div>` +
-      `<div class="nt">${sex === 'diff' ? 'Dark teal: higher for male graduates. Orange: higher for female graduates. ' : mode === 'chg' ? 'Dark teal: a smaller share had a junior starting job than in 2015–19. Orange: a larger share. ' : ''}Pale grey: fewer than 30 graduates${sex === 'diff' ? ' of either sex' : ''}${mode === 'ai' ? '' : ' with a starting job in those years'}${sex === 'all' ? '' : ', or small cells removed'}. Values beyond the two ends use the end colours.` +
+      `<div class="nt">${sex === 'diff' ? 'Dark teal: higher for male graduates. Orange: higher for female graduates. Grey: about the same. ' : mode === 'chg' ? 'Dark teal: a smaller share had a junior starting job than in 2015–19. Orange: a larger share. ' : ''}${sex === 'diff' ? 'Empty outline' : 'Pale grey'}: fewer than 30 graduates${sex === 'diff' ? ' of either sex' : ''}${mode === 'ai' ? '' : ' with a starting job in those years'}${sex === 'all' ? '' : ', or counts too small to publish'}. Values beyond the two ends use the end colours.` +
       (focus ? ` Showing ${esc(nice(focus))} only.` : '') + '</div>'; }
   function resize() { const r = cv.getBoundingClientRect(); if (r.width < 10 || r.height < 10) return; dpr = window.devicePixelRatio || 1; cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); W = r.width; HT = r.height; if (!touched) fit(); else fitK = fitScale(); paint(); }
   function zoomAt(px, py, f) { const nk = Math.max(fitK * .8, Math.min(fitK * 80, k * f)), r = nk / k; tx = px - (px - tx) * r; ty = py - (py - ty) * r; k = nk; touched = true; paint(); }
@@ -550,7 +584,7 @@ function initMap() {
   function showTip(px, py) {
     if (shape === 'pts') { const i = hitPt(px, py); if (i < 0) { tip.style.display = 'none'; return; } const p = PT[i];
       tip.innerHTML = `<b>${esc(nice(PG[p[2]]))}</b><div style="margin:.3rem 0">“${esc(p[4])}”</div><div class="tf">written exactly like this by ${nf(p[3])} graduate${p[3] === 1 ? '' : 's'}</div>`; place(px, py); return; }
-    const i = hitHex(px, py); if (i < 0) { tip.style.display = 'none'; return; } const h = sex === 'all' || sex === 'diff' ? H[i] : sexed(H[i], SEX.indexOf(sex)), row = (l, v, f) => `<div><span class="tf">${l}</span> ${v == null ? (sex === 'all' ? 'fewer than 30 graduates' : 'not shown') : f(v)}</div>`;
+    const i = hitHex(px, py); if (i < 0) { tip.style.display = 'none'; return; } const h = sex === 'all' || sex === 'diff' ? H[i] : sexed(H[i], SEX.indexOf(sex)), row = (l, v, f) => `<div><span class="tf">${l}</span> ${v == null ? (sex === 'all' ? 'fewer than 30 graduates' : 'too few to show') : f(v)}</div>`;
     if (sex === 'diff') { const d = key => valueOf(H[i], key), pp = v => pts1(v) + ' points';
       tip.innerHTML = `<b>${esc(nice(h.group))}</b><div style="margin:.3rem 0">${h.top.map(s => '“' + esc(s) + '”').join('<br>')}</div><div class="tf">female minus male</div>` +
         row('Junior starting job, 2015–19 graduates:', d('pre'), pp) + row('Junior starting job, 2023–24 graduates:', d('post'), pp) + row('AI talent:', d('ai'), pp);
@@ -570,7 +604,7 @@ function initMap() {
   $('zreset').onclick = () => { marker = null; const kk = fitScale(); animate(kk, W / 2 - (minX + maxX) / 2 * kk, HT / 2 - (minY + maxY) / 2 * kk, 500, () => { touched = false; }); };
   const pills = $('s4-modes');
   Object.entries(MODES).forEach(([key, m], i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (i ? '' : ' on'); b.textContent = m.pill;
-    b.onclick = () => { mode = key; [...pills.children].forEach(x => x.classList.toggle('on', x === b)); colour(); }; pills.appendChild(b); });
+    b.onclick = () => { mode = key; fromField = false; [...pills.children].forEach(x => x.classList.toggle('on', x === b)); colour(); }; pills.appendChild(b); });
   chips('s4-shape', v => { shape = v; if (v === 'pts' && mode !== 'field') { mode = 'field'; [...pills.children].forEach((x, i) => x.classList.toggle('on', i === 0)); colour(); }
     [...pills.children].forEach((x, i) => { x.disabled = v === 'pts' && i > 0; }); tip.style.display = 'none';
     /* single names have no sex split */
@@ -578,7 +612,9 @@ function initMap() {
     mapHow(); morph(v === 'pts' ? 1 : 0); });
   function setSex(v) { sex = v; $('s4-sex').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x.dataset.v === v));
     /* a degree group has no female minus male: that view starts from the latest starting jobs */
-    if (v === 'diff' && mode === 'field') { mode = 'post'; [...pills.children].forEach(x => x.classList.toggle('on', x === pills.children[2])); focus = null; }
+    const pick = (key, i) => { mode = key; [...pills.children].forEach((x, j) => x.classList.toggle('on', j === i)); };
+    if (v === 'diff' && mode === 'field') { pick('post', 2); focus = null; fromField = true; }
+    else if (v !== 'diff' && fromField) { pick('field', 0); fromField = false; }
     if (shape !== 'pts') [...pills.children].forEach((x, i) => { x.disabled = v === 'diff' && i === 0; });
     tip.style.display = 'none'; colour(); }
   if (H[0].sex) { reveal('s4', 'sex'); chips('s4-sex', v => { if (v !== sex) setSex(v); }); }
@@ -596,7 +632,7 @@ function initMap() {
 }
 
 /* ------------------------------------------------------------ 5: junior share by sex and by highest degree */
-const S5 = {sex: 'all', SEX: ['Female', 'Male'], SHORT: {'no higher-education degree on file': 'no degree on file'}};
+const S5 = {sex: 'all', SEX: ['Female', 'Male'], SHORT: {'no higher-education degree on file': 'No degree on file'}};
 function drawS5() {
   if (S5.sex === 'diff') { drawS5diff(); return; }
   const r = rem(), el = $('s5-plot'), one = S5.sex === 'Female' || S5.sex === 'Male', SD = D.stock_sex_degree;
@@ -621,14 +657,14 @@ function drawS5() {
   const ends = rows => rows.map(s => ({x: last, y: tail(s).junior_pct, text: '<b>' + s.name + '</b>' + (oneLine ? ' ' : '<br>') + p1(tail(s).junior_pct), color: s.color, big: !oneLine}));
   const dom1 = stacked ? [0.66, 0.95] : [0, 1], dom2 = stacked ? [0.04, 0.55] : [0, 1];
   /* the space between two end labels is the height of one label as a share of the drawn panel */
-  const labelPx = (oneLine ? r * 0.85 * 1.45 : r * 2.7) + 3;
+  const labelPx = (oneLine ? r * 0.85 * 1.45 : r * 3) + 5;
   const gEnds = ends(gS.map(s => ({rows: s.rows, name: s.g, color: gColour[s.g]})));
   const dEnds = ends(dS.map(s => ({rows: s.rows, name: esc(short(s.g)), color: dColour[s.g]})));
   const titles = [{x: 0.5, y: 1, xref: 'x domain', yref: 'y domain', yanchor: 'bottom', text: 'By predicted sex', showarrow: false, font: {size: r * 0.95, color: P.ink60}},
     {x: 0.5, y: 1, xref: 'x2 domain', yref: 'y2 domain', yanchor: 'bottom', text: 'By highest degree on file', showarrow: false, font: {size: r * 0.95, color: P.ink60}}];
   const traces = gS.map(s => line(s.rows, 'cal_year', s.g, gColour[s.g], {mode: 'lines', line: {color: gColour[s.g], width: r * 0.26}}))
     .concat(dS.map(s => line(s.rows, 'cal_year', short(s.g), dColour[s.g], {mode: 'lines', line: {color: dColour[s.g], width: r * 0.2}, xaxis: 'x2', yaxis: 'y2'})));
-  const labelled = (px1, px2) => endLabels(gEnds, rng, labelPx / px1).concat(endLabels(dEnds, rng, labelPx / px2).map(a => Object.assign({}, a, {xref: 'x2', yref: 'y2', ayref: 'y2'})), titles);
+  const labelled = (px1, px2) => endLabels(gEnds, rng, labelPx / px1, true).concat(endLabels(dEnds, rng, labelPx / px2, true).map(a => Object.assign({}, a, {xref: 'x2', yref: 'y2', ayref: 'y2'})), titles);
   const guess = dom => Math.max(1, (el.clientHeight - r * 5) * (dom[1] - dom[0]));
   const yr = {dtick: 2, range: span, title: {text: stacked ? '' : 'Year', font: {size: r * 0.9}}};
   Plotly.react(el, traces, lay({xaxis: Object.assign({domain: stacked ? [0, 1] : [0, oneLine ? 0.34 : 0.375]}, yr, stacked ? {dtick: 5} : {}),
