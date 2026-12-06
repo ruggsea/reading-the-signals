@@ -5,3 +5,8 @@ __pycache__/
 *.log
 qa/
 .claude/
+# split files live in revelio_ai/deck_inputs, never here
+deck_inputs/
+data/*_by_sex*.csv
+data/*_sex_degree.csv
+data/internship_sex_*.csv
