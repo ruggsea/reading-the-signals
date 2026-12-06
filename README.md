@@ -83,4 +83,4 @@ and Male series. Slides 1 and 2 also have a Degree list (All degrees, Bachelor, 
 out cells under 10; where that could be more than 1% of a point, the page leaves the line out and says so, and a hexagon
 where more than 2% of one sex could be missing is not shown for that sex. A line on slides 1 and 2 is drawn only if every
 point rests on at least 500 jobs (or graduates). `build/check_sex.py` reads `data/deck_data.js` back and prints the last
-year's All, Female and Male. `node build/qa_sex.cjs <path to playwright>` renders the selector (`PORT=` sets the port).
+year's All, Female and Male. `node build/qa_sex.cjs <path to playwright>` renders the selector (`PORT=` sets the port). `python3 build/qa_bars.py [port]` checks that every bar equals its label, that end labels do not overlap, and prints the vertical ranges.

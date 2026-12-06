@@ -9,11 +9,11 @@ const CS = 'CS / IT', FONT = 'Inter, Helvetica, Arial, sans-serif';
 const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
 const nf = n => Math.round(n).toLocaleString('en-US');
 const p1 = v => v.toFixed(1) + '%';
-const pts1 = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
+const pts1 = v => { const t = Math.abs(v).toFixed(1); return (t === '0.0' ? '' : v > 0 ? '+' : '−') + t; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const rgba = (h, a) => 'rgba(' + [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)).join(',') + ',' + a + ')';
 const by = k => (a, b) => a[k] - b[k];
-const CFG = {displayModeBar: false, responsive: true};
+const CFG = {displayModeBar: false, responsive: false};   /* every draw sizes itself to its box; a hidden chart is never resized */
 /* field names short enough to stand beside fifteen lines on a phone */
 const SHORTF = {'Agriculture & Environment': 'Agriculture', 'Architecture & Built Environment': 'Architecture', 'Arts, Media & Design': 'Arts & media', 'Business & Economics': 'Business',
   'CS / IT': 'Computer sci.', 'Computer science': 'Computer sci.', 'Education & Teaching': 'Education', 'Engineering & Technology': 'Engineering', 'Health & Medicine': 'Health',
@@ -34,14 +34,14 @@ const HOW = {
        chg: 'Each hexagon groups similar degree names. Colour: the share with a junior starting job among 2023–24 graduates minus the share among 2015–19 graduates, in percentage points.',
        ai: 'Each hexagon groups similar degree names. Colour: the share of graduates with those names who are AI talent. Grey: under 30 graduates.',
        pts: 'Each dot is one degree name as a graduate wrote it. Bigger dots: more graduates wrote it. Dots close together have similar wording and meaning.'},
-  s5: {main: 'For each year: every job started since 2015 and held by anyone who graduated since 2005, whatever their experience. The line is the share that are junior jobs. Sex is predicted by Revelio, not self-declared.'}};
+  s5: {main: 'For each year: every job started since 2015 and held by anyone who graduated since 2005, whatever their experience. The line is the share that are junior jobs. Sex is predicted by Revelio.'}};
 /* how-to-read lines of the female minus male view */
 const DIFF = {jobs: 'Share of junior jobs for female graduates minus the share for male graduates, in percentage points. Above zero means female graduates have the higher share.',
   entry: 'Share of female graduates whose starting job is a junior job minus the share for male graduates, in percentage points. Above zero means female graduates have the higher share.'};
 const how = (slide, key, extra) => { $(slide + '-how').textContent = HOW[slide][key] + (extra || ''); };
 /* the sex selector on slides 1 and 2: 'all' keeps the every-graduate series; 'Female' and 'Male' count one predicted sex */
 const SEX = ['Female', 'Male'];
-const sexNote = sex => sex === 'all' ? '' : (sex === 'diff' ? ' Sex is predicted' : ` ${sex} graduates only; sex is predicted`) + ' by Revelio, not self-declared.';
+const sexNote = sex => sex === 'all' ? '' : ' Sex is predicted by Revelio.';
 /* a sex-split array carries one extra column before junior_n and n, in the same place as the array it splits */
 const pickSex = (key, sex) => sex === 'all' ? CY[key] : CY[key + '_sex'].filter(r => r[r.length - 3] === SEX.indexOf(sex));
 /* one highest degree (slides 1 and 2): rows [country, x, AI flag or degree group, sex, level, junior_n, n], turned into the
@@ -53,7 +53,7 @@ function pickRows(key, sex, degree, field) {
   return src.filter(r => r[4] === want && (sex === 'all' || r[3] === s)).map(r =>
     key === 'old' || key === 'entry' ? [r[0], r[1], r[2], r[5], r[6]] : field ? [r[0], r[1], r[2], 0, r[5], r[6]] : [r[0], r[1], -1, r[2], r[5], r[6]]);
 }
-const degreeNote = degree => degree === 'all' ? '' : ` Highest degree: ${degree}.`;
+const degreeNote = () => '';
 /* the lines of a degree view: a point that can lack more than 1% of its jobs, because small cells were removed from the
    published split, counts as no point, and the line is left out and named */
 const MAX_GAP = 0.01;
@@ -80,6 +80,8 @@ function fillDegree(slide, state, redraw) {
 /* the series the vertical scale has to hold: Female and Male share one scale (which also holds All), so toggling between
    them moves the lines and not the axis; with All chosen the scale is the one of the deck without the selector */
 const scaleSexes = sex => sex === 'all' ? ['all'] : ['all'].concat(SEX);
+/* the All range is kept for Female and Male when every value fits in it; otherwise All, Female and Male share one range */
+const heldRange = (allVals, sexVals, calc) => { const base = calc(allVals); return !sexVals.length || sexVals.every(v => v >= base[0] && v <= base[1]) ? base : calc(allVals.concat(sexVals)); };
 /* female minus male, point by point, for the lines that both sexes can draw */
 function diffOf(female, male, xk) {
   const out = {};
@@ -206,12 +208,13 @@ function solid(ser, nx) {
 }
 const noDegreeView = unit => `Not shown: in some years there are too few ${unit}${phone() ? '<br>' : ' '}with this degree to draw the line`;
 function emptyPlot(el, text) {
+  el._empty = true;
   if (phone() && !text.includes('<br>')) text = text.replace(/(.{20,34}) /g, '$1<br>');
   Plotly.react(el, [], {paper_bgcolor: '#fff', plot_bgcolor: '#fff', xaxis: {visible: false}, yaxis: {visible: false},
     annotations: [{text, xref: 'paper', yref: 'paper', x: 0.5, y: 0.5, showarrow: false, font: {family: FONT, size: rem() * 1.1, color: P.ink60}}]}, CFG);
 }
 const placeNote = (where, what) => where === 'r:ALL' ? '' : ` ${what} located in ${whereLabel(where).replace('Europe (31 countries)', 'the 31 European countries').replace('EU-27', 'the EU-27').replace(/^United States$/, 'the United States')}.`;
-const tooFew = (names, unit, degree) => names.length ? ` Not shown, under ${MIN_N} ${unit} in some years${degree && degree !== 'all' ? ', or too many very small groups left out of the data' : ''}: ${names.length > 3 ? names.length + ' degree groups' : names.join(', ')}.` : '';
+const tooFew = (names, unit, degree) => names.length ? ` Not shown, under ${MIN_N} ${unit} in some years: ${names.length > 3 ? names.length + ' degree groups' : names.join(', ')}.` : '';
 
 /* ------------------------------------------------------------ 1: junior share, AI talent vs other graduates */
 /* default: the report's like-for-like measure (jobs held in the first five years after graduating); 'old' = the earlier measure, kept to show why it misleads */
@@ -229,7 +232,7 @@ function drawS1(morph) {
   /* first5 rows: [country, year, degree group, AI flag, junior_n, n]; old rows: [country, year, AI flag, junior_n, n];
      the same rows with a sex column before junior_n and n when a sex is chosen */
   const lines = sex => pickLines(old ? 'old' : 'first5', sex, S1.degree, false, S1.where, 'cal_year', row => row[old ? 2 : 3] ? AI : OT);
-  const diff = S1.sex === 'diff';
+  const diff = S1.sex === 'diff'; el._empty = false;
   const sexKept = diff ? SEX.map(sex => solid(lines(sex), new Set(Object.values(lines('all')).flat().map(d => d.cal_year)).size).kept) : null;
   const all = diff ? diffOf(sexKept[0], sexKept[1], 'cal_year') : lines(S1.sex);
   const years = [...new Set(Object.values(all).flat().map(d => d.cal_year))].sort(), y0 = years[0], y1 = years[years.length - 1];
@@ -244,26 +247,28 @@ function drawS1(morph) {
     if (!items.length) emptyPlot(el, S1.degree === 'all' ? `Too few jobs in ${whereLabel(S1.where)} to show this view` : noDegreeView('jobs'));
     else drawDiff(el, items, 'cal_year', {span: [y0 || D.meta.last_full_year - 10, y1 || D.meta.last_full_year + 1], ytitle: (old ? 'Junior share, all graduates since 2005' : 'Junior share, first five years') + ': female minus male, percentage points',
       shapes: (old ? [] : [{type: 'line', xref: 'x', yref: 'paper', x0: PIVOT, x1: PIVOT, y0: 0, y1: 1, line: {color: P.ink30, width: 1, dash: 'dot'}}]).concat([provBand(y1)]), notes: [provNote(y1)]});
-    $('s1-how').textContent = DIFF.jobs + note + tail1;
+    $('s1-how').textContent = DIFF.jobs + note + (el._empty ? '' : tail1);
     fitPlot(el); return;
   }
   if (!ot || (S1.view === 'gap' && !ai)) emptyPlot(el, S1.degree === 'all' ? `Too few jobs in ${whereLabel(S1.where)} to show this view` : noDegreeView('jobs'));
   else if (S1.view === 'gap') {
-    const gap = gapOf(ai, ot), vs = scale.flatMap(k => k[AI] && k[OT] ? gapOf(k[AI], k[OT]).map(d => d.v) : []);
-    Plotly.react(el, [{type: 'bar', x: gap.map(d => d.cal_year), y: vs, marker: {color: P.orange},
+    const gap = gapOf(ai, ot), gv = k => k && k[AI] && k[OT] ? gapOf(k[AI], k[OT]).map(d => d.v) : [];
+    const calcGap = vs => [Math.floor(Math.min(0, ...vs) - 2), Math.ceil(Math.max(0, ...vs) + (Math.max(...vs) > 0 ? 2 : 0))];
+    const grng = heldRange(gv(scale[0]), scale.slice(1).flatMap(gv), calcGap);
+    Plotly.react(el, [{type: 'bar', x: gap.map(d => d.cal_year), y: gap.map(d => d.v), marker: {color: P.orange},
       text: gap.map(d => pts1(d.v)), textposition: 'outside', textfont: {size: r * 0.95, color: P.black}, cliponaxis: false, hovertemplate: '%{x}: %{y:.1f} points<extra></extra>'}],
       lay({span: [y0, y1], ytitle: 'Share of junior jobs: AI talent minus other graduates, percentage points', margin: {l: r * 5, r: r * 2, t: r * 1.2, b: r * 2.4},
-        yaxis: {range: [Math.floor(Math.min(0, ...vs) - 2), Math.ceil(Math.max(0, ...vs) + (Math.max(...vs) > 0 ? 2 : 0))], ticksuffix: ''}, bargap: .35, shapes: [provBand(y1)], annotations: [provNote(y1)]}), CFG);
+        yaxis: {range: grng, ticksuffix: ''}, bargap: .35, shapes: [provBand(y1)], annotations: [provNote(y1)]}), CFG);
   } else {
-    const shown = [[ot, 'Other graduates', P.steel]].concat(ai ? [[ai, 'AI talent', P.orange]] : []), vals = scale.flatMap(k => Object.values(k).flat().map(d => d.junior_pct));
-    const rng = [Math.floor(Math.min(...vals) / 5) * 5, Math.ceil(Math.max(...vals) / 5) * 5 + (old ? 0 : 5)];
+    const shown = [[ot, 'Other graduates', P.steel]].concat(ai ? [[ai, 'AI talent', P.orange]] : []), vals = k => Object.values(k).flat().map(d => d.junior_pct);
+    const rng = heldRange(vals(scale[0]), scale.slice(1).flatMap(vals), vs => [Math.floor(Math.min(...vs) / 5) * 5, Math.ceil(Math.max(...vs) / 5) * 5 + (old ? 0 : 5)]);
     const marks = (old ? [] : [{type: 'line', xref: 'x', yref: 'paper', x0: PIVOT, x1: PIVOT, y0: 0, y1: 1, line: {color: P.ink30, width: 1, dash: 'dot'}}]).concat([provBand(y1)]);
     const ends = shown.map(([rows, name, color]) => ({x: y1, y: rows[rows.length - 1].junior_pct, text: name + ' <b>' + p1(rows[rows.length - 1].junior_pct) + '</b>', color, big: 1}));
     const starts = shown.map(([rows, , color], i) => startLabel(rows[0], 'cal_year', color, shown[1 - i] && shown[1 - i][0][0]));
     Plotly.react(el, shown.map(([rows, name, color]) => line(rows, 'cal_year', name, color, null, 'jobs')),
       lay({span: [y0, y1], ytitle, yaxis: {range: rng}, shapes: marks, transition: morph === true ? MORPH : undefined, annotations: endLabels(ends, rng).concat(starts, [provNote(y1)])}), CFG);
   }
-  how('s1', S1.view, note + tail1);
+  how('s1', S1.view, note + (el._empty ? '' : tail1));
   if (morph === true) { el._busy = performance.now() + MORPH.duration + 150; el.classList.remove('drawin', 'morph'); void el.offsetWidth; el.classList.add('morph'); }
   fitPlot(el);
 }
@@ -289,7 +294,7 @@ function drawS2(fadeOthers) {
   const nice = g => g === CS ? 'Computer science' : g;
   const groupsOf = sex => pickLines(stock ? 'first5' : 'entry', sex, S2.degree, true, S2.where, xk, row => row[2] < 0 ? null : CY.groups[row[2]]);
   const csOf = sex => pickLines(stock ? 'first5' : 'entry', sex, S2.degree, true, S2.where, xk, row => row[2] < 0 ? null : CY.groups[row[2]] === CS ? 'CS' : 'non-CS', true);
-  const diff = S2.sex === 'diff';
+  const diff = S2.sex === 'diff'; el._empty = false; let tail2 = '';
   const nYears = new Set(Object.values(csOf('all')).flat().map(d => d[xk])).size;
   const diffs = of => diffOf(solid(of('Female'), nYears).kept, solid(of('Male'), nYears).kept, xk);
   const byGroup = diff ? diffs(groupsOf) : groupsOf(S2.sex), byCs = diff ? diffs(csOf) : csOf(S2.sex);
@@ -299,14 +304,14 @@ function drawS2(fadeOthers) {
   const shapes = stock ? [{type: 'line', xref: 'x', yref: 'paper', x0: PIVOT, x1: PIVOT, y0: 0, y1: 1, line: {color: P.ink30, width: 1, dash: 'dot'}}, provBand(last)]
     : [{type: 'rect', xref: 'x', yref: 'paper', x0: Math.min(...D.meta.partial_cohorts) - 0.5, x1: last + 0.5, y0: 0, y1: 1, fillcolor: rgba(P.mocha, .22), line: {width: 0}, layer: 'below'}];
   const partial = stock ? [provNote(last)] : [{x: last + 0.5, xanchor: 'right', y: 1, xref: 'x', yref: 'paper', yanchor: 'bottom', text: D.meta.partial_cohorts.join(' and ') + (phone() ? ' graduates:<br>under 2 years of<br>history so far' : ' graduates: under 2 years of history so far'), align: 'right', showarrow: false, font: {size: r * 0.8, color: P.brown}}];
-  const range = sers => { const v = sers.flat().map(d => d.junior_pct); return [Math.floor(Math.min(...v) / 5) * 5, Math.ceil(Math.max(...v) / 5) * 5]; };
+  const calc5 = v => [Math.floor(Math.min(...v) / 5) * 5, Math.ceil(Math.max(...v) / 5) * 5];
   const empty = () => emptyPlot(el, S2.degree === 'all' ? `Too few ${unit} in ${whereLabel(S2.where)} to show this view` : noDegreeView(unit));
   if (el.removeAllListeners) { el.removeAllListeners('plotly_hover'); el.removeAllListeners('plotly_unhover'); }
   el.classList.remove('fadeothers');
   let note = placeNote(S2.where, stock ? 'Jobs' : 'Starting jobs') + degreeNote(S2.degree) + sexNote(S2.sex);
   if (diff) {
     const all = S2.view === 'all', src = all ? byGroup : byCs, keys = Object.keys(src).sort((a, b) => (a === CS || a === 'CS') - (b === CS || b === 'CS') || b.localeCompare(a));
-    note += tooFew(Object.keys(all ? groupsOf('all') : csOf('all')).filter(k => !src[k]).map(k => all ? nice(k) : k === 'CS' ? 'Computer science' : 'All other degrees'), unit, S2.degree);
+    tail2 += tooFew(Object.keys(all ? groupsOf('all') : csOf('all')).filter(k => !src[k]).map(k => all ? nice(k) : k === 'CS' ? 'Computer science' : 'All other degrees'), unit, S2.degree);
     const isCs = k => k === CS || k === 'CS';
     const items = keys.map(k => all ? {rows: src[k], name: esc(phone() ? SHORTF[k] || k : nice(k)), color: isCs(k) ? P.orange : k === 'Law' ? P.petrol : P.ink30, labelColor: isCs(k) ? P.orange : k === 'Law' ? P.petrol : P.ink60,
       width: isCs(k) ? r * 0.3 : k === 'Law' ? r * 0.22 : r * 0.12, big: isCs(k) || k === 'Law'} : {rows: src[k], name: isCs(k) ? 'Computer science' : 'All other degrees', color: isCs(k) ? P.orange : P.steel, big: 1});
@@ -314,26 +319,27 @@ function drawS2(fadeOthers) {
     else { const labels = drawDiff(el, items, xk, {span: [first, last], ytitle: (stock ? 'Junior share, first five years' : 'Junior starting job') + ': female minus male, percentage points', xaxis: xt, shapes, notes: partial, gapFrac: all ? 0.058 : 0});
       if (all) { el.on('plotly_hover', ev => { const i = ev.points[0].curveNumber; Plotly.restyle(el, {'line.color': items.map((s, j) => j === i && s.color === P.ink30 ? P.blue : s.color)}); Plotly.relayout(el, {annotations: labels(items[i].big ? undefined : i)}); });
         el.on('plotly_unhover', () => { Plotly.restyle(el, {'line.color': items.map(s => s.color)}); Plotly.relayout(el, {annotations: labels()}); }); } }
-    $('s2-how').textContent = (stock ? DIFF.jobs : DIFF.entry) + note;
+    $('s2-how').textContent = (stock ? DIFF.jobs : DIFF.entry) + note + (el._empty ? '' : tail2);
     fitPlot(el); return;
   }
   /* one vertical scale for both views, wide enough for every field: switching views keeps the axis, and the two-line view
      does not stretch the drop */
-  const axisOf = () => scaleSexes(S2.sex).flatMap(sex => [csOf(sex), groupsOf(sex)].flatMap(s => Object.values(solid(s, xs.length).kept)));
+  const valsOf = sexes => sexes.flatMap(sex => [csOf(sex), groupsOf(sex)].flatMap(s => Object.values(solid(s, xs.length).kept).flat().map(d => d.junior_pct)));
+  const axisOf = () => heldRange(valsOf(['all']), S2.sex === 'all' ? [] : valsOf(SEX), calc5);
   if (S2.view === 'cs') {
     const {kept, dropped} = solid(byCs, xs.length), c = kept.CS, n = kept['non-CS'];
-    note += tooFew(dropped.map(k => k === 'CS' ? 'Computer science' : 'All other degrees'), unit, S2.degree);
+    tail2 += tooFew(dropped.map(k => k === 'CS' ? 'Computer science' : 'All other degrees'), unit, S2.degree);
     if (!c || !n) empty();
-    else { const rng = range(axisOf()), c0 = c[0], c1 = c[c.length - 1], n0 = n[0], n1 = n[n.length - 1];
+    else { const rng = axisOf(), c0 = c[0], c1 = c[c.length - 1], n0 = n[0], n1 = n[n.length - 1];
       Plotly.react(el, [line(n, xk, 'All other degrees', P.steel, null, unit), line(c, xk, 'Computer science', P.orange, null, unit)],
         lay({span: [first, last], ytitle, xaxis: xt, yaxis: {range: rng}, shapes, annotations: endLabels([{x: n1[xk], y: n1.junior_pct, text: 'All other degrees <b>' + p1(n1.junior_pct) + '</b>', color: P.steel, big: 1},
           {x: c1[xk], y: c1.junior_pct, text: 'Computer science <b>' + p1(c1.junior_pct) + '</b>', color: P.orange, big: 1}], rng).concat([startLabel(n0, xk, P.steel, c0), startLabel(c0, xk, P.orange, n0)], partial)}), CFG); }
   } else {
     const {kept, dropped} = solid(byGroup, xs.length);
     const groups = Object.keys(kept).sort((a, b) => (a === CS) - (b === CS) || a.localeCompare(b));
-    note += tooFew(dropped.map(nice), unit, S2.degree);
+    tail2 += tooFew(dropped.map(nice), unit, S2.degree);
     if (!groups.length) empty();
-    else { const rng = range(axisOf()), val = g => kept[g][kept[g].length - 1].junior_pct;
+    else { const rng = axisOf(), val = g => kept[g][kept[g].length - 1].junior_pct;
       const col = g => g === CS ? P.orange : g === 'Law' ? P.petrol : P.ink30, wid = g => g === CS ? r * 0.3 : g === 'Law' ? r * 0.22 : r * 0.12;
       const traces = groups.map(g => line(kept[g], xk, nice(g), col(g), {mode: 'lines', line: {color: col(g), width: wid(g)}}, unit));
       const labels = hot => endLabels(groups.map(g => ({x: last, y: val(g), text: g === CS ? '<b>' + (phone() ? SHORTF[g] : 'Computer science') + ' ' + p1(val(g)) + '</b>' : esc(phone() ? SHORTF[g] || g : g) + ' ' + p1(val(g)),
@@ -345,7 +351,7 @@ function drawS2(fadeOthers) {
         Plotly.relayout(el, {annotations: labels(g)}); });
       el.on('plotly_unhover', () => { Plotly.restyle(el, {'line.color': groups.map(col), 'line.width': groups.map(wid)}); Plotly.relayout(el, {annotations: labels()}); }); }
   }
-  how('s2', S2.measure, note);
+  how('s2', S2.measure, note + (el._empty ? '' : tail2));
   /* arriving on the 15-field view from the two-line view of the same measure: computer science stays put, the other 14 fade in */
   if (fadeOthers === true) { el.classList.remove('drawin', 'morph'); void el.offsetWidth; el.classList.add('fadeothers'); }
   fitPlot(el);
@@ -476,7 +482,7 @@ function drawS3diff() {
   countTo($('k-n'), f.n + m.n, x => x >= 1e6 ? (x / 1e6).toFixed(2) + 'M' : nf(x)); $('k-n-c').textContent = `${pair(f.n, m.n, nf)}, ${whereLabel(S3.where)}, started ${per}`;
   [['k-job', 'job'], ['k-same', 'same'], ['k-up', 'up']].forEach(([id, key]) => { countTo($(id), f[key] - m[key], x => pts1(x) + '<em>points</em>'); $(id + '-c').textContent = pair(f[key], m[key], p1); });
   kpiText(DIFF_KPI);
-  $('s3-how').textContent = 'Share of female interns with each outcome minus the share of male interns, in percentage points. Above zero means the outcome is more common for female interns. Sex is predicted by Revelio, not self-declared.';
+  $('s3-how').textContent = 'Share of female interns with each outcome minus the share of male interns, in percentage points. Above zero: more common for female interns. Sex is predicted by Revelio.';
   fitPlot(el);
 }
 if (F.sex_next) { reveal('s3', 'sex'); chips('s3-sex', v => { if (v === S3.sex) return; S3.sex = v; drawS3(); }); }
@@ -506,7 +512,7 @@ function initMap() {
   const MODES = {field: {pill: 'Degree group'},
     pre: {pill: 'Junior starting job, 2015–19 graduates', get: h => h.j_pre, col: v => SEQ((v - jd[0]) / (jd[1] - jd[0])), dom: jd, ramp: SEQ, fmt: v => num(v, 0) + '%'},
     post: {pill: 'Junior starting job, 2023–24 graduates', get: h => h.j_post, col: v => SEQ((v - jd[0]) / (jd[1] - jd[0])), dom: jd, ramp: SEQ, fmt: v => num(v, 0) + '%'},
-    chg: {pill: 'Change from 2015–19 to 2023–24', get: chg, col: v => DIV((v + cm) / (2 * cm)), dom: [-cm, cm], ramp: DIV, fmt: v => (v > 0 ? '+' : '') + num(v, 0) + ' percentage points'},
+    chg: {pill: 'Change from 2015–19 to 2023–24', get: chg, col: v => DIV((v + cm) / (2 * cm)), dom: [-cm, cm], ramp: DIV, fmt: v => (v > 0 ? '+' : v < 0 ? '−' : '') + num(Math.abs(v), 0) + ' percentage points'},
     ai: {pill: 'Share who are AI talent', get: h => h.ai, col: v => AI((v - aid[0]) / (aid[1] - aid[0])), dom: aid, ramp: AI, fmt: v => num(v, 0) + '%'}};
   /* one label per field, at its most populated hexagon */
   const LAB = groups.filter(g => g !== 'Other / Non-degree' && g !== 'Skills & Short Courses').map(g => ({g, h: H.filter(h => h.group === g).reduce((a, b) => b.n26 > a.n26 ? b : a)}));
@@ -545,17 +551,19 @@ function initMap() {
       ctx.font = '500 ' + r * .95 + 'px Inter, sans-serif'; const w = ctx.measureText(marker.label).width, lx = Math.min(Math.max(sx - w / 2, r), W - w - r);
       ctx.fillStyle = P.black; ctx.fillRect(lx - r * .4, sy - r * 2.9, w + r * .8, r * 1.6); ctx.fillStyle = '#fff'; ctx.fillText(marker.label, lx, sy - r * 1.8); } }
   /* the sex split of the hexagons: Female and Male read that sex's counts, female minus male colours the difference */
-  const sexed = (h, i) => Object.assign({}, h, h.sex[i]);
+  const SXH = H[0].sex ? [0, 1].map(s => H.map(h => Object.assign({}, h, h.sex[s]))) : null, sexed = (h, s) => SXH[s][index.get(h.q + ',' + h.r)];
+  const valueMemo = {};
   function valueOf(h, key) { const m = MODES[key];
     if (sex === 'all') return m.get(h);
     if (sex !== 'diff') return m.get(sexed(h, SEX.indexOf(sex)));
     const a = m.get(sexed(h, 0)), b = m.get(sexed(h, 1)); return a == null || b == null ? null : a - b; }
   function scaleOf(key) { const m = MODES[key]; if (sex !== 'diff') return m;
+    if (valueMemo[key]) return valueMemo[key];
     const top = quant(H.map(h => { const v = valueOf(h, key); return v == null ? null : Math.abs(v); }), .98) || 1;
-    return {col: v => DIVS((v + top) / (2 * top)), dom: [-top, top], ramp: DIVS, fmt: v => (v > 0 ? '+' : '') + num(v, 0) + ' percentage points'}; }
-  const mapHow = () => { const key = shape === 'pts' ? 'pts' : mode; how('s4', key, sex === 'diff' ? ' Shown here: female minus male, in percentage points. Sex is predicted by Revelio, not self-declared.' : sexNote(sex));
-    if (sex === 'diff') $('s4-how').textContent = $('s4-how').textContent.replace(' Grey: under 30 graduates.', ''); };
-  function colour() { cols = H.map(h => { if (mode === 'field') return GC[h.group]; const m = scaleOf(mode), v = valueOf(h, mode); return v == null ? (sex === 'diff' ? null : NA) : m.col(v); }); paint(); legend(); mapHow(); }
+    return valueMemo[key] = {col: v => DIVS((v + top) / (2 * top)), dom: [-top, top], ramp: DIVS, fmt: v => (v > 0 ? '+' : v < 0 ? '−' : '') + num(Math.abs(v), 0) + ' percentage points'}; }
+  const mapHow = () => { const key = shape === 'pts' ? 'pts' : mode; how('s4', key, sex === 'diff' ? ' Shown: female minus male, in percentage points. Sex is predicted by Revelio.' : sexNote(sex));
+    if (sex === 'diff') $('s4-how').textContent = $('s4-how').textContent.replace(' Grey: under 30 graduates.', '') + (fromField ? ' Degree groups have no female–male difference, so this shows starting jobs.' : ''); };
+  function colour() { const m = mode === 'field' ? null : scaleOf(mode); cols = H.map(h => { if (mode === 'field') return GC[h.group]; const v = valueOf(h, mode); return v == null ? (sex === 'diff' ? null : NA) : m.col(v); }); paint(); legend(); mapHow(); }
   function legend() { const el = $('maplegend'); el.innerHTML = '';
     if (mode === 'field') { el.className = 'legend'; groups.forEach(g => { const c = document.createElement('button'); c.type = 'button'; c.className = 'lchip' + (focus && focus !== g ? ' dim' : '');
       c.innerHTML = `<i style="background:${GC[g]}"></i>${esc(nice(g))}`; c.onclick = () => { focus = focus === g ? null : g; legend(); paint(); }; el.appendChild(c); }); return; }
@@ -622,7 +630,8 @@ function initMap() {
   function suggest() { const v = inp.value.trim().toLowerCase(); sug.innerHTML = ''; sel = -1; cur = []; if (!v) { sug.style.display = 'none'; marker = null; paint(); return; }
     const pre = [], sub = []; for (let i = 0; i < SL.length && pre.length < 8; i++) { const j = SL[i].indexOf(v); if (j === 0) pre.push(i); else if (j > 0 && sub.length < 8) sub.push(i); }
     cur = [...pre, ...sub].slice(0, 8); cur.forEach(i => { const li = document.createElement('li'), r = FM.search[i]; li.innerHTML = esc(r.f) + '<small>' + esc(nice(r.g)) + '</small>'; li.onmousedown = ev => { ev.preventDefault(); choose(i); }; sug.appendChild(li); });
-    sug.style.display = cur.length ? 'block' : 'none'; }
+    if (!cur.length) sug.innerHTML = '<li class="none">No match</li>';
+    sug.style.display = 'block'; }
   function choose(i) { const r = FM.search[i]; inp.value = r.f; sug.style.display = 'none'; marker = {x: r.x, y: r.y, label: r.f}; const k2 = fitK * 6; animate(k2, W / 2 - r.x * k2, HT / 2 - r.y * k2, 900); }
   inp.addEventListener('input', suggest); inp.addEventListener('blur', () => { sug.style.display = 'none'; });
   inp.addEventListener('keydown', e => { e.stopPropagation(); const li = [...sug.children];
@@ -633,23 +642,25 @@ function initMap() {
 
 /* ------------------------------------------------------------ 5: junior share by sex and by highest degree */
 const S5 = {sex: 'all', SEX: ['Female', 'Male'], SHORT: {'no higher-education degree on file': 'No degree on file'}};
+/* one colour per degree, none of them the orange of Female or the petrol of Male on this slide; six steps checked with the data-viz palette validator (adjacent CVD separation 16.7, normal vision 24.0, contrast 3:1 or more) */
+const DEGCOL = {Associate: '#DC747E', 'no higher-education degree on file': '#455DC9', Bachelor: '#B13065', Master: '#4A8AD8', Doctor: '#778B20', MBA: '#9D66B5'};
 function drawS5() {
   if (S5.sex === 'diff') { drawS5diff(); return; }
   const r = rem(), el = $('s5-plot'), one = S5.sex === 'Female' || S5.sex === 'Male', SD = D.stock_sex_degree;
   const G = one ? D.stock_gender.filter(d => d.gender === S5.sex) : D.stock_gender, DG = one ? SD.filter(d => d.sex === S5.sex) : D.stock_degree;
   const short = g => S5.SHORT[g] || g, tail = s => s.rows[s.rows.length - 1];
   const pick = (rows, key, order) => order.map(g => ({g, rows: rows.filter(d => d[key] === g).sort(by('cal_year'))})).filter(s => s.rows.length);
-  const gColour = {Female: P.orange, Male: P.petrol}, dPal = [P.orange, P.steel, P.mocha, P.petrol, P.blue, P.brown];
+  const gColour = {Female: P.orange, Male: P.petrol};
   const gS = pick(G, 'gender', S5.SEX);
   /* the degree lines, ordered by their last value so the lines and their labels stack predictably */
   const dS = pick(DG, 'degree', [...new Set(DG.map(d => d.degree))]
     .map(g => { const s = DG.filter(d => d.degree === g); return {g, v: s[s.length - 1].junior_pct}; })
     .sort((a, b) => b.v - a.v).map(o => o.g));
-  const dColour = {}; dS.forEach((s, i) => { dColour[s.g] = dPal[i % dPal.length]; });
+  const dColour = {}; dS.forEach(s => { dColour[s.g] = DEGCOL[s.g]; });
   const years = [...new Set(G.map(d => d.cal_year))].sort((a, b) => a - b), first = years[0], last = years[years.length - 1], span = [first - 0.5, last + 0.5];
   /* one vertical scale for both panels, so a share in one can be read against a share in the other */
-  const vals = S5.sex === 'all' ? [...gS, ...dS].flatMap(s => s.rows.map(d => d.junior_pct)) : D.stock_gender.concat(SD, D.stock_degree).map(d => d.junior_pct);
-  const rng = [Math.floor(Math.min(...vals) / 5) * 5, Math.ceil(Math.max(...vals) / 5) * 5];
+  const rng = heldRange(D.stock_gender.concat(D.stock_degree).map(d => d.junior_pct), S5.sex === 'all' ? [] : SD.concat(D.stock_gender.filter(d => d.gender === 'Female' || d.gender === 'Male')).map(d => d.junior_pct),
+    v => [Math.floor(Math.min(...v) / 5) * 5, Math.ceil(Math.max(...v) / 5) * 5]);
   const ax2 = {showgrid: false, showline: true, linecolor: P.black, ticks: 'outside', ticklen: r * 0.3, tickcolor: P.black,
     tickfont: {size: r * 0.9, color: P.ink60}, dtick: 2, range: span, title: {text: 'Year', font: {size: r * 0.9}}};
   /* a phone held upright stacks the two panels; there, and on a very low screen, each end label is one line */
@@ -673,7 +684,7 @@ function drawS5() {
       : {showticklabels: false, showgrid: false, showline: false, ticks: ''}),
     margin: {l: r * 5, r: r * (stacked ? 13 : oneLine ? 11 : 10), t: r * 2.6, b: r * 2.4}, annotations: labelled(guess(dom1), guess(dom2))}), CFG)
     .then(() => Plotly.relayout(el, {annotations: labelled(el._fullLayout.yaxis._length, el._fullLayout.yaxis2._length)}));
-  how('s5', 'main', S5.sex === 'all' ? '' : ` ${S5.sex} graduates only.`);
+  how('s5', 'main', '');
   fitPlot(el);
 }
 
@@ -681,14 +692,14 @@ function drawS5() {
 function drawS5diff() {
   const r = rem(), el = $('s5-plot'), rows = (src, sex, key) => src.filter(d => d[key] === sex).sort(by('cal_year'));
   const minus = (a, b) => a.length === b.length ? a.map((d, i) => ({cal_year: d.cal_year, junior_pct: d.junior_pct - b[i].junior_pct})) : null;
-  const degs = [...new Set(D.stock_degree.map(d => d.degree))], pal = {Associate: P.orange, 'no higher-education degree on file': P.steel, Bachelor: P.mocha, Master: P.petrol, Doctor: P.blue, MBA: P.brown};
+  const degs = [...new Set(D.stock_degree.map(d => d.degree))], pal = DEGCOL;
   const items = degs.map(g => { const s = D.stock_sex_degree.filter(d => d.degree === g); return {rows: minus(rows(s, 'Female', 'sex'), rows(s, 'Male', 'sex')), name: esc(S5.SHORT[g] || g), color: pal[g]}; })
     .concat([{rows: minus(rows(D.stock_gender, 'Female', 'gender'), rows(D.stock_gender, 'Male', 'gender')), name: 'All graduates', color: P.black, big: 1, width: r * 0.3}]).filter(s => s.rows && s.rows.length);
   const years = items[0].rows.map(d => d.cal_year), first = years[0], last = years[years.length - 1];
   Plotly.purge(el);
   drawDiff(el, items, 'cal_year', {span: [first, last], ytitle: 'Junior share, all graduates since 2005: female minus male, percentage points', xaxis: {title: {text: 'Year', font: {size: r * 0.9}}},
     shapes: [provBand(last)], notes: [provNote(last)], gapFrac: r * 1.4 / Math.max(1, el.clientHeight - r * 5)});
-  $('s5-how').textContent = DIFF.jobs + ' Every job started since 2015 by graduates since 2005. Sex is predicted by Revelio, not self-declared.';
+  $('s5-how').textContent = DIFF.jobs + ' Sex is predicted by Revelio.';
   fitPlot(el);
 }
 if (D.stock_sex_degree) { reveal('s5', 'sex'); chips('s5-sex', v => { if (v === S5.sex) return; S5.sex = v; crossfade($('s5-plot'), () => { Plotly.purge($('s5-plot')); drawS5(); }); }); }
